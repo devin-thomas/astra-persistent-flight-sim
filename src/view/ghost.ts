@@ -7,7 +7,7 @@ export class Ghost{
  path:Replay['path']
  root=new T.Group()
  marker=new T.Mesh(new T.ConeGeometry(3.8,14,6),new T.MeshBasicMaterial({color:'#adff85',transparent:true,opacity:.6}))
- constructor(path:Replay['path']){
+ constructor(path:Replay['path'],moving=true){this.marker.visible=moving;
   this.path=path
   const g=new T.BufferGeometry().setFromPoints(path.map(p=>new T.Vector3(p.x,p.y+2,p.z)))
   this.root.add(new T.Line(g,new T.LineBasicMaterial({color:'#c4ff84',transparent:true,opacity:.54})),this.marker)

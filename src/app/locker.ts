@@ -1,3 +1,4 @@
+import {cloudButton} from "./cloud.ts"
 import {FlightSession,FlightConfig,Tape,Playback,envelope,inline,unpack,readInline,MAX_CHARS} from '../engine/archive.ts'
 import {type Runtime} from './runtime.ts'
 import {type UI} from './ui.ts'
@@ -85,7 +86,7 @@ export async function logbook(ui:UI){
  <p>Portable links contain configuration only. Copies cannot be revoked. Imported sessions replay saved observations, never live requests. Credentials and session permissions are not included.</p>
  <details><summary>Results · ${rt.flight.progress.length}</summary>${rt.flight.progress.map(p=>'<p>'+p.activity+' · '+p.value.toFixed(2)+' '+p.unit+'</p>').join('')}</details>
  <h3>On this device</h3>
- <div id="files"></div><div id="cloud"></div>`)
+ <div id="files"></div><div id="cloud">${cloudButton()}</div>`)
  el<HTMLInputElement>('import').onchange=async e=>{
   try{
    const file=(e.target as HTMLInputElement).files?.[0]

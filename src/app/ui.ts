@@ -1,3 +1,4 @@
+import {cloudAction} from "./cloud.ts"
 import {bookAction} from './locker.ts'
 import {gallery,atlasList,studioAction,instruments} from './studio.ts'
 import {qualityForm,changeQuality} from './quality.ts'
@@ -99,7 +100,7 @@ export class UI{
  do(action:string){void this.act(action).catch(e=>this.error(e))}
  async act(action:string){
   const rt=this.rt,f=rt.flight
-  if(await studioAction(this,action)||await bookAction(this,action))return
+  if(await cloudAction(this,action)||await studioAction(this,action)||await bookAction(this,action))return
   switch(action){
    case 'launch':rt.apply({type:'reset'});this.fly();break
    case 'home':this.close();rt.menu=true;rt.input.clear();this.sync();break
