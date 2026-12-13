@@ -1,3 +1,4 @@
+import {Budget} from '../engine/quality.ts'
 import {Stream} from '../providers/terrain.ts'
 import {fixture,observe} from '../providers/sources.ts'
 import type {Mode,Observation} from '../providers/contracts.ts'
@@ -45,7 +46,12 @@ export class Runtime {
  modal=false
  reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  touch=matchMedia('(pointer: coarse)').matches
- quality={...standard,scale:location.search.includes("safe=1")?.5:1}
+ budget=new Budget(this.touch||innerWidth<700)
+ quality=this.budget.levels
+ safe(){
+  this.budget.safe();this.quality=this.budget.levels;this.rebuild()
+  this.notice('Restored economy settings')
+ }
  started=performance.now()
  previous=0
  frameMs=16.7
@@ -63,6 +69,7 @@ export class Runtime {
  onUpdate:()=>void=()=>{}
  onLoad:()=>void=()=>{}
  async init(forceGL:boolean){
+   if(location.search.includes("safe=1")){this.budget.safe();this.quality=this.budget.levels}
    this.g=await graphics((reason)=>{void this.recoverGraphics(reason)},forceGL)
    this.g.mount(document.getElementById('root')!)
    this.view=new View(this.g,this.flight,this.quality);this.generation++
@@ -70,7 +77,7 @@ export class Runtime {
  }
  async recoverGraphics(reason:string){
    if(this.restoring||this.failed||this.stopped)return
-   this.restoring=true;this.quality={...standard,scale:.6,resolution:78,trees:700,clouds:14}
+   this.restoring=true;this.budget.safe();this.quality=this.budget.levels
    this.input.clear()
    try{
     this.view?.release();void this.g?.dispose().catch(()=>{})
@@ -130,6 +137,8 @@ export class Runtime {
    }
    if(this.menu&&this.reduced&&now-this.lastTime<360)return
    if(delta>0)this.frameMs+=.06*(delta-this.frameMs)
+   if(!this.modal&&this.budget.sample(delta)){this.quality=this.budget.levels;this.rebuild()}
+   if(this.budget.name==='uncapped'&&delta>1500)this.safe()
    this.draw();this.frame++;this.lastTime=now
    this.onUpdate()
   }catch(e){console.error(e);void this.recoverGraphics('Rendering interrupted')}

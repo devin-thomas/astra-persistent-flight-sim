@@ -1,3 +1,4 @@
+import {qualityForm,changeQuality} from './quality.ts'
 import {dataPanel,destination,loadCoordinates,updateSources} from './data.ts'
 import {ZodError} from 'zod'
 import {button,el,h,shell} from './html.ts'
@@ -55,6 +56,7 @@ export class UI{
   rt.onUpdate=()=>{updateHUD(rt)}
   rt.onLoad=()=>this.sync();rt.onData=()=>{if(rt.activePanel==='sources')this.do('sources')}
   gestures(rt,action=>this.do(action))
+  document.addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='Escape'){e.preventDefault();this.do('safe')}})
  }
  sync(){
    const rt=this.rt,f=rt.flight,{world:w,aircraft:a}=f.setup
@@ -106,9 +108,10 @@ export class UI{
    case 'map':this.show(action,'Flight map',mapPanel(rt)+destination(rt));prepareMap(rt);break
    case 'gotoAirport':gotoAirport(rt);this.fly();break
    case 'help':this.show(action,'How to fly',help(rt));break
-   case 'settings':this.show(action,'Controls & graphics',settings(rt));break
+   case 'settings':this.show(action,'Controls & graphics',settings(rt));qualityForm(rt);break
+   case 'safe':rt.safe();this.close();this.sync();break
    case 'resetBindings':rt.input.bind(defaults);this.do('settings');break
-   case 'saveSettings':readSettings(rt);this.close();this.sync();break
+   case 'saveSettings':readSettings(rt);changeQuality(rt);this.close();this.sync();break
    case 'lab':this.show(action,'Flight lab',button('sources','Data & attribution')+lab(rt));break
    case 'saveLab':{
     const w=tick('useDream')?dream:f.setup.world
