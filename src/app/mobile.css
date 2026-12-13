@@ -36,15 +36,8 @@
 @media (max-aspect-ratio: 0.94) {
   #deck {
     padding: max(14px, env(safe-area-inset-top)) 6vw max(18px, env(safe-area-inset-bottom));
-    background: linear-gradient(
-      180deg,
-      #092c5280,
-      transparent 19%,
-      transparent 32%,
-      #031a3463 46%,
-      #051e36e6 72%,
-      #031c33 100%
-    );
+    background:
+      var(--deck-edges), linear-gradient(180deg, transparent 32%, #031a348a 46%, #051e36e6 72%, #031c33 100%);
   }
   #deck header {
     border: none;
@@ -294,6 +287,8 @@ body.touch-on #radar {
 }
 @media (max-height: 670px) and (orientation: portrait) {
   #deck {
+    background:
+      var(--deck-edges), linear-gradient(180deg, transparent 22%, #031a34a1 43%, #051e36e6 72%, #031c33 100%);
     padding-block: 5px 7px;
   }
   .dispatch {

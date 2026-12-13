@@ -20,6 +20,7 @@ const tasks = [
   'shared',
   'survey',
   'inspect',
+  'contrast',
   'profile',
 ]
 const keys = [
@@ -36,6 +37,7 @@ const keys = [
   'shared',
   'showcases',
   'accessibility',
+  'access-review',
   'profiles',
 ]
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim()

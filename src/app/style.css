@@ -136,9 +136,23 @@ footer {
   flex-direction: column;
   justify-content: space-between;
   padding: max(24px, env(safe-area-inset-top)) var(--pad) max(19px, env(safe-area-inset-bottom));
+  /* Hold contrast under the header and footer, independent of the sky color or viewport height. */
+  --deck-edges:
+    linear-gradient(
+      180deg,
+      #061d36c2,
+      #061d36aa max(62px, calc(env(safe-area-inset-top) + 36px)),
+      transparent max(128px, 22%)
+    ),
+    linear-gradient(
+      0deg,
+      #031d35bf 0%,
+      #031d35a8 max(51px, calc(env(safe-area-inset-bottom) + 32px)),
+      transparent max(105px, 24%)
+    );
   background:
-    linear-gradient(90deg, #031e37df 0%, #03264693 25%, transparent 62%),
-    linear-gradient(180deg, #0b2c4d82, transparent 21%, transparent 66%, #06243e8a);
+    var(--deck-edges),
+    linear-gradient(90deg, #031e37df 0%, #0326469e max(30%, 310px), transparent max(62%, 490px));
   overflow: auto;
   touch-action: pan-y;
 }

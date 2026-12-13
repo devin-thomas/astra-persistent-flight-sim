@@ -22,6 +22,7 @@
     "split": "node scripts/split.mjs",
     "operations": "node scripts/operations.mjs",
     "inspect": "node scripts/inspect.mjs",
+    "contrast": "node scripts/contrast.mjs",
     "survey": "node scripts/survey.mjs",
     "profile": "node scripts/profile.mjs",
     "licenses": "node scripts/licenses.mjs",
