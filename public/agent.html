@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra · Flight commands</title>
+<style>
+body{background:#091b2a;color:#e8f8ff;font:17px/1.55 system-ui;max-width:48rem;margin:5vh auto;padding:1rem 6vw}
+pre{overflow:auto;background:#112d41;border:1px solid #40657b;border-radius:.8rem;padding:1rem;font-size:14px}
+code,a,h2{color:#c8ff9a}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.04em;line-height:1.1}
+</style>
+<main>
+<a href="/">↑ Return to the flight deck</a>
+<h1>Flight commands</h1>
+<p>Flight time is measured in ticks, 120 per second. Positions are metres east, up and south. Speeds use metres per second. Attitude uses radians. The HUD converts to knots and feet.</p>
+<h2>Make a runway hop</h2>
+<p>Run this in the console of a loaded flight deck. It replaces your current flight. The Kestrel lifts off, climbs 52 metres, lands on the same runway, then brakes to a stop. No sign-in or clicks required.</p>
+<pre>const api = window.astra
+const send = command =&gt; api.execute({
+  v: 1, seq: api.describe().next, command
+})
+const off = api.subscribe(event =&gt; {
+  if (event.type === 'telemetry') {
+    console.log(event.tick, event.data.state.phase)
+  }
+})
+for (const cmd of api.describe().examples.hop) {
+  const reply = await send(cmd)
+  if (!reply.ok) throw new Error(reply.error.detail)
+}
+const result = await send({type:'telemetry'})
+console.log(result.value.result)
+const still = await send({type:'capture'})
+const tape = await send({type:'replay',operation:'read'})
+off()
+api.cancel() // release manual time and stick</pre>
+<p>The next sequence is exact. Invalid schemas do not consume it. Older or reordered commands are rejected instead of running twice. Await each call. Cancel is accepted during a long step. Pilot input retakes control. Commands return either <code>{ok, seq, value}</code> or <code>{ok:false, seq, error:{code, detail}}</code>.</p>
+<h2>Change the scene</h2>
+<pre>const info = api.describe()
+await send({type:'world', world:info.worlds.dream})
+await send({type:'aircraft', aircraft:info.aircraft.halo})
+await send({type:'experiment', id:'anatomy',
+  enabled:true, value:1.7})
+await send({type:'camera', mode:'orbit'})
+await send({type:'start'})
+await send({type:'controls', value:{roll:.21}})
+api.cancel()</pre>
+<p>Use <code>clock</code> with <code>manual:true</code> before <code>advance</code>. Manual stepping yields to allow cancellation. In normal time the renderer and flight clock run independently. The control surface does not evaluate code or accept arbitrary URLs. Shared flight requires a separate server-issued grant.</p>
+<p><a href="/api/flight?op=schema">Local JSON Schema and examples</a> · <a href="/openapi.json">Remote OpenAPI</a></p>
+</main>
+</html>

@@ -95,6 +95,10 @@ export class Runtime {
  restoring=false
  failed=false
  stopped=false
+ connected=false
+ beforeTick=()=>{}
+ afterFrame=()=>{}
+ takeOver=()=>{}
  manual=false
  activePanel=''
  automated=false
@@ -151,6 +155,8 @@ export class Runtime {
     return
    }
    if(s.phase==='crashed')return
+   this.beforeTick()
+   if(s.paused)return
    const current=this.automated?s.controls:this.input.sample(s.controls,STEP)
    const wind=this.registry.wind(this.data.payload.weather)
    this.tape.record(s,current,wind)
@@ -190,7 +196,7 @@ export class Runtime {
    if(!this.modal&&this.budget.sample(delta)){this.quality=this.budget.levels;this.rebuild()}
    if(this.budget.name==='uncapped'&&delta>1500)this.safe()
    this.draw();this.frame++;this.lastTime=now
-   this.onUpdate()
+   this.onUpdate();this.afterFrame()
   }catch(e){console.error(e);void this.recoverGraphics('Rendering interrupted')}
  }
 }

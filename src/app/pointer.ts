@@ -24,9 +24,9 @@ export function gestures(rt:Runtime,invoke:(action:string)=>void){
  window.addEventListener('pointerdown',e=>{
   if(rt.menu||rt.modal||e.button!==0)return
   const target=e.target as Element
-  if(target===el('brake')){target.setPointerCapture(e.pointerId);rt.input.sticks.set(e.pointerId,{brake:1});return}
+  if(target===el('brake')){rt.takeOver();target.setPointerCapture(e.pointerId);rt.input.sticks.set(e.pointerId,{brake:1});return}
   if(target===rt.g.canvas||stick.contains(target)){
-   rt.automated=false
+   rt.takeOver()
    const j=stick.contains(target)
    const r=stick.getBoundingClientRect()
    ;(j?stick:target).setPointerCapture(e.pointerId)
@@ -37,12 +37,12 @@ export function gestures(rt:Runtime,invoke:(action:string)=>void){
  window.addEventListener('pointermove',move)
  for(const name of ['pointerup','pointercancel','lostpointercapture'] as const)window.addEventListener(name,e=>end(e as PointerEvent))
  window.addEventListener('wheel',e=>{if(rt.view.mode==='orbit'&&!rt.modal)rt.view.pose.distance=clamp(rt.view.pose.distance+e.deltaY*.035,5,450)})
- throttle.addEventListener('input',()=>{rt.automated=false;rt.input.changes.throttle=Number(throttle.value)/100})
+ throttle.addEventListener('input',()=>{rt.takeOver();rt.input.changes.throttle=Number(throttle.value)/100})
  window.addEventListener('keydown',e=>{
   if(rt.modal||e.ctrlKey||e.metaKey||e.altKey)return
   if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)return
   if(e.target instanceof HTMLButtonElement&&(e.code==='Space'||e.code==='Enter'))return
-  if(!rt.menu&&rt.input.key(e.code,true)){rt.automated=false;e.preventDefault();return}
+  if(!rt.menu&&rt.input.key(e.code,true)){rt.takeOver();e.preventDefault();return}
   if(e.repeat)return
   const code=({Escape:'menu',KeyP:'pause',KeyC:'camera',KeyR:'reset',KeyM:'map',KeyL:'lab',KeyH:'help',Slash:'help'} as Record<string,string>)[e.code]
   if(code&&!rt.menu){e.preventDefault();invoke(code)}

@@ -1,3 +1,4 @@
+import {Pilot} from './agent.ts'
 import {cloudAction} from "./cloud.ts"
 import {bookAction} from './locker.ts'
 import {gallery,atlasList,studioAction,instruments} from './studio.ts'
@@ -18,10 +19,11 @@ import type {ActivityId} from '../engine/activity.ts'
 
 export class UI{
  rt:Runtime
+ pilot:Pilot
  panel:HTMLDialogElement
  timeout=0
  constructor(rt:Runtime){
-  this.rt=rt
+  this.rt=rt;this.pilot=new Pilot(this)
   el('root').innerHTML=shell
   const panel=this.panel=el<HTMLDialogElement>('panel')
   panel.addEventListener('cancel',e=>{e.preventDefault();this.close()})
@@ -100,6 +102,12 @@ export class UI{
  do(action:string){void this.act(action).catch(e=>this.error(e))}
  async act(action:string){
   const rt=this.rt,f=rt.flight
+  if(action.startsWith("agent:")){
+    const mode=action.split(":")[1]
+    if(mode==="stop"){this.pilot.stop();this.fly()}
+    else if(mode==="hop"||mode==="bank")this.pilot.begin(mode)
+    return
+  }
   if(await cloudAction(this,action)||await studioAction(this,action)||await bookAction(this,action))return
   switch(action){
    case 'launch':rt.apply({type:'reset'});this.fly();break

@@ -17,7 +17,7 @@ export function track(seq:Sequence,seconds:number):CameraPose{
  const f=seq.frames,last=f.at(-1)!
  const t=clamp(seconds,0,last.t)
  let i=f.findIndex(k=>k.t>=t)
- if(i<=0)return {...f[0]}
+ if(i<=0){const {t:_t,...pose}=f[0];return pose}
  const a=f[i-1],b=f[i],x=(t-a.t)/(b.t-a.t),u=x*x*(3-2*x)
  return {elevation:lerp(a.elevation,b.elevation,u),azimuth:a.azimuth+turn(b.azimuth-a.azimuth)*u,distance:lerp(a.distance,b.distance,u),fov:lerp(a.fov,b.fov,u)}
 }

@@ -1,3 +1,4 @@
+import {pilotPanel} from './agent.ts'
 import {patterns,Pattern} from '../experiments/loom.ts'
 import {select} from './html.ts'
 import {el,h,button,range,input} from './html.ts'
@@ -44,6 +45,7 @@ function detail(rt:Runtime,id:Experiment){
  if(id==='storm')html='<p>Longitude × 16 m → east. Latitude × 27 m → north. Magnitude × 87 m → height. Deeper events create wider footprints. Spread scales the map, not the magnitude.</p>'+button('sources','Inspect data')+d.quakes.map((q,i)=>button('quake:'+i,'M '+q.mag+' · '+q.lat.toFixed(2)+'°, '+q.lon.toFixed(2)+'°')).join('')
  if(id==='anatomy')html='<p>Green lift tilts with bank. Pink weight points down. Blue thrust follows the nose. Yellow drag opposes airspeed. One aircraft weight spans five meters at 1× scale. White streamlines illustrate flow, not CFD.</p><p>Reduce power and pull back: the angle of attack rises until flow breaks away and lift falls.</p>'
  if(id==='director')html=cameraControls(rt)
+ if(id==='pilot')html=pilotPanel()
  if(id==='gpu')html='<p>The disc runs an independent WebGL2 feedback texture. The main scene may still run on WebGPU. The timer measures CPU submission, not GPU completion. If the field context fails, flight stays active.</p>'+select('pattern','Field',Object.fromEntries(patterns.entries()),rt.playground.pattern)+button('runField','Apply field','accent')+button('settings','Change grid or density')+button('safe','Cancel and recover')
  return head+html+'<div id="extension"></div><div class="row">'+button('continue','Return to flight','accent')+button('toggle:'+id,'Remove')+button('flight','More experiments')+'</div>'
 }
@@ -154,5 +156,6 @@ export function instruments(rt:Runtime){
   put('anatomy','Lift '+Math.round(v.lift)+' N · Weight '+Math.round(v.weight)+' N\nThrust '+Math.round(v.thrust)+' N · Drag '+Math.round(v.drag)+' N\n'+v.load.toFixed(2)+' g · α '+(v.aoa*180/Math.PI).toFixed(1)+'°')
  }
  if(r.activeIn('dream'))put('dream','Seed '+f.setup.world.seed+' · '+(rt.score.context?'Sound on':'Tap for sound'))
+ if(r.activeIn('pilot'))put('pilot',(rt.automated?'Scripted':'Local controls')+' · tick '+s.tick)
  if(r.activeIn('director'))put('director',(rt.director.recorder?'● REC · ':'')+rt.view.mode+' · '+rt.director.sequence.frames.length+' frames')
 }
