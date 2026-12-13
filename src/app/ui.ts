@@ -1,3 +1,4 @@
+import {dataPanel,destination,loadCoordinates,updateSources} from './data.ts'
 import {ZodError} from 'zod'
 import {button,el,h,shell} from './html.ts'
 import {help,mapPanel,prepareMap,lab,settings,readCraft,readSettings,tick,num,val,gotoAirport} from './panels.ts'
@@ -52,7 +53,7 @@ export class UI{
     this.timeout=window.setTimeout(()=>el('notice').hidden=true,3000)
   }
   rt.onUpdate=()=>{updateHUD(rt)}
-  rt.onLoad=()=>this.sync()
+  rt.onLoad=()=>this.sync();rt.onData=()=>{if(rt.activePanel==='sources')this.do('sources')}
   gestures(rt,action=>this.do(action))
  }
  sync(){
@@ -98,14 +99,17 @@ export class UI{
    case 'reset':case 'recover':rt.apply({type:action});this.fly();break
    case 'close':this.close();break
    case 'camera':rt.camera(modes[(modes.indexOf(rt.view.mode)+1)%modes.length]);break
-   case 'menu':this.show(action,'Flight menu','<div class="row">'+button('close','Return to flight','accent')+button('reset','Restart')+button('home','Hangar')+'</div><div class="row">'+button('shows','Showcases')+button('lab','Lab')+button('map','Map')+button('log','Logbook')+button('settings','Controls & graphics')+button('help','Help')+'</div><p>'+h(f.aircraft.name)+' / '+h(f.setup.world.runway.name)+'</p>');break
-   case 'map':this.show(action,'Flight map',mapPanel(rt));prepareMap(rt);break
+   case 'menu':this.show(action,'Flight menu','<div class="row">'+button('close','Return to flight','accent')+button('reset','Restart')+button('home','Hangar')+'</div><div class="row">'+button('shows','Showcases')+button('lab','Lab')+button('map','Map')+button('log','Logbook')+button('sources','Data')+button('settings','Controls & graphics')+button('help','Help')+'</div><p>'+h(f.aircraft.name)+' / '+h(f.setup.world.runway.name)+'</p>');break
+   case 'sources':this.show(action,'Data & attribution',dataPanel(rt));break
+   case 'applyData':updateSources(rt);this.do('sources');break
+   case 'coordinates':loadCoordinates(rt);this.fly();break
+   case 'map':this.show(action,'Flight map',mapPanel(rt)+destination(rt));prepareMap(rt);break
    case 'gotoAirport':gotoAirport(rt);this.fly();break
    case 'help':this.show(action,'How to fly',help(rt));break
    case 'settings':this.show(action,'Controls & graphics',settings(rt));break
    case 'resetBindings':rt.input.bind(defaults);this.do('settings');break
    case 'saveSettings':readSettings(rt);this.close();this.sync();break
-   case 'lab':this.show(action,'Flight lab',lab(rt));break
+   case 'lab':this.show(action,'Flight lab',button('sources','Data & attribution')+lab(rt));break
    case 'saveLab':{
     const w=tick('useDream')?dream:f.setup.world
     rt.load({...f.setup,aircraft:readCraft(rt),world:{...w,seed:num('seed'),relief:num('relief'),structures:num('structures')}})

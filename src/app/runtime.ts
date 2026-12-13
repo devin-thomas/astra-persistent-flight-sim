@@ -1,3 +1,6 @@
+import {Stream} from '../providers/terrain.ts'
+import {fixture,observe} from '../providers/sources.ts'
+import type {Mode,Observation} from '../providers/contracts.ts'
 import {graphics,readback,computeProbe,diagnostic,type Graphics} from '../view/render.ts'
 import {View,standard,type CameraMode} from '../view/scene.ts'
 import {Flight,original,type Setup} from '../engine/game.ts'
@@ -6,7 +9,34 @@ import {FixedClock,STEP,type Command} from '../engine/sim.ts'
 import {clamp} from '../engine/random.ts'
 
 export class Runtime {
- flight=new Flight(original)
+ stream=new Stream()
+ mode:Mode='recorded'
+ data:Observation=fixture('recorded',original.world.seed)
+ fetching=false
+ loading=new AbortController()
+ dirtyTerrain=false
+ flight=new Flight(original,this.stream.sample)
+ onData:()=>void=()=>{}
+ setMode(mode:Mode){
+  this.mode=mode
+  this.stream.choose(mode,this.flight.setup.world.center)
+  this.dirtyTerrain=true
+  this.refresh()
+ }
+ refresh(){
+  this.loading.abort();this.loading=new AbortController()
+  const ctrl=this.loading,world=this.flight.setup.world
+  this.data=fixture(this.mode==='synthetic'?'synthetic':'recorded',world.seed)
+  this.fetching=this.mode==='live'
+  if(!this.fetching){this.onData();return}
+  const station=/^[A-Z]{4} /.test(world.runway.name)?world.runway.name.slice(0,4):'KSAT'
+  void observe(this.mode,world.seed,station,ctrl.signal).then(o=>{
+   if(ctrl.signal.aborted)return
+   this.data=o;this.fetching=false;this.onData()
+   this.notice(Object.values(o.history).some(h=>h.error)?'Some sources unavailable. Recorded inputs remain active.':'Live feeds updated')
+  }).catch(()=>{if(!ctrl.signal.aborted){this.fetching=false;this.notice('Public data unavailable. Remaining on recorded inputs.')}})
+ }
+
  g!:Graphics
  view!:View
  input=new Input()
@@ -49,12 +79,15 @@ export class Runtime {
    finally{this.restoring=false;this.previous=0}
  }
  load(config:Setup){
-   const next=new Flight(config)
+   const nextStream=new Stream();nextStream.choose(this.mode,config.world.center)
+   const next=new Flight(config,nextStream.sample)
    next.progress=this.flight.progress
    const v=new View(this.g,next,this.quality)
    this.view.release();this.flight.release();this.input.clear()
    this.automated=false;this.clock.remainder=0;this.previous=0
-   this.flight=next;this.view=v;this.onLoad()
+   this.stream.signal.abort()
+   this.stream=nextStream;this.stream.onChange=()=>{this.dirtyTerrain=true}
+   this.flight=next;this.view=v;this.refresh();this.onLoad()
  }
  rebuild(){
    const next=new View(this.g,this.flight,this.quality)
@@ -72,6 +105,12 @@ export class Runtime {
  }
  draw(){
    const t=(performance.now()-this.started)/1000
+   if(this.flight.setup.world.kind==='earth'){
+    const {x,z,y}=this.flight.state
+    this.stream.request(this.flight.world.geo(x,z),y>2500?10:this.quality.range>10000?12:11)
+    if(this.dirtyTerrain)this.view.rebuildTerrain()
+   }
+   this.dirtyTerrain=false
    this.view.draw(this.menu,t,this.reduced)
    this.lastRender=t
  }
