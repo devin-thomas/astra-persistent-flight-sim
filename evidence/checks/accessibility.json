@@ -1,0 +1,119 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:09:07.769Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "checks": [
+    {
+      "id": "hangar",
+      "violations": [],
+      "passes": 18,
+      "incomplete": 1
+    },
+    {
+      "id": "phone",
+      "violations": [],
+      "passes": 18,
+      "incomplete": 1
+    },
+    {
+      "id": "flight",
+      "violations": [],
+      "passes": 16,
+      "incomplete": 1
+    },
+    {
+      "id": "menu",
+      "violations": [],
+      "passes": 12,
+      "incomplete": 0
+    },
+    {
+      "id": "laboratory",
+      "violations": [],
+      "passes": 16,
+      "incomplete": 0
+    },
+    {
+      "id": "showcases",
+      "violations": [],
+      "passes": 13,
+      "incomplete": 0
+    },
+    {
+      "id": "split",
+      "violations": [],
+      "passes": 16,
+      "incomplete": 0
+    },
+    {
+      "id": "logbook",
+      "violations": [],
+      "passes": 15,
+      "incomplete": 0
+    },
+    {
+      "id": "controls",
+      "violations": [],
+      "passes": 16,
+      "incomplete": 0
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1280,
+      "height": 740,
+      "scroll": 0,
+      "offscreen": [],
+      "launchVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scroll": 0,
+      "offscreen": [],
+      "launchVisible": true
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "scroll": 0,
+      "offscreen": [],
+      "launchVisible": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": 0,
+      "offscreen": [],
+      "launchVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scroll": 0,
+      "offscreen": [],
+      "launchVisible": true
+    },
+    {
+      "width": 740,
+      "height": 360,
+      "scroll": 0,
+      "offscreen": [],
+      "launchVisible": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scroll": 0,
+      "offscreen": [],
+      "launchVisible": true
+    }
+  ],
+  "errors": []
+}

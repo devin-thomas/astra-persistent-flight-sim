@@ -1,0 +1,93 @@
+{
+  "commit": "219ee3be5b13bff8a3229d01db0a75fb8a9834db",
+  "dirty": false,
+  "utc": "2026-12-13T23:05:51.977Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "method": "Offline, manual 120 Hz simulation; 2 ticks per 60 fps output frame. Not real-time capture.",
+  "backend": "WebGL2 / SwiftShader",
+  "shots": [
+    {
+      "aircraft": "prop",
+      "world": "sound",
+      "roll": -0.31,
+      "first": [
+        -1.12,
+        0.14,
+        18,
+        43
+      ],
+      "last": [
+        -0.1,
+        0.33,
+        22,
+        41
+      ]
+    },
+    {
+      "aircraft": "glider",
+      "world": "earth",
+      "roll": 0.25,
+      "first": [
+        -0.1,
+        0.32,
+        35,
+        43
+      ],
+      "last": [
+        1.21,
+        0.06,
+        26,
+        40
+      ]
+    },
+    {
+      "aircraft": "jet",
+      "world": "sound",
+      "roll": 0.38,
+      "first": [
+        1.26,
+        0.14,
+        26,
+        42
+      ],
+      "last": [
+        0.17,
+        0.38,
+        22,
+        43
+      ]
+    },
+    {
+      "aircraft": "halo",
+      "world": "dream",
+      "roll": -0.26,
+      "first": [
+        0.19,
+        0.29,
+        21,
+        45
+      ],
+      "last": [
+        -1.72,
+        -0.09,
+        15,
+        44
+      ]
+    }
+  ],
+  "decoded": {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "r_frame_rate": "60/1",
+    "duration": "16.000000",
+    "nb_read_frames": "960"
+  },
+  "unique": 960,
+  "sha256": "63f566b1f94502efe14b2b4c848be8d7580a39bcd33544d4e0523e954552c70c"
+}

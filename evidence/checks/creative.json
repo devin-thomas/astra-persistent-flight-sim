@@ -1,0 +1,41 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:07:37.745Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "results": [
+    {
+      "id": "living",
+      "message": "recorded · KSAT\n9 kt from 340°"
+    },
+    {
+      "id": "atlas",
+      "message": "recorded · Nearest\nNorth Star Mall · 1561 m"
+    },
+    {
+      "id": "dream",
+      "message": "Seed 714 · Tap for sound"
+    },
+    {
+      "id": "storm",
+      "message": "recorded · 16 events\nM 4.6 · 58.1 km deep"
+    },
+    {
+      "id": "anatomy",
+      "message": "Lift 9888 N · Weight 9905 N\nThrust 1222 N · Drag 1222 N\n1.00 g · α 0.8°"
+    },
+    {
+      "id": "director",
+      "message": "director · 4 frames"
+    }
+  ],
+  "composition": [
+    "anatomy",
+    "director"
+  ]
+}

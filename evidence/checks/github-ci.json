@@ -1,0 +1,15 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "run": 49176479316,
+  "url": "https://github.com/devin-thomas/astra-persistent-flight-sim/actions/runs/49176479316",
+  "name": "Flight checks",
+  "job": 151279051852,
+  "conclusion": "success",
+  "artifact": {
+    "id": 16702990580,
+    "name": "flight-evidence",
+    "size_in_bytes": 6330183,
+    "digest": "sha256:8a426c4a56ee894137f164728de0293fc8a20a8573308d9b96c32b5eba06363c",
+    "created_at": "2026-12-13T23:10:47Z"
+  }
+}

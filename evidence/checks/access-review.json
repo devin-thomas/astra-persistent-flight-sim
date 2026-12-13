@@ -1,0 +1,1336 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:09:17.380Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "method": "Chromium, reduced motion, clock held, Cobalt Sound. Mask from white vs. black text at >43% green-channel coverage. Contrast uses computed foreground against the same frame under transparent glyphs, with CSS shadows retained. Samples only, not a conformance claim.",
+  "browser": "160.0.8195.19",
+  "results": [
+    {
+      "id": "hangar",
+      "width": 1100,
+      "height": 680,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 454,
+          "min": 13.66,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 352,
+          "min": 7.78,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 110,
+          "min": 7.42,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 275,
+          "min": 7.42,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#eyebrow",
+          "samples": 411,
+          "min": 7.25,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 18292,
+          "min": 4.98,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 123,
+          "min": 10.23,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 416,
+          "min": 9.88,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 5.82,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 322,
+          "min": 6.53,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 137,
+          "min": 9.48,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 317,
+          "min": 9.93,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 96,
+          "min": 5.94,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 240,
+          "min": 6.74,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 446,
+          "min": 6.48,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > span:nth-child(1)",
+          "samples": 337,
+          "min": 13.22,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#deckSpec",
+          "samples": 344,
+          "min": 8.04,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > button[data-action=\"help\"]",
+          "samples": 303,
+          "min": 7.5,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#eyebrow",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link",
+            "footer > span:nth-child(1)",
+            "#deckSpec",
+            "footer > button[data-action=\"help\"]"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard",
+      "width": 1280,
+      "height": 740,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 640,
+          "min": 13.65,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 352,
+          "min": 7.42,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 111,
+          "min": 7.09,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 275,
+          "min": 7.09,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#eyebrow",
+          "samples": 411,
+          "min": 7.13,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 21527,
+          "min": 5.21,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 123,
+          "min": 10.78,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 541,
+          "min": 11.53,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 5.83,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 401,
+          "min": 6.54,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 137,
+          "min": 10.02,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 393,
+          "min": 10.57,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 97,
+          "min": 6.1,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 303,
+          "min": 6.83,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 446,
+          "min": 6.3,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > span:nth-child(1)",
+          "samples": 336,
+          "min": 13.51,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#deckSpec",
+          "samples": 344,
+          "min": 8.05,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > button[data-action=\"help\"]",
+          "samples": 302,
+          "min": 7.51,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#eyebrow",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link",
+            "footer > span:nth-child(1)",
+            "#deckSpec",
+            "footer > button[data-action=\"help\"]"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tablet",
+      "width": 1024,
+      "height": 768,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 391,
+          "min": 13.64,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 352,
+          "min": 7.31,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 111,
+          "min": 7.01,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 275,
+          "min": 7.09,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#eyebrow",
+          "samples": 409,
+          "min": 5.35,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 16404,
+          "min": 4.9,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 123,
+          "min": 9.07,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 415,
+          "min": 9.34,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 5.73,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 324,
+          "min": 6.43,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 137,
+          "min": 8.6,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 316,
+          "min": 9.92,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 96,
+          "min": 5.84,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 239,
+          "min": 6.55,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 446,
+          "min": 4.92,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > span:nth-child(1)",
+          "samples": 336,
+          "min": 13.22,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#deckSpec",
+          "samples": 344,
+          "min": 8.05,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > button[data-action=\"help\"]",
+          "samples": 303,
+          "min": 7.42,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#eyebrow",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link",
+            "footer > span:nth-child(1)",
+            "#deckSpec",
+            "footer > button[data-action=\"help\"]"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "width": 320,
+      "height": 568,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 184,
+          "min": 7.21,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 210,
+          "min": 8.04,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 60,
+          "min": 8.03,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 155,
+          "min": 7.94,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#eyebrow",
+          "samples": 411,
+          "min": 8.34,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 3001,
+          "min": 7.2,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 124,
+          "min": 9.3,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 415,
+          "min": 12.07,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 9.42,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 325,
+          "min": 12.07,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 137,
+          "min": 11.66,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 316,
+          "min": 14.13,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 97,
+          "min": 11.66,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 241,
+          "min": 14.1,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 384,
+          "min": 15.05,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#deckSpec",
+          "samples": 231,
+          "min": 15.75,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > button[data-action=\"help\"]",
+          "samples": 204,
+          "min": 15.82,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#eyebrow",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link",
+            "#deckSpec",
+            "footer > button[data-action=\"help\"]"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narrow",
+      "width": 360,
+      "height": 740,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 184,
+          "min": 6.99,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 210,
+          "min": 7.7,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 60,
+          "min": 7.67,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 155,
+          "min": 7.72,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#eyebrow",
+          "samples": 409,
+          "min": 6.53,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 4358,
+          "min": 5.94,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 122,
+          "min": 7.71,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 414,
+          "min": 10.64,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 8.2,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 324,
+          "min": 10.64,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 137,
+          "min": 11.04,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 317,
+          "min": 14.08,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 97,
+          "min": 11.04,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 242,
+          "min": 14.08,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 384,
+          "min": 14.73,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#deckSpec",
+          "samples": 348,
+          "min": 15.81,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > button[data-action=\"help\"]",
+          "samples": 306,
+          "min": 15.81,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#eyebrow",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link",
+            "#deckSpec",
+            "footer > button[data-action=\"help\"]"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wide",
+      "width": 844,
+      "height": 390,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 323,
+          "min": 14.03,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 283,
+          "min": 8.39,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 91,
+          "min": 8.16,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 222,
+          "min": 8.06,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 3680,
+          "min": 4.93,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 123,
+          "min": 10.09,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 415,
+          "min": 11.96,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 5.76,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 324,
+          "min": 6.62,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 137,
+          "min": 9.59,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 316,
+          "min": 10.81,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 96,
+          "min": 6.11,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 240,
+          "min": 7.68,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 450,
+          "min": 11.43,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "landscape",
+      "width": 740,
+      "height": 360,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 322,
+          "min": 14.03,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 284,
+          "min": 9.09,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 91,
+          "min": 8.44,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 222,
+          "min": 8.4,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 2846,
+          "min": 5.38,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 123,
+          "min": 10.21,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 415,
+          "min": 11.61,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 6.16,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 323,
+          "min": 7.11,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 138,
+          "min": 9.76,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 316,
+          "min": 10.97,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 96,
+          "min": 6.45,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 240,
+          "min": 8.23,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 450,
+          "min": 12.06,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "width": 390,
+      "height": 844,
+      "violations": [],
+      "sample": [
+        {
+          "selector": ".brand",
+          "samples": 240,
+          "min": 6.99,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"shows\"]",
+          "samples": 251,
+          "min": 7.79,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"lab\"][type=\"button\"]",
+          "samples": 82,
+          "min": 7.77,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "button[data-action=\"log\"]",
+          "samples": 201,
+          "min": 7.77,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#eyebrow",
+          "samples": 410,
+          "min": 7.32,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#title",
+          "samples": 4358,
+          "min": 7.44,
+          "threshold": 3,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(1)",
+          "samples": 123,
+          "min": 8.99,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#world",
+          "samples": 522,
+          "min": 11.74,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(2)",
+          "samples": 158,
+          "min": 9,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#aircraft",
+          "samples": 396,
+          "min": 11.74,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".selection > label:nth-child(3)",
+          "samples": 137,
+          "min": 11.95,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#activity",
+          "samples": 396,
+          "min": 14.13,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "label:nth-child(4)",
+          "samples": 97,
+          "min": 11.95,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#start",
+          "samples": 290,
+          "min": 14.1,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": ".small-link",
+          "samples": 384,
+          "min": 14.95,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#deckSpec",
+          "samples": 349,
+          "min": 15.98,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "footer > button[data-action=\"help\"]",
+          "samples": 306,
+          "min": 15.99,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            ".brand",
+            "button[data-action=\"shows\"]",
+            "button[data-action=\"lab\"][type=\"button\"]",
+            "button[data-action=\"log\"]",
+            "#eyebrow",
+            "#title",
+            "label:nth-child(1)",
+            "#world",
+            "label:nth-child(2)",
+            "#aircraft",
+            ".selection > label:nth-child(3)",
+            "#activity",
+            "label:nth-child(4)",
+            "#start",
+            ".small-link",
+            "#deckSpec",
+            "footer > button[data-action=\"help\"]"
+          ],
+          "reason": [
+            "Element's background color could not be determined due to a background gradient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flight",
+      "width": 390,
+      "height": 844,
+      "violations": [],
+      "sample": [
+        {
+          "selector": "#heading",
+          "samples": 205,
+          "min": 11.27,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#goal",
+          "samples": 204,
+          "min": 11.89,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "div:nth-child(1) > small",
+          "samples": 78,
+          "min": 7.45,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#speed",
+          "samples": 156,
+          "min": 10.73,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#instrument > div:nth-child(2) > small",
+          "samples": 66,
+          "min": 7.45,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#height",
+          "samples": 184,
+          "min": 10.75,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "div:nth-child(3) > small",
+          "samples": 90,
+          "min": 7.46,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#climb",
+          "samples": 68,
+          "min": 10.88,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "div:nth-child(4) > small",
+          "samples": 67,
+          "min": 7.36,
+          "threshold": 4.5,
+          "below": 0
+        },
+        {
+          "selector": "#power",
+          "samples": 108,
+          "min": 10.73,
+          "threshold": 4.5,
+          "below": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "targets": [
+            "#heading",
+            "#goal",
+            "div:nth-child(1) > small",
+            "#speed",
+            "#instrument > div:nth-child(2) > small",
+            "#height",
+            "div:nth-child(3) > small",
+            "#climb",
+            "div:nth-child(4) > small",
+            "#power"
+          ],
+          "reason": [
+            "Element's background color could not be determined because element contains an image node",
+            "Element content is too short to determine if it is actual text content"
+          ]
+        }
+      ]
+    }
+  ],
+  "focusInDialog": 23,
+  "otherFocus": [
+    "BODY",
+    "BODY"
+  ],
+  "tabPresses": 25
+}

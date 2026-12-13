@@ -1,0 +1,27 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:06:31.007Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "pages": [
+    {
+      "touch": false,
+      "external": [],
+      "errors": [],
+      "activity": "navigation",
+      "verified": "keyboard cameras, pause and airframe editor"
+    },
+    {
+      "touch": true,
+      "external": [],
+      "errors": [],
+      "activity": "navigation",
+      "verified": "touch steering and map"
+    }
+  ]
+}

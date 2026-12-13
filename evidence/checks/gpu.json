@@ -1,0 +1,23 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:08:11.267Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "rows": [
+    "SDF portal · WebGL2 fragment pass\n56² · 0.10 ms submit · pass 69",
+    "Curl field · WebGL2 fragment pass\n56² · 0.00 ms submit · pass 192",
+    "Reaction diffusion · WebGL2 fragment pass\n56² · 0.10 ms submit · pass 288",
+    "Voronoi · WebGL2 fragment pass\n56² · 0.00 ms submit · pass 384",
+    "Afterimage · WebGL2 fragment pass\n56² · 0.10 ms submit · pass 477",
+    "Fluid advection · WebGL2 fragment pass\n56² · 0.00 ms submit · pass 573",
+    "Refraction · WebGL2 fragment pass\n56² · 0.00 ms submit · pass 669",
+    "Strange attractor · WebGL2 fragment pass\n56² · 0.10 ms submit · pass 792"
+  ],
+  "stress": "Strange attractor · WebGL2 fragment pass\n280² · 0.00 ms submit · pass 18",
+  "cancelled": true
+}

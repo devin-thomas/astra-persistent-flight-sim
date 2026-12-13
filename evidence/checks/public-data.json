@@ -1,7 +1,7 @@
 {
-  "commit": "ee54f069ab12cfb04427df76f8636b9f3f1cb7a2",
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
   "dirty": false,
-  "utc": "2026-12-13T22:11:00.275Z",
+  "utc": "2026-12-13T23:08:28.614Z",
   "platform": "linux",
   "arch": "x64",
   "cpu": "AMD EPYC 9V74 80-Core Processor",
@@ -15,7 +15,7 @@
     },
     "quakes": {
       "status": 200,
-      "samples": 16,
+      "samples": 17,
       "media": "application/json"
     },
     "atlas": {
@@ -24,9 +24,9 @@
       "media": "application/json"
     },
     "terrain": {
-      "status": 200,
+      "status": 503,
       "samples": null,
-      "media": "image/png"
+      "media": null
     }
   }
 }

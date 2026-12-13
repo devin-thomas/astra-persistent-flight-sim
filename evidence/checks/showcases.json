@@ -1,0 +1,91 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:08:56.584Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "backend": "webgl2",
+  "tested": [
+    {
+      "id": "living",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "atlas",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "dream",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "split",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "storm",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "anatomy",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "director",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "gpu",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "skies",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    },
+    {
+      "id": "pilot",
+      "showcase": true,
+      "inFlight": true,
+      "lab": 1.45
+    }
+  ],
+  "composed": [
+    {
+      "v": 1,
+      "id": "dream",
+      "value": 1.9
+    },
+    {
+      "v": 1,
+      "id": "director",
+      "value": 1
+    }
+  ],
+  "postcardSeed": 2061076937,
+  "browser429Fallback": true,
+  "after429Ticks": 600,
+  "errors": [],
+  "external": []
+}

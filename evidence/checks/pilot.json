@@ -1,0 +1,91 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:07:06.175Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "backend": "webgl2",
+  "uiClicks": 0,
+  "invalid": {
+    "ok": false,
+    "seq": 0,
+    "error": {
+      "code": "INVALID",
+      "detail": "command.value.pitch: Too big: expected number to be <=1"
+    }
+  },
+  "invalidField": {
+    "ok": false,
+    "seq": 0,
+    "error": {
+      "code": "INVALID",
+      "detail": "command: Unrecognized key: \"url\""
+    }
+  },
+  "old": {
+    "ok": false,
+    "seq": 1,
+    "error": {
+      "code": "SEQUENCE",
+      "detail": "Expected 21"
+    }
+  },
+  "cancelled": {
+    "ok": false,
+    "seq": 22,
+    "error": {
+      "code": "CANCELLED",
+      "detail": "Control returned to the pilot."
+    }
+  },
+  "trace": [
+    {
+      "tick": 2220,
+      "phase": "air",
+      "agl": 51.62104414633332,
+      "speed": 34.73270380456396
+    },
+    {
+      "tick": 4680,
+      "phase": "ground",
+      "agl": 0,
+      "speed": 46.7400061309057
+    },
+    {
+      "tick": 7080,
+      "phase": "ground",
+      "agl": 0,
+      "speed": 0
+    }
+  ],
+  "result": {
+    "v": 1,
+    "activity": "landing",
+    "value": 3.0142704894446593,
+    "unit": "m/s",
+    "tick": 4651
+  },
+  "identical": true,
+  "inputs": 3,
+  "events": [
+    "command",
+    "telemetry",
+    "takeover"
+  ],
+  "world": "dream",
+  "aircraft": "halo",
+  "experiment": {
+    "v": 1,
+    "id": "anatomy",
+    "value": 1.65
+  },
+  "camera": "director",
+  "capture": {
+    "width": 447,
+    "height": 275
+  }
+}

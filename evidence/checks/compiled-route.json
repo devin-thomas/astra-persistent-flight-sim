@@ -1,0 +1,17 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:05:45.064Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "entry": "api/flight.mjs",
+  "database": "in-memory SQLite",
+  "requests": 31,
+  "authenticatedContexts": 2,
+  "guestContexts": 1,
+  "permissions": "owner, spectator, copilot",
+  "revocations": 2
+}

@@ -1,0 +1,63 @@
+{
+  "commit": "dd5e4bf14add70c7b506a72c2653c7b7bf4a7b62",
+  "dirty": false,
+  "utc": "2026-12-13T23:09:31.123Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "browser": "160.0.8195.19",
+  "backend": "webgl2",
+  "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "method": "760×480 CSS px, 2 warm-ups, then 8 manual calls of 12 ticks each, with canvas render and forced single-pixel read. Includes JS, command handling, rendering, HUD and synchronization. CPU software adapter; not display FPS or hardware timing.",
+  "visual": "20x12 mean RGB blocks from a deterministic balanced cockpit-exterior screenshot; mean absolute tolerance <12/255.",
+  "simulationEqual": true,
+  "results": [
+    {
+      "name": "economy",
+      "framebuffer": [
+        532,
+        336
+      ],
+      "n": 8,
+      "p50ms": 46.8,
+      "p95ms": 52.4,
+      "tick": 120
+    },
+    {
+      "name": "balanced",
+      "framebuffer": [
+        760,
+        480
+      ],
+      "n": 8,
+      "p50ms": 101.4,
+      "p95ms": 117.5,
+      "tick": 120,
+      "visualMeanError": 0
+    },
+    {
+      "name": "enhanced",
+      "framebuffer": [
+        760,
+        480
+      ],
+      "n": 8,
+      "p50ms": 169.5,
+      "p95ms": 182.4,
+      "tick": 120
+    },
+    {
+      "name": "extreme",
+      "framebuffer": [
+        873,
+        552
+      ],
+      "n": 8,
+      "p50ms": 310.2,
+      "p95ms": 410.2,
+      "tick": 120
+    }
+  ]
+}
