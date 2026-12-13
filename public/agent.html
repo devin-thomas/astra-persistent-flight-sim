@@ -46,5 +46,45 @@ await send({type:'controls', value:{roll:.21}})
 api.cancel()</pre>
 <p>Use <code>clock</code> with <code>manual:true</code> before <code>advance</code>. Manual stepping yields to allow cancellation. In normal time the renderer and flight clock run independently. The control surface does not evaluate code or accept arbitrary URLs. Shared flight requires a separate server-issued grant.</p>
 <p><a href="/api/flight?op=schema">Local JSON Schema and examples</a> · <a href="/openapi.json">Remote OpenAPI</a></p>
+<h2>Remote agent</h2>
+<p>Sign in with an independent pilot account in this browser. In the other browser the host creates a Shared Skies room. In this separate signed-in console, join as an observer. Keep this tab open. Poll every few seconds to maintain the lease. The host must select your six-character ID and grant agent control for an aircraft before you can command it.</p>
+<pre>const client = crypto.randomUUID()
+const room = prompt('Private room code')
+const post = async body =&gt; {
+  const response = await fetch('/api/flight?op=room', {
+    method:'POST', credentials:'same-origin',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({...body, client, room})
+  })
+  const reply = await response.json()
+  if (!response.ok) throw Error(reply.error)
+  return reply
+}
+let state = await post({action:'join', alias:'Flight lab'})
+console.log('Confirm with host:',state.me.slice(0,6))
+const watch = setInterval(async () =&gt; {
+  try {
+    const next = await post({action:'sync'})
+    if (next.revision &gt;= state.revision) state=next
+  } catch { clearInterval(watch) }
+}, 1800)
+const fly = async command =&gt; {
+  state = await post({action:'do',
+    seq:state.next,grant:state.grant.id,command})
+  return state
+}</pre>
+<p>After the grant, await each command. Check the selected aircraft. A world change needs the extra world permission. A capture returns a request ID; request the image in the next 15 seconds. A 409 response means it is not ready yet. Revocation denies retrieval.</p>
+<pre>await fly({type:'controls',value:{roll:.12}})
+await fly({type:'telemetry'})
+console.log(state.aircraft)
+await fly({type:'controls',value:{roll:0}})
+const shot = await fly({type:'capture'})
+const image = await post({action:'image',
+  request:shot.requested,grant:shot.grant.id})
+console.log(image.image.length)
+await fly({type:'cancel'})
+clearInterval(watch)
+await post({action:'leave',seq:state.next})</pre>
+<p>On a lost response, sync before sending again. A stale sequence is rejected. A revoked grant will not work after reconnection. Never paste or export cookies. Local flight continues when room service is unavailable.</p>
 </main>
 </html>

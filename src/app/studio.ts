@@ -1,3 +1,4 @@
+import {networkPanel} from './network.ts'
 import {pilotPanel} from './agent.ts'
 import {patterns,Pattern} from '../experiments/loom.ts'
 import {select} from './html.ts'
@@ -61,7 +62,7 @@ function cameraControls(rt:Runtime){
 }
 export function openStudio(ui:UI,id:Experiment){
  const rt=ui.rt
- ui.show('studio:'+id,catalog[id].title,detail(rt,id))
+ ui.show('studio:'+id,catalog[id].title,detail(rt,id));networkPanel(ui)
 }
 export function jump(rt:Runtime,p:{x:number,y:number,z:number}){
  const f=rt.flight
@@ -156,6 +157,8 @@ export function instruments(rt:Runtime){
   put('anatomy','Lift '+Math.round(v.lift)+' N · Weight '+Math.round(v.weight)+' N\nThrust '+Math.round(v.thrust)+' N · Drag '+Math.round(v.drag)+' N\n'+v.load.toFixed(2)+' g · α '+(v.aoa*180/Math.PI).toFixed(1)+'°')
  }
  if(r.activeIn('dream'))put('dream','Seed '+f.setup.world.seed+' · '+(rt.score.context?'Sound on':'Tap for sound'))
+ if(r.activeIn('split'))put('split',rt.connected?'Paired · '+s.tick:'Local instruments · '+s.tick)
+ if(r.activeIn('skies')&&!rt.connected)put('skies','Solo · open to connect')
  if(r.activeIn('pilot'))put('pilot',(rt.automated?'Scripted':'Local controls')+' · tick '+s.tick)
  if(r.activeIn('director'))put('director',(rt.director.recorder?'● REC · ':'')+rt.view.mode+' · '+rt.director.sequence.frames.length+' frames')
 }

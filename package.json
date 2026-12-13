@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/openapi.mjs",
     "check": "tsc --noEmit",
     "browser": "node scripts/cloud.mjs",
     "verify": "npm run build && npm test && npm run browser",
@@ -21,7 +21,9 @@
     "migrate": "node scripts/migrate.mjs",
     "dev:isolated": "ASTRA_LOCAL=1 vite --host 127.0.0.1",
     "schema": "node scripts/postgres.mjs",
-    "pilot": "node scripts/pilot.mjs"
+    "pilot": "node scripts/pilot.mjs",
+    "shared": "node scripts/shared.mjs",
+    "split": "node scripts/split.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

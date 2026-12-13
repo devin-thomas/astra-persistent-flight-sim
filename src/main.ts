@@ -1,4 +1,6 @@
 import {openShare} from "./app/cloud.ts"
+import {companionScreen} from './app/companion.ts'
+import './app/companion.css'
 import {fromHash} from './app/locker.ts'
 import './app/style.css'
 import './app/mobile.css'
@@ -8,6 +10,7 @@ import {diagnostic} from './view/render.ts'
 import {el} from './app/html.ts'
 
 async function main(){
+ if(new URLSearchParams(location.search).get('companion')==='1'){companionScreen();return}
  const rt=new Runtime()
  const ui=new UI(rt)
  const params=new URLSearchParams(location.search)

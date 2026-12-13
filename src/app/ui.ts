@@ -1,3 +1,6 @@
+import {Companion} from './companion.ts'
+import {Connection} from './connection.ts'
+import {networkPanel,networkAction} from './network.ts'
 import {Pilot} from './agent.ts'
 import {cloudAction} from "./cloud.ts"
 import {bookAction} from './locker.ts'
@@ -20,10 +23,13 @@ import type {ActivityId} from '../engine/activity.ts'
 export class UI{
  rt:Runtime
  pilot:Pilot
+ companion:Companion
+ network:Connection
  panel:HTMLDialogElement
  timeout=0
  constructor(rt:Runtime){
   this.rt=rt;this.pilot=new Pilot(this)
+  this.companion=new Companion(rt);this.network=new Connection(this);this.network.redraw=()=>networkPanel(this)
   el('root').innerHTML=shell
   const panel=this.panel=el<HTMLDialogElement>('panel')
   panel.addEventListener('cancel',e=>{e.preventDefault();this.close()})
@@ -61,7 +67,7 @@ export class UI{
     window.clearTimeout(this.timeout);el('notice').hidden=false;el('notice').textContent=text
     this.timeout=window.setTimeout(()=>el('notice').hidden=true,3000)
   }
-  rt.onUpdate=()=>{updateHUD(rt);instruments(rt)}
+  rt.onUpdate=()=>{updateHUD(rt);instruments(rt);const c=el('companionState');if(c)c.textContent=this.companion.status}
   rt.onLoad=()=>this.sync();rt.onData=()=>{if(rt.activePanel==='sources')this.do('sources')}
   gestures(rt,action=>this.do(action))
   document.addEventListener('keydown',e=>{if(e.shiftKey&&e.code==='Escape'){e.preventDefault();this.do('safe')}})
@@ -102,6 +108,7 @@ export class UI{
  do(action:string){void this.act(action).catch(e=>this.error(e))}
  async act(action:string){
   const rt=this.rt,f=rt.flight
+  if(await networkAction(this,action))return
   if(action.startsWith("agent:")){
     const mode=action.split(":")[1]
     if(mode==="stop"){this.pilot.stop();this.fly()}

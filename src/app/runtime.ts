@@ -96,6 +96,7 @@ export class Runtime {
  failed=false
  stopped=false
  connected=false
+ sharedFrame=()=>{}
  beforeTick=()=>{}
  afterFrame=()=>{}
  takeOver=()=>{}
@@ -187,7 +188,8 @@ export class Runtime {
   const delta=this.previous?now-this.previous:0
   this.previous=now
   try{
-   if(!this.menu&&!this.modal&&!this.flight.state.paused){
+   if(this.connected){this.input.poll(Array.from(navigator.getGamepads?.()??[]));this.sharedFrame()}
+   else if(!this.menu&&!this.modal&&!this.flight.state.paused){
     this.input.poll(Array.from(navigator.getGamepads?.()??[]))
     this.clock.pump(clamp(delta/1000,0,.35),()=>this.advance())
    }

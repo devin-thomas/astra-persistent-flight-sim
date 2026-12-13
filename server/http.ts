@@ -1,3 +1,4 @@
+import {room} from './rooms.ts'
 import type {IncomingMessage,ServerResponse} from 'node:http'
 import {z} from 'zod'
 import {fromNodeHeaders} from 'better-auth/node'
@@ -59,6 +60,7 @@ export async function servePrivate(req:IncomingMessage,res:ServerResponse,url:UR
  const user=await s.auth.api.getSession({headers:fromNodeHeaders(req.headers),query:{disableRefresh:true,disableCookieCache:true}})
  if(op==='me')return send(res,{signedIn:!!user,local:!process.env.VERCEL&&s.origin.startsWith('http://')})
  if(!user)throw new Problem(401,'Sign in for this private action.')
+ if(op==='room')return send(res,await room(s.db,{uid:user.user.id,session:user.session.id},await readBody(req)))
  if(op==='library')return send(res,await library(s.db,user.user.id,await readBody(req)))
  throw new Problem(404,'Unknown operation')
 }
