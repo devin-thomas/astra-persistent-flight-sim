@@ -5,3 +5,4 @@ This is an engineering ledger, not a release announcement. Each row names a repr
 | Ticket | Check | Proof or limitation |
 | --- | --- | --- |
 | 001 | npm ci && npm run verify | Node 24.24.0, npm 11.21.3, seed 1773. Fresh lockfile install, strict TypeScript, Vite release build, Node fixture, Playwright 1.66.0 and Chrome for Testing 160.0.8195.19. Cloud shell uses the matching headless shell in single-process mode because the full browser requires an unavailable local process socket. Test artifacts go to .test-output. |
+| 002 | npm test (sim.test.ts) | 120 Hz SI point mass, coordinated bank, soft stall and ground collision. Scripted takeoff, approach to full stop, energy recovery, crash/recover, pause/reset, and exact 20-second trace equality at 24/60/120/165 Hz. |
