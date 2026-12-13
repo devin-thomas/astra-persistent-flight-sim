@@ -28,3 +28,9 @@ Flight uses original mesh lofts, original symbols, synthesized sounds and seeded
   2015. All rights reserved;
 * United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
   courtesy of the U.S. Geological Survey.
+
+## Atlas postcards
+
+The Atlas composer turns a selected place into an original fictional race, camera track and flight briefing. It hashes the validated marker, maps longitude to heading and absolute latitude to relief, and selects a matching camera track and aircraft. This is not a reconstruction of the article subject or a generated claim about it. The article URL is built only from an integer ID. Exported cards keep source and license labels. A synthetic marker works offline. No live text is executed or interpreted as instructions.
+
+A crawling integration was available for development, not established as an authorized no-cost runtime for this site. Metered AI generation was not approved. Neither adapter was activated. No language model, Firecrawl quota, extra subscription or visitor key was used. The keyless article lookup and local creative transformation do different jobs. A subsequent provider must add a distinct capability and pass a separate terms, data-rights, security and budget check.

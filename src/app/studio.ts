@@ -1,4 +1,5 @@
 import {networkPanel} from './network.ts'
+import {cardSelector,openCard} from './postcard.ts'
 import {pilotPanel} from './agent.ts'
 import {patterns,Pattern} from '../experiments/loom.ts'
 import {select} from './html.ts'
@@ -33,7 +34,7 @@ function safeLink(site:Site){
  return link?'<a href="'+link+'" rel="noopener noreferrer" target="_blank">Read on Wikipedia ↗</a>':'Synthetic marker'
 }
 export function atlasList(rt:Runtime){
- return '<h3>Internet Atlas</h3><p>Choose an article to start an approach. Enter its beacon to inspect the source. Article titles and coordinates: Wikipedia contributors, CC BY-SA 4.0.</p>'+
+ return cardSelector(rt)+'<h3>Internet Atlas</h3><p>Choose an article to start an approach. Enter its beacon to inspect the source. Article titles and coordinates: Wikipedia contributors, CC BY-SA 4.0.</p>'+
  rt.data.payload.atlas.map((site,i)=>'<div class="row">'+button('article:'+i,site.title)+' '+safeLink(site)+'</div>').join('')
 }
 function detail(rt:Runtime,id:Experiment){
@@ -91,6 +92,7 @@ export async function studioAction(ui:UI,action:string){
   return true
  }
  switch(op){
+  case 'card':openCard(ui,num('cardSite'));break
   case 'runField':rt.playground.pattern=Pattern.parse(num('pattern'));ui.fly();break
   case 'continue':ui.fly();break
   case 'clearAll':r.clear();ui.do('flight');break

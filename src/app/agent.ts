@@ -1,5 +1,6 @@
 import {Envelope,describe,hop,type LocalAction} from '../engine/commands.ts'
 import {neutral} from '../engine/sim.ts'
+import {compose,flyCard} from './postcard.ts'
 import {snapshot,restore} from './locker.ts'
 import type {Runtime} from './runtime.ts'
 import type {UI} from './ui.ts'
@@ -101,6 +102,7 @@ export class Pilot{
   if(c.type==='capture')return {image:await asDataURI(await rt.still()),tick:rt.flight.state.tick}
   this.script=null
   switch(c.type){
+   case 'postcard':{const card=compose(rt,c.index);if(c.fly)flyCard(ui,card);return card}
    case 'load':case 'world':case 'aircraft':
     rt.load(c.type==='load'?c.setup:c.type==='world'?{...current,world:c.world,departure:undefined}:{...current,aircraft:c.aircraft})
     break

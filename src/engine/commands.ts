@@ -24,6 +24,7 @@ export const Action=z.discriminatedUnion('type',[
 export type Action=z.infer<typeof Action>
 export const LocalAction=z.discriminatedUnion('type',[
  ...Action.options,
+ z.strictObject({type:z.literal('postcard'),index:z.int().min(0).max(49),fly:z.boolean()}),
  z.strictObject({type:z.literal('advance'),ticks:z.int().positive()}),
  z.strictObject({type:z.literal('clock'),manual:z.boolean()}),
  z.strictObject({type:z.literal('start')})
