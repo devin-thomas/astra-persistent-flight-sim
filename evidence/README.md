@@ -10,3 +10,4 @@ This is an engineering ledger, not a release announcement. Each row names a repr
 | 004 | aircraft.test.ts | Four independent analytical cruise runs, validation and model lifecycle. Editing UI tested in guest suite. |
 | 005 | world-input.test.ts | Repeatable spawn, curated route, failure fallback and aborted old resources. |
 | 006 | world-input.test.ts | Keyboard, touch, mouse, gamepad and independent throttle mapping, dead zones and hotplug. Real hardware not exercised. |
+| 007 | npm run browser && npm run guest | Fresh isolated desktop and touch Chrome contexts each completed Navigation with zero requests outside the app origin and no page errors. Keyboard cycling, pause, Lab configuration, actual injected touch steering, heading change, map. Activities test scores scripted gate and exploration paths and a runway touchdown. |

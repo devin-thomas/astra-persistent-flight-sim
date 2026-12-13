@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build",
     "check": "tsc --noEmit",
     "browser": "node scripts/cloud.mjs",
-    "verify": "npm run build && npm test && npm run browser"
+    "verify": "npm run build && npm test && npm run browser",
+    "guest": "node scripts/guest.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

@@ -1,35 +1,19 @@
-import * as T from 'three/webgpu'
-import { graphics, release, diagnostic, readback, computeProbe } from './view/render.ts'
+import './app/style.css'
+import './app/mobile.css'
+import {Runtime} from './app/runtime.ts'
+import {UI} from './app/ui.ts'
+import {diagnostic} from './view/render.ts'
+import {el} from './app/html.ts'
 
-const root = document.getElementById('root')!
-async function start(forceGL: boolean) {
-  const scene = new T.Scene()
-  scene.background = new T.Color('#79c5ee')
-  const camera = new T.PerspectiveCamera(52, innerWidth / innerHeight, 0.1, 3000)
-  camera.position.set(0, 1.25, 5)
-  camera.lookAt(0, 0, 0)
-  scene.add(new T.Mesh(new T.IcosahedronGeometry(1.5, 1), new T.MeshNormalMaterial({ flatShading: true })))
-  try {
-    const g = await graphics((message) => {
-      console.error('Lost', message)
-      release(scene)
-      void g.dispose().catch(() => {})
-      void start(true)
-    }, forceGL)
-    root.innerHTML = ''
-    g.mount(root)
-    g.resize()
-    g.renderer.render(scene, camera)
-    Object.assign(window, {
-      flightProbe: async () => ({
-        backend: g.backend,
-        frame: await readback(g, scene, camera),
-        compute: await computeProbe(g.device),
-      }),
-    })
-  } catch (e) {
-    console.error(e)
-    diagnostic(root)
-  }
+async function main(){
+ const rt=new Runtime()
+ const ui=new UI(rt)
+ const params=new URLSearchParams(location.search)
+ try{
+  await rt.init(params.get('backend')==='webgl2')
+  ui.sync()
+  Object.assign(window,{flightProbe:()=>rt.probe()})
+  requestAnimationFrame(rt.loop)
+ }catch(e){console.error(e);diagnostic(el('root'))}
 }
-void start(new URLSearchParams(location.search).get('backend') === 'webgl2')
+void main()

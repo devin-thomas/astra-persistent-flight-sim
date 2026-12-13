@@ -176,10 +176,10 @@ export function aircraftModel(a: Aircraft) {
       body.add(fin)
       if (jet || side === 1) {
         const finG = new T.Shape()
-        finG.moveTo(0.22, -(tail - 2.03))
-        finG.lineTo(top, -(tail - 0.93))
-        finG.lineTo(top, -(tail - 0.32))
-        finG.lineTo(0.25, -tail)
+        finG.moveTo(0.22, (tail - 2.03))
+        finG.lineTo(top, (tail - 0.93))
+        finG.lineTo(top, (tail - 0.32))
+        finG.lineTo(0.25, tail)
         finG.closePath()
         const m = mesh(
           fin,

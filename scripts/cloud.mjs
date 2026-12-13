@@ -11,7 +11,7 @@ await run(async (browser, origin) => {
   for (const backend of ['webgpu', 'webgl2']) {
     await page.goto(origin + (backend === 'webgl2' ? '/?backend=webgl2' : '/'))
     await page.waitForFunction(
-      () => !!window.flightProbe || !!document.querySelector('[role="alert"]'),
+      () => !!window.flightProbe || !!document.querySelector('main[role="alert"]'),
       undefined,
       { timeout: 18000 },
     )
