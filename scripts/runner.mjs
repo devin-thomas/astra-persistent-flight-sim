@@ -29,9 +29,10 @@ export async function run(test) {
       executablePath: process.env.CHROME_BIN || undefined,
       headless: true,
       args: [
-        ...(process.env.ASTRA_SINGLE_PROCESS ? ['--single-process', '--no-zygote', '--in-process-gpu'] : []),
         '--enable-unsafe-swiftshader',
         '--use-angle=swiftshader',
+        '--use-vulkan=swiftshader',
+        '--use-webgpu-adapter=swiftshader',
         '--enable-unsafe-webgpu',
         '--enable-features=Vulkan',
         '--disable-vulkan-surface',
