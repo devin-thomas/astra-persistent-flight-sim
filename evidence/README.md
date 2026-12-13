@@ -13,3 +13,11 @@ This is an engineering ledger, not a release announcement. Each row names a repr
 | 007 | npm run browser && npm run guest | Fresh isolated desktop and touch Chrome contexts each completed Navigation with zero requests outside the app origin and no page errors. Keyboard cycling, pause, Lab configuration, actual injected touch steering, heading change, map. Activities test scores scripted gate and exploration paths and a runway touchdown. |
 | 008–010 | data.test.ts, world-input.test.ts, probe.mjs | Mode selection, public provenance, coalescing, 429, stale recovery, real normalized fixtures, date line, 14 runway approaches, recorded KSAT terrain and coarse fallback, editable seed, generation cleanup. Optional live results separate. |
 | 011 | quality.test.ts | Four real density profiles; 240-frame escalation, 35-frame retreat, cooldown, manual override, explicit stress opt-in and safe cancel. Physical throughput pending. |
+| 012 | experiments.test.ts | Start, update, cancel, serialize and compose all ten registry entries. Browser exercises Anatomy plus Director. |
+| 013 | npm run studio | Recorded KSAT weather drives simulated drift, cloud and lighting. Provider failures separately exercised. |
+| 014 | npm run studio | Projected geographic article, approach, reach event and safe Wikipedia page-ID URL. |
+| 015 | npm run studio | Seeded 714 environment, Web Audio starts only after Play action. No speaker audibility claim. |
+| 016 | npm run studio | Normalized USGS data maps to physical field. Synthetic variant tested. |
+| 017 | npm run studio | Instrument and force overlays use the flight solver’s own measurements. |
+| 018 | npm run studio | Camera JSON replay, still PNG pixel variance, real MediaRecorder WebM decoded via ffprobe. Software timing is not a 60 fps guarantee. |
+| 019 | npm run gpu | Eight visual modes in an independent WebGL2 texture pipeline, 56² to 280², explicit stress opt-in, Shift + Escape recovery. Milliseconds shown are CPU submission, not GPU throughput. |

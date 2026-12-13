@@ -24,7 +24,7 @@ export function landscape(w:World,quality:Density){
    const x=dx+w.origin.x,z=dz+w.origin.z,h=w.raw(x,z)
    buffer.set([dx,h,dz],k);sea.set([dx,-.06,dz],k)
    const detail=noise(x*.0025,z*.0025,cfg.seed+5)
-   const y=h-(cfg.kind==='earth'?cfg.elevation:0)
+   const y=cfg.kind==='earth'?Math.max(25,h-cfg.elevation+98+detail*44):h
    scratch.copy(coast).lerp(grass,smooth(2,19,y)).lerp(forest,smooth(22,130,y)*(.5+detail*.65))
     .lerp(stone,smooth(182,405,y+detail*97)).lerp(snow,smooth(430,515,y+detail*117))
     .multiplyScalar(.72+rand()*.24+detail*.29)

@@ -77,7 +77,7 @@ export class View{
   if(menu){
    const wide=flight.aircraft.id==='glider'
    const az=-0.72+Math.sin(time*.16)*.063-s.heading
-   const distance=(wide?1.4:1)*(narrow?13.6/aspect:14.8/Math.min(1,aspect*.69))
+   const distance=(innerHeight<560&&!narrow?1.22:1)*(wide?1.4:1)*(narrow?13.6/aspect:14.8/Math.min(1,aspect*.69))
    camera.fov=42
    camera.position.set(Math.sin(az)*distance,distance*(narrow?.14:.132),Math.cos(az)*distance).add(p)
    camera.lookAt(p)

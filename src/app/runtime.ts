@@ -1,3 +1,8 @@
+import {Playground} from '../experiments/loom.ts'
+import {Registry} from '../experiments/registry.ts'
+import {Sculpture} from '../experiments/sculpt.ts'
+import {Score} from '../experiments/fields.ts'
+import {Director,track} from '../experiments/director.ts'
 import {Budget} from '../engine/quality.ts'
 import {Stream} from '../providers/terrain.ts'
 import {fixture,observe} from '../providers/sources.ts'
@@ -10,6 +15,25 @@ import {FixedClock,STEP,type Command} from '../engine/sim.ts'
 import {clamp} from '../engine/random.ts'
 
 export class Runtime {
+ playground=new Playground()
+ registry=new Registry()
+ director=new Director()
+ score=new Score()
+ sculpture=new Sculpture()
+ constructor(){
+  this.registry.lifecycle=(config)=>{
+   if(config.id==='director'){this.director.start=this.flight.state.tick;this.view.mode='director'}
+   return ()=>{
+    if(config.id==='dream')this.score.stop()
+    if(config.id==='gpu')this.playground.cancel()
+    if(config.id==='director'){this.view.mode='chase';if(this.director.recorder)void this.director.end().catch(()=>{})}
+   }
+  }
+ }
+ async still():Promise<Blob>{
+  this.draw()
+  return new Promise((resolve,reject)=>this.g.canvas.toBlob(b=>b?resolve(b):reject(new Error('Still capture unavailable')),'image/png'))
+ }
  stream=new Stream()
  mode:Mode='recorded'
  data:Observation=fixture('recorded',original.world.seed)
@@ -49,7 +73,7 @@ export class Runtime {
  budget=new Budget(this.touch||innerWidth<700)
  quality=this.budget.levels
  safe(){
-  this.budget.safe();this.quality=this.budget.levels;this.rebuild()
+  this.registry.remove('gpu');this.budget.safe();this.quality=this.budget.levels;this.rebuild()
   this.notice('Restored economy settings')
  }
  started=performance.now()
@@ -94,7 +118,7 @@ export class Runtime {
    this.automated=false;this.clock.remainder=0;this.previous=0
    this.stream.signal.abort()
    this.stream=nextStream;this.stream.onChange=()=>{this.dirtyTerrain=true}
-   this.flight=next;this.view=v;this.refresh();this.onLoad()
+   this.flight=next;this.view=v;this.director.start=0;this.refresh();this.onLoad()
  }
  rebuild(){
    const next=new View(this.g,this.flight,this.quality)
@@ -108,7 +132,7 @@ export class Runtime {
  }
  advance(){
    const s=this.flight.state
-   this.flight.advance(this.automated?s.controls:this.input.sample(s.controls,STEP))
+   this.flight.advance(this.automated?s.controls:this.input.sample(s.controls,STEP),this.registry.wind(this.data.payload.weather))
  }
  draw(){
    const t=(performance.now()-this.started)/1000
@@ -118,7 +142,11 @@ export class Runtime {
     if(this.dirtyTerrain)this.view.rebuildTerrain()
    }
    this.dirtyTerrain=false
-   this.view.draw(this.menu,t,this.reduced)
+   const s=this.flight.state
+   if(this.view.mode==='director')this.view.pose=track(this.director.sequence,(s.tick-this.director.start)*STEP*this.registry.parameter('director'))
+   this.sculpture.paint(this);this.playground.render(this)
+   this.score.respond(s,this.registry,this.menu||s.paused||this.modal||document.hidden)
+   this.view.draw(this.menu,t,this.reduced,this.registry.darkness(this.data.payload.weather))
    this.lastRender=t
  }
  async probe(){

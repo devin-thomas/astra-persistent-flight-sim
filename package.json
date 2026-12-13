@@ -13,7 +13,9 @@
     "check": "tsc --noEmit",
     "browser": "node scripts/cloud.mjs",
     "verify": "npm run build && npm test && npm run browser",
-    "guest": "node scripts/guest.mjs"
+    "guest": "node scripts/guest.mjs",
+    "studio": "node scripts/studio.mjs",
+    "gpu": "node scripts/gpu.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

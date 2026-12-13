@@ -87,3 +87,15 @@ output{float:right;color:var(--grass)}
 kbd{font:500 12px var(--mono);padding:3px 6px;border:1px solid #ffffff55;border-radius:5px}
 .touch{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.show-item{padding:16px 0;border-top:1px solid var(--line)}
+.show-item>div{display:flex;gap:10px;align-items:center}
+.show-item p{margin:10px 0}
+.show-item button{margin:4px 8px 4px 0;font-size:14px}
+.show-item label{margin-top:12px}
+.serial{font:var(--small);color:var(--grass)}
+.readout{display:grid;gap:3px;padding:4px 0 10px}
+.readout button{font-size:14px;text-align:left;color:var(--grass);padding:5px 0;min-height:32px;background:none;border:none}
+.readout span{white-space:pre-line;font:500 11px/1.5 var(--mono)}
+#instruments{max-width:min(29vw,290px)}
+@media(max-width:610px){.gallery{grid-template-columns:1fr}.show-item{padding:12px 0}#instruments{max-width:56vw;max-height:21dvh;padding:8px 12px;top:18%;font-size:11px}#instruments button{min-height:36px}}
