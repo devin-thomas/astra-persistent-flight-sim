@@ -1,0 +1,40 @@
+{
+  "name": "astra-persistent-flight-sim",
+  "version": "0.1.0",
+  "description": "",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "browser": "node scripts/cloud.mjs",
+    "verify": "npm run build && npm test && npm run browser"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "npm@11.21.3",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@types/node": "24.19.5",
+    "@types/three": "0.187.0",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

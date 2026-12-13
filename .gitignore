@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+.vercel/
+.env*
+!.env.example
+dist/
+.test-output/
+*.sqlite*
+playwright-report/
+test-results/
+.DS_Store

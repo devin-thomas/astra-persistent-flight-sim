@@ -1,0 +1,3 @@
+# Ideas
+
+These are optional extensions, not parked accepted requirements. The specification includes all agreed broad capabilities and concrete representative showcases. Extra aircraft families and world art variants beyond the representative implementations, historical time travel beyond ordinary recorded-data replay, and additional specialized datasets remain candidates. The separate December 13 rendering vocabulary is reserved for a later enrichment pass, not a prerequisite for the current complete scope. No paid duplicate data feeds, mandatory player BYOK or speculative application quotas are part of this project.

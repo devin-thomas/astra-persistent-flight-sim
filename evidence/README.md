@@ -1,0 +1,7 @@
+# Flight evidence
+
+This is an engineering ledger, not a release announcement. Each row names a reproducible command or a concrete gap. Browser checks run on a cloud CPU with isolated SwiftShader. This is not a measurement of a graphics card or phone. Production and physical checks remain separate.
+
+| Ticket | Check | Proof or limitation |
+| --- | --- | --- |
+| 001 | npm ci && npm run verify | Node 24.24.0, npm 11.21.3, seed 1773. Fresh lockfile install, strict TypeScript, Vite release build, Node fixture, Playwright 1.66.0 and Chrome for Testing 160.0.8195.19. Cloud shell uses the matching headless shell in single-process mode because the full browser requires an unavailable local process socket. Test artifacts go to .test-output. |
