@@ -21,3 +21,4 @@ This is an engineering ledger, not a release announcement. Each row names a repr
 | 017 | npm run studio | Instrument and force overlays use the flight solver’s own measurements. |
 | 018 | npm run studio | Camera JSON replay, still PNG pixel variance, real MediaRecorder WebM decoded via ffprobe. Software timing is not a 60 fps guarantee. |
 | 019 | npm run gpu | Eight visual modes in an independent WebGL2 texture pipeline, 56² to 280², explicit stress opt-in, Shift + Escape recovery. Milliseconds shown are CPU submission, not GPU throughput. |
+| 020 | npm run archive and archive.test.ts | Guest jet save, reload, replay, cross-context inline configuration, failed checksum import preserving prior data, v1 migration and exact 7,200-step trajectory including terrain and wind changes. |

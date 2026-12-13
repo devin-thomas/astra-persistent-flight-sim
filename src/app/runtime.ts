@@ -1,3 +1,5 @@
+import {Tape,Playback,type FlightSession} from '../engine/archive.ts'
+import {Ghost} from '../view/ghost.ts'
 import {Playground} from '../experiments/loom.ts'
 import {Registry} from '../experiments/registry.ts'
 import {Sculpture} from '../experiments/sculpt.ts'
@@ -41,10 +43,19 @@ export class Runtime {
  loading=new AbortController()
  dirtyTerrain=false
  flight=new Flight(original,this.stream.sample)
+ tape=new Tape(this.flight,this.stream)
+ playback?:Playback
+ ghost?:Ghost
+ startGhost(s:FlightSession){
+  if(s.replay.path.length<2)throw new Error('Record a longer flight before racing its ghost.')
+  this.mode='recorded';this.load(s.config.setup)
+  this.stream.choose('recorded',s.config.setup.world.center,s.replay.terrain[0]?.tiles??[])
+  this.dirtyTerrain=true;this.ghost=new Ghost(s.replay.path)
+ }
  onData:()=>void=()=>{}
  setMode(mode:Mode){
   this.mode=mode
-  this.stream.choose(mode,this.flight.setup.world.center)
+  this.stream.choose(mode,this.flight.setup.world.center);if(!this.playback)this.tape.recordTerrain(this.flight.state.tick,this.stream)
   this.dirtyTerrain=true
   this.refresh()
  }
@@ -114,11 +125,11 @@ export class Runtime {
    const next=new Flight(config,nextStream.sample)
    next.progress=this.flight.progress
    const v=new View(this.g,next,this.quality)
-   this.view.release();this.flight.release();this.input.clear()
+   this.ghost?.dispose();this.ghost=undefined;this.view.release();this.flight.release();this.input.clear()
    this.automated=false;this.clock.remainder=0;this.previous=0
    this.stream.signal.abort()
-   this.stream=nextStream;this.stream.onChange=()=>{this.dirtyTerrain=true}
-   this.flight=next;this.view=v;this.director.start=0;this.refresh();this.onLoad()
+   this.stream=nextStream;this.stream.onChange=()=>{this.dirtyTerrain=true;if(!this.playback)this.tape.recordTerrain(this.flight.state.tick,this.stream)}
+   this.flight=next;this.view=v;this.playback=undefined;this.tape=new Tape(next,this.stream);this.director.start=0;this.refresh();this.onLoad()
  }
  rebuild(){
    const next=new View(this.g,this.flight,this.quality)
@@ -128,23 +139,34 @@ export class Runtime {
  camera(mode:CameraMode){this.view.mode=mode;this.notice(mode==='orbit'?'Orbit · drag to turn, scroll to zoom':mode[0].toUpperCase()+mode.slice(1)+' camera')}
  apply(c:Command){
    this.flight.apply(c)
-   if(c.type==='reset'||c.type==='recover'){this.input.clear();this.automated=false;this.clock.remainder=0}
+   if(c.type==='reset'||c.type==='recover'){this.input.clear();this.automated=false;this.clock.remainder=0;this.playback=undefined;this.tape=new Tape(this.flight,this.stream);this.director.start=this.flight.state.tick}
  }
  advance(){
    const s=this.flight.state
-   this.flight.advance(this.automated?s.controls:this.input.sample(s.controls,STEP),this.registry.wind(this.data.payload.weather))
+   if(s.paused)return
+   if(this.playback){
+    if(!this.playback.step(this.flight,this.stream)){
+     this.playback=undefined;s.paused=true;this.notice('Replay complete')
+    }
+    return
+   }
+   if(s.phase==='crashed')return
+   const current=this.automated?s.controls:this.input.sample(s.controls,STEP)
+   const wind=this.registry.wind(this.data.payload.weather)
+   this.tape.record(s,current,wind)
+   this.flight.advance(current,wind)
  }
  draw(){
    const t=(performance.now()-this.started)/1000
    if(this.flight.setup.world.kind==='earth'){
     const {x,z,y}=this.flight.state
     this.stream.request(this.flight.world.geo(x,z),y>2500?10:this.quality.range>10000?12:11)
-    if(this.dirtyTerrain)this.view.rebuildTerrain()
+    if(this.dirtyTerrain){this.view.rebuildTerrain();if(!this.playback)this.tape.recordTerrain(this.flight.state.tick,this.stream)}
    }
    this.dirtyTerrain=false
    const s=this.flight.state
    if(this.view.mode==='director')this.view.pose=track(this.director.sequence,(s.tick-this.director.start)*STEP*this.registry.parameter('director'))
-   this.sculpture.paint(this);this.playground.render(this)
+   this.ghost?.update(this.view,s.tick);this.sculpture.paint(this);this.playground.render(this)
    this.score.respond(s,this.registry,this.menu||s.paused||this.modal||document.hidden)
    this.view.draw(this.menu,t,this.reduced,this.registry.darkness(this.data.payload.weather))
    this.lastRender=t

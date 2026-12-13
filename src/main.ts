@@ -1,3 +1,4 @@
+import {fromHash} from './app/locker.ts'
 import './app/style.css'
 import './app/mobile.css'
 import {Runtime} from './app/runtime.ts'
@@ -12,6 +13,7 @@ async function main(){
  try{
   await rt.init(params.get('backend')==='webgl2')
   ui.sync()
+  if(location.hash.startsWith('#flight=')){try{fromHash(rt,location.hash)}catch{rt.notice('Invalid configuration link. Starting with the default flight.')}}
   Object.assign(window,{flightProbe:()=>rt.probe()})
   requestAnimationFrame(rt.loop)
  }catch(e){console.error(e);diagnostic(el('root'))}
