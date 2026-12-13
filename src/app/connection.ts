@@ -103,7 +103,7 @@ export class Connection{
   const id=s.grant.craft,b=s.aircraft.find(a=>a.id===id)!,a=p?.aircraft.find(a=>a.id===id)
   const t=(now-this.arrival)/Math.max(1,Math.min(600,s.serverTime-(p?.serverTime??s.serverTime)))
   const rt=this.rt,f=rt.flight
-  f.state=interpolate(a,b,t)
+  Object.assign(f.state,interpolate(a,b,t))
   Object.assign(f.activity,b.run,{visited:new Set(b.run.visited)})
   if(!b.run.result)f.activity.update(f.world,f.state)
   else{f.activity.target=null;f.activity.title='Activity complete · '+b.run.result.value.toFixed(2)+' '+b.run.result.unit}

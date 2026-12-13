@@ -87,7 +87,7 @@ export class View{
    camera.fov=68;camera.position.copy(p);camera.position.y+=.85
    camera.rotation.set(s.pitch-.09,-s.heading,-s.bank,'YXZ')
   }else if(this.mode==='chase'){
-   const dist=(flight.aircraft.id==='glider'?31:18.5)*Math.max(1,.89/aspect)
+   const dist=(flight.aircraft.id==='glider'?31:20.25)*Math.max(1,.89/aspect)
    camera.fov=54
    camera.position.set(-Math.sin(s.heading)*dist,5.4+Math.max(0,-s.path*dist),Math.cos(s.heading)*dist).add(p)
    camera.position.y=Math.max(camera.position.y,w.ground(camera.position.x+w.origin.x,camera.position.z+w.origin.z)+2.4)

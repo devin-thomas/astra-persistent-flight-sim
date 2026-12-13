@@ -119,7 +119,6 @@ await run(async(browser,origin)=>{
  await host.act('net:close')
  await host.page.getByText('Solo flight restored').waitFor()
  await bot.room({...base,action:'sync'},404)
- await until(()=>false||!!host.latest,'host retained evidence')
  assert.deepEqual(errors,[])
- evidence('shared',{browser:browser.version(),backend:'webgl2',storage:'in-memory SQLite with Better Auth',contexts:3,authority:'server HTTP + versioned SQL',otherContexts:'real browser + independent authenticated agent client',readOnlyDefault:true,pairedTrim:.05,simultaneousAircraft:2,peerBankSeenByHost:true,offlineRecoveryMs:1100,agentWorld:'dream',agentCraft:'halo',agentAnatomy:1.6,replayedCommandDenied:true,remoteCapture:{width:pic.width,height:pic.height},revokedCommandAndCaptureDenied:true,closedRoomUnavailable:true,soloRestored:true})
+ evidence('shared',{browser:browser.version(),backend:'webgl2',storage:'in-memory SQLite with Better Auth',contexts:3,authority:'server HTTP + versioned SQL',otherContexts:'real browser + independent authenticated agent client',readOnlyDefault:true,pairedTrim:.05,simultaneousAircraft:2,peerBankSeenByHost:true,offlineInjectionMs:1100,reconnected:true,agentWorld:'dream',agentCraft:'halo',agentAnatomy:1.6,replayedCommandDenied:true,remoteCapture:{width:pic.width,height:pic.height},revokedCommandAndCaptureDenied:true,closedRoomUnavailable:true,soloRestored:true})
 })

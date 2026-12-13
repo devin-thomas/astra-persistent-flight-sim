@@ -76,3 +76,12 @@ body.touch-on #radar{display:none}
  #stick{width:106px;height:106px}
  #brake{position:absolute;bottom:67px;right:65px}
 }
+@media (max-height:670px) and (orientation:portrait){
+ #deck{padding-block:5px 7px}
+ .dispatch{padding-top:0;margin-bottom:8px}
+ #deck h1{font-size:clamp(34px,12vw,52px);margin:5px 0 10px}
+ #deck footer{padding:0;font-size:9px}
+ #deck footer button{font:inherit;letter-spacing:.03em}
+ #deck .selection{gap:5px 12px;padding-top:8px;margin-bottom:10px}
+ #deck .selection select{min-height:34px}
+}

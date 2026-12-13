@@ -31,7 +31,7 @@ export function settings(rt:Runtime){
  ${input('upButton','Power up on controller 0',b.throttleUp,-1,63,1)}
  ${input('downButton','Power down on controller 0',b.throttleDown,-1,63,1)}
  </details>
- <details><summary>Privacy</summary>${check('counts','Share anonymous operation counts',preference())}
+ <details><summary>Privacy</summary>${check('counts','Share aggregate operation counts',preference())}
  <p>Counts include visits, finished activities, rendering mode, errors and room connection status. No coordinates, input history or device identity. We honor Global Privacy Control and Do Not Track. Data totals cover the last 14 days. Standard provider and hosting logs are separate.</p></details>
  <div class="row">${button('saveSettings','Apply settings','accent')}${button('resetBindings','Restore bindings')}</div>
  `

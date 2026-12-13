@@ -18,7 +18,7 @@ export const StateSchema=point.extend({
  tick,heading:n(7),bank:n(2),pitch:n(2),path:n(2),speed:z.number().min(0).max(400),
  velocity:point,agl:n(1e7),phase:z.enum(['ground','air','crashed']),stalled:z.boolean(),
  touchdown:z.strictObject({tick,sink:n(1e8),bank:n(2)}).nullable(),paused:z.boolean(),controls:Controls,
- forces:z.strictObject({lift:n(1e10),drag:n(1e10),thrust:n(1e10),weight:n(1e10),aoa:n(8),load:n(1e6)})
+ forces:z.strictObject({lift:n(1e10),drag:n(1e10),thrust:n(1e10),weight:z.number().min(.1).max(1e10),aoa:n(8),load:n(1e6)})
 })
 const wind=z.strictObject({east:n(500),north:n(500),thermal:n(100),turbulence:n(100)})
 export const Settings=z.strictObject({v:z.literal(1),bindings:Bindings,touch:z.boolean(),reduced:z.boolean(),quality:Quality})
@@ -37,7 +37,7 @@ export const FlightSession=z.strictObject({
  name:z.string().trim().min(1).max(72),config:FlightConfig,settings:Settings,
  state:StateSchema,replay:Replay,observations:Observation,camera:CameraSequence,
  lens:z.enum(['chase','cockpit','orbit','director']),pose:Pose,trackStart:tick,progress:z.array(ActivityResult),
- run:z.strictObject({index:z.int().min(0).max(6),start:tick,visited:z.array(z.int().min(0).max(5)).max(5),result:ActivityResult.nullable()})
+ run:z.strictObject({index:z.int().min(0).max(6),start:tick,visited:z.array(z.int().min(0).max(4)).max(5),result:ActivityResult.nullable()})
 }).refine(s=>s.config.setup.world.seed===s.replay.seed&&s.state.tick===s.replay.duration&&s.run.start<=s.state.tick&&s.trackStart<=s.state.tick&&
  (s.run.index<6||!!s.run.result)&&(s.config.setup.activity!=='navigation'||s.run.index===0||!!s.run.result),'Invalid flight references')
 export type FlightSession=z.infer<typeof FlightSession>

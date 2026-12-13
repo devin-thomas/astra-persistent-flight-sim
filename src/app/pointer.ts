@@ -22,7 +22,7 @@ export function gestures(rt:Runtime,invoke:(action:string)=>void){
    if(!mouse)handle.style.transform='translate('+x*scale+'px,'+y*scale+'px)'
  }
  window.addEventListener('pointerdown',e=>{
-  if(rt.menu||rt.modal||e.button!==0)return
+  if(rt.menu||rt.modal||e.button!==0||rt.restoring)return
   const target=e.target as Element
   if(target===el('brake')){rt.takeOver();target.setPointerCapture(e.pointerId);rt.input.sticks.set(e.pointerId,{brake:1});return}
   if(target===rt.g.canvas||stick.contains(target)){
@@ -52,6 +52,6 @@ export function gestures(rt:Runtime,invoke:(action:string)=>void){
  window.addEventListener('gamepaddisconnected',e=>{rt.input.disconnect(e.gamepad.index);rt.notice('Controller disconnected. Keyboard and touch remain available.')})
  window.addEventListener('gamepadconnected',e=>rt.input.connect(e.gamepad.index))
  window.addEventListener('blur',()=>{rt.input.clear();starts.clear();handle.style.transform=''})
- window.addEventListener('resize',()=>{if(!rt.restoring)rt.view.resize()})
+ window.addEventListener('resize',()=>{if(!rt.restoring&&rt.view){rt.view.resize();if(rt.manual||rt.reduced)rt.draw()}})
  document.addEventListener('visibilitychange',()=>{rt.previous=0;rt.input.clear()})
 }

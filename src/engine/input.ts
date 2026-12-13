@@ -105,6 +105,11 @@ export class Input {
   poll(pads: (Device | null)[]) {
     this.pads = pads.map((d, i) => (!this.blocked.has(i) && d?.connected ? d : null))
   }
+  steering(){
+    const {axes,deadzone,brakeButton,throttleUp,throttleDown}=this.bindings
+    return [axes.roll,axes.pitch,axes.yaw].some(({device,index})=>Math.abs(this.pads[device]?.axes[index]??0)>deadzone)||
+     [brakeButton,throttleUp,throttleDown].some(i=>(this.pads[0]?.buttons[i]?.value??0)>.2)
+  }
   sample(previous: Controls, dt: number): Controls {
     const b = this.bindings,
       down = (name: Action) => Number(this.keys.has(b.keys[name]))

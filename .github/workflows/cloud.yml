@@ -9,7 +9,7 @@ permissions:
 jobs:
   cloud:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,12 +19,26 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install browser runtime dependencies
+        run: |
+          npx playwright install-deps chromium
+          if ! command -v ffprobe >/dev/null; then sudo apt-get install -y ffmpeg; fi
+      - name: Pinned CPU graphics runner
+        run: |
+          curl -fLSs --proto '=https' https://storage.googleapis.com/chrome-for-testing-public/160.0.8195.19/linux64/chrome-headless-shell-linux64.zip -o "$RUNNER_TEMP/shell.zip"
+          cd "$RUNNER_TEMP"
+          echo '0809928b7d89fff5fbb0f135afd93b950be8d4260631eda83f9ab7bda23e5e2b  shell.zip' | sha256sum --check
+          unzip -q shell.zip
+          echo "CHROME_BIN=$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
       - run: npm run verify
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: flight-evidence
-          path: .test-output
+          path: |
+            .test-output/*.json
+            .test-output/*.png
+            .test-output/capture.webm
+            !.test-output/session.json
           include-hidden-files: true
           retention-days: 7

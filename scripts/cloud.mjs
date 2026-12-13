@@ -7,6 +7,16 @@ await run(async (browser, origin) => {
     if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text().slice(0, 300))
   })
   page.on('pageerror', (e) => console.log(e.message))
+  await page.addInitScript(()=>{
+    if(typeof GPUAdapter==='undefined')return
+    const request=GPUAdapter.prototype.requestDevice
+    GPUAdapter.prototype.requestDevice=async function(...args){
+      const device=await request.apply(this,args)
+      window.qaGPU=device
+      return device
+    }
+  })
+  let deviceLoss='not exercised: WebGPU adapter unavailable'
   const records = []
   for (const backend of ['webgpu', 'webgl2']) {
     await page.goto(origin + (backend === 'webgl2' ? '/?backend=webgl2' : '/'))
@@ -39,6 +49,14 @@ await run(async (browser, origin) => {
     }
     assert.ok(info.frame.colors > 10, 'nonuniform rendered reference frame')
     await page.screenshot({ path: out + '/' + backend + '.png' })
+    if(info.backend==='webgpu'){
+      await page.evaluate(()=>{window.beforeLoss=document.querySelector('#sky');window.qaGPU.destroy()})
+      await page.waitForFunction(()=>document.querySelector('#sky')&&document.querySelector('#sky')!==window.beforeLoss)
+      const recovered=await page.evaluate(()=>window.flightProbe())
+      assert.equal(recovered.backend,'webgl2')
+      assert.ok(recovered.frame.colors>10)
+      deviceLoss='explicit device destruction recovered on WebGL2'
+    }
   }
   await page.evaluate(() => {
     window.old = document.querySelector('#sky')
@@ -57,5 +75,5 @@ await run(async (browser, origin) => {
   })
   await page.goto(origin + '/?backend=webgl2')
   await page.getByRole('alert').getByText('Graphics unavailable').waitFor({ timeout: 10000 })
-  evidence('graphics', { browser: browser.version(), records, lossRecovery: true, unsupported: true })
+  evidence('graphics', { browser: browser.version(), records, deviceLoss, lossRecovery: true, unsupported: true })
 })

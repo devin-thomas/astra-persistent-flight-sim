@@ -22,3 +22,14 @@ This is an engineering ledger, not a release announcement. Each row names a repr
 | 018 | npm run studio | Camera JSON replay, still PNG pixel variance, real MediaRecorder WebM decoded via ffprobe. Software timing is not a 60 fps guarantee. |
 | 019 | npm run gpu | Eight visual modes in an independent WebGL2 texture pipeline, 56² to 280², explicit stress opt-in, Shift + Escape recovery. Milliseconds shown are CPU submission, not GPU throughput. |
 | 020 | npm run archive and archive.test.ts | Guest jet save, reload, replay, cross-context inline configuration, failed checksum import preserving prior data, v1 migration and exact 7,200-step trajectory including terrain and wind changes. |
+| 021 | npm run identity, npm run schema, storage.test.ts | Two authenticated contexts and a guest. PostgreSQL bootstrap, empty-only rollback and authorization are exercised in isolation. No hosted database claim. |
+| 022 | npm run identity | Six projections, guest replay, upload conflict, unauthorized reads and writes denied, revoke and cascading cleanup. |
+| 023 | npm run shared, rooms.test.ts | Two browser views, two aircraft, authority, fresh/reordered revisions, competing commands, handoff, interrupted connection and restoration of solo state. |
+| 024 | npm run split, npm run shared | Anonymous second window plus two authenticated companion contexts. Granted trim propagated; revocation denied further input. |
+| 025 | npm run pilot | Zero-click takeoff, climb to 51.62 m, landing at 3.014 m/s, full stop, identical replay, PNG, subscriptions, invalid schema and cancellation. |
+| 026 | npm run shared | Independently signed-in agent changed world, aircraft, camera and experiment, flew, read replay and requested a host-rendered still. Duplicate and revoked actions denied. |
+| 027 | postcard.test.ts, npm run survey | A validated source generates an attributed course, camera track and local briefing without AI service use. |
+| 028 | privacy.test.ts, npm run security, npm run survey | Aggregate-only classifications and retention, authentication, import validation, browser HTTP 429 fixture with continued flight, dependency review and client boundary scan. |
+| 029 | npm run inspect, npm run survey, npm run profile | Ten pieces in three entry points, composition, seven layouts, nine automated accessibility screens, seeded visual reference and four actual workload profiles. Automated checks do not certify accessibility or physical-device feel. |
+| 030 | npm ci && npm run verify | Clean candidate receipts, CI status and protected-preview smoke are tracked separately. No promotion to production. |
+| 031 | [Physical guide](../docs/HARDWARE.md) | Supplied. Actual devices and peripherals remain pending owner validation. |

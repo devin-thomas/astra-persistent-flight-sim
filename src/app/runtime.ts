@@ -198,6 +198,7 @@ export class Runtime {
    if(this.connected){this.input.poll(Array.from(navigator.getGamepads?.()??[]));this.sharedFrame()}
    else if(!this.menu&&!this.modal&&!this.flight.state.paused){
     this.input.poll(Array.from(navigator.getGamepads?.()??[]))
+    if(this.automated&&this.input.steering())this.takeOver()
     this.clock.pump(clamp(delta/1000,0,.35),()=>this.advance())
    }
    if(this.menu&&this.reduced&&now-this.lastTime<360)return

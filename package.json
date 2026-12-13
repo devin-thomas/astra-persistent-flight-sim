@@ -9,10 +9,10 @@
   "scripts": {
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/openapi.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/openapi.mjs && node scripts/licenses.mjs",
     "check": "tsc --noEmit",
     "browser": "node scripts/cloud.mjs",
-    "verify": "npm run build && npm test && npm run browser",
+    "verify": "node scripts/verify.mjs",
     "guest": "node scripts/guest.mjs",
     "studio": "node scripts/studio.mjs",
     "gpu": "node scripts/gpu.mjs",
@@ -26,7 +26,10 @@
     "split": "node scripts/split.mjs",
     "operations": "node scripts/operations.mjs",
     "inspect": "node scripts/inspect.mjs",
-    "survey": "node scripts/survey.mjs"
+    "survey": "node scripts/survey.mjs",
+    "profile": "node scripts/profile.mjs",
+    "licenses": "node scripts/licenses.mjs",
+    "security": "node scripts/security.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

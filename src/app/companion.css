@@ -12,3 +12,4 @@
 .fleetCard{border-top:1px solid var(--line);margin-top:18px;padding:10px 0}
 .connection{color:var(--grass);font:500 .85rem var(--mono)}
 .code{word-break:break-all;font:500 14px var(--mono)}
+#rights{margin:12px 0}

@@ -119,8 +119,6 @@ export class Sculpture {
      const a=new T.ArrowHelper(new T.Vector3(0,1,0),new T.Vector3(),1,color)
      g.add(a);return a
    })
-   const wind=[]
-   for(let i=0;i<10;i++)wind.push(new T.Vector3())
    const trails=Array.from({length:15},(_,i)=>{
     const geom=new T.BufferGeometry();geom.setAttribute('position',new T.BufferAttribute(new Float32Array(72),3))
     const line=new T.Line(geom,new T.LineBasicMaterial({color:'#bef8fe',transparent:true,opacity:.61}))

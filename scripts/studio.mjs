@@ -27,8 +27,10 @@ await run(async(browser,origin)=>{
    const message=await page.locator('#read_'+id).innerText();results.push({id,message});console.log(id,message)
    if(id==='atlas'){
      await action('studio:atlas')
+     await page.context().route("https://en.wikipedia.org/**",route=>route.fulfill({status:200,contentType:"text/html",body:"<title>Offline link check</title>"}))
      const link=await page.locator('#content a').first().getAttribute('href')
      assert.match(link,/^https:\/\/en\.wikipedia\.org\/\?curid=\d+$/)
+     const [article]=await Promise.all([page.waitForEvent("popup"),page.locator("#content a").first().click()]);await article.waitForLoadState();assert.equal(article.url(),link);assert.equal(await article.evaluate(()=>window.opener===null),true);await article.close()
      await action('article:0');await page.getByText(/Reached/).waitFor()
    }
    if(id==='dream'){

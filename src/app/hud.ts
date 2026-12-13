@@ -13,7 +13,7 @@ export function updateHUD(rt:Runtime){
  print('power',number(s.controls.throttle*100));print('climb',number(s.velocity.y*196.85))
  const throttle=el<HTMLInputElement>('throttle')
  if(!throttle.matches(':active'))throttle.value=number(s.controls.throttle*100)
- if(!rt.touch&&frame%7===0)drawMap(el<HTMLCanvasElement>('radar'),f)
+ if(!rt.touch&&(rt.manual||frame%7===0))drawMap(el<HTMLCanvasElement>('radar'),f)
  const goal=f.activity.target,arrow=el('ringCue')
  arrow.hidden=!goal
  if(goal){

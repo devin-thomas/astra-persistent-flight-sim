@@ -17,7 +17,7 @@ export function dataPanel(rt:Runtime) {
  button('applyData',rt.fetching?'Refresh observations':'Use this mode','accent')+
  label(o,'weather')+label(o,'atlas')+label(o,'quakes')+
  '<p>Airfields: OurAirports, public domain, December 13, 2026. Runway surroundings and structures are stylized. '+(w.config.kind==='earth'?h(rt.stream.status(s.x,s.z)):'Synthetic landscape')+'.</p>'+
- '<details><summary>Sources & terrain attribution</summary><p>Elevation: Mapzen Terrarium via AWS Open Data. '+h(terrainRights)+'</p><p>Article titles and locations adapted from Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Map and historical observations are for play, never navigation.</p></details>'
+ '<details><summary>Sources & terrain attribution</summary><p><a href="/licenses.txt" target="_blank" rel="noopener noreferrer">Runtime license notices</a></p><p>Elevation: Mapzen Terrarium via AWS Open Data. '+h(terrainRights)+'</p><p>Article titles and locations adapted from Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a>. Map and historical observations are for play, never navigation.</p></details>'
 }
 export function destination(rt:Runtime){
  const {lat,lon}=rt.flight.world.config.center
