@@ -1,3 +1,4 @@
+import {Signals} from './signals.ts'
 import {Tape,Playback,type FlightSession} from '../engine/archive.ts'
 import {Ghost} from '../view/ghost.ts'
 import {Playground} from '../experiments/loom.ts'
@@ -17,6 +18,7 @@ import {FixedClock,STEP,type Command} from '../engine/sim.ts'
 import {clamp} from '../engine/random.ts'
 
 export class Runtime {
+ signals=new Signals()
  playground=new Playground()
  registry=new Registry()
  director=new Director()
@@ -69,6 +71,7 @@ export class Runtime {
   void observe(this.mode,world.seed,station,ctrl.signal).then(o=>{
    if(ctrl.signal.aborted)return
    this.data=o;this.fetching=false;this.onData()
+   if(Object.values(o.history).some(h=>h.error))this.signals.push({kind:'error',value:'data'})
    this.notice(Object.values(o.history).some(h=>h.error)?'Some sources unavailable. Recorded inputs remain active.':'Live feeds updated')
   }).catch(()=>{if(!ctrl.signal.aborted){this.fetching=false;this.notice('Public data unavailable. Remaining on recorded inputs.')}})
  }
@@ -117,6 +120,7 @@ export class Runtime {
  }
  async recoverGraphics(reason:string){
    if(this.restoring||this.failed||this.stopped)return
+   this.signals.push({kind:'error',value:'render'})
    this.restoring=true;this.budget.safe();this.quality=this.budget.levels
    this.input.clear()
    try{
@@ -161,7 +165,10 @@ export class Runtime {
    const current=this.automated?s.controls:this.input.sample(s.controls,STEP)
    const wind=this.registry.wind(this.data.payload.weather)
    this.tape.record(s,current,wind)
+   const result=this.flight.activity.result
    this.flight.advance(current,wind)
+   if(!result&&this.flight.activity.result)this.signals.push({kind:'activity',value:this.flight.setup.activity})
+   if(this.flight.state.phase==='crashed')this.signals.push({kind:'error',value:'impact'})
  }
  draw(){
    const t=(performance.now()-this.started)/1000

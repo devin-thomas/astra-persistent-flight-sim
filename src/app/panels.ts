@@ -1,3 +1,4 @@
+import {preference,setPreference} from './signals.ts'
 import type {Runtime} from './runtime.ts'
 import {h,button,input,range,select,el} from './html.ts'
 import {actions,defaults,Bindings} from '../engine/input.ts'
@@ -30,6 +31,8 @@ export function settings(rt:Runtime){
  ${input('upButton','Power up on controller 0',b.throttleUp,-1,63,1)}
  ${input('downButton','Power down on controller 0',b.throttleDown,-1,63,1)}
  </details>
+ <details><summary>Privacy</summary>${check('counts','Share anonymous operation counts',preference())}
+ <p>Counts include visits, finished activities, rendering mode, errors and room connection status. No coordinates, input history or device identity. We honor Global Privacy Control and Do Not Track. Data totals cover the last 14 days. Standard provider and hosting logs are separate.</p></details>
  <div class="row">${button('saveSettings','Apply settings','accent')}${button('resetBindings','Restore bindings')}</div>
  `
 }
@@ -38,7 +41,7 @@ export function readSettings(rt:Runtime){
  for(const k of actions)b.keys[k]=val('key_'+k)
  for(const [k,v] of Object.entries(b.axes)){v.device=num(k+'dev');v.index=num(k+'idx');v.invert=tick(k+'inv')}
  b.mouseSensitivity=num('gain');b.deadzone=num('dead');b.brakeButton=num('brakeButton');b.throttleUp=num('upButton');b.throttleDown=num('downButton')
- rt.input.bind(Bindings.parse(b));rt.touch=tick('touchOn');rt.reduced=tick('reduced')
+ setPreference(tick('counts'));rt.input.bind(Bindings.parse(b));rt.touch=tick('touchOn');rt.reduced=tick('reduced')
  rt.apply({type:'controls',value:{assist:tick('assistOn')}})
 }
 export function lab(rt:Runtime){
@@ -96,4 +99,4 @@ export function mapPanel(rt:Runtime){
  <div id="atlasMap"></div>`
 }
 export function prepareMap(rt:Runtime){drawMap(el<HTMLCanvasElement>('map'),rt.flight,true)}
-export function gotoAirport(rt:Runtime){rt.load({...rt.flight.setup,world:worldAt(val('airport')),start:'air'})}
+export function gotoAirport(rt:Runtime){rt.load({...rt.flight.setup,world:worldAt(val('airport')),departure:undefined,start:'air'})}

@@ -23,7 +23,10 @@
     "schema": "node scripts/postgres.mjs",
     "pilot": "node scripts/pilot.mjs",
     "shared": "node scripts/shared.mjs",
-    "split": "node scripts/split.mjs"
+    "split": "node scripts/split.mjs",
+    "operations": "node scripts/operations.mjs",
+    "inspect": "node scripts/inspect.mjs",
+    "survey": "node scripts/survey.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

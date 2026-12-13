@@ -137,7 +137,7 @@ export class UI{
    case 'lab':this.show(action,'Flight lab',button('sources','Data & attribution')+lab(rt));el('labs').innerHTML=gallery(rt,'lab');break
    case 'saveLab':{
     const w=tick('useDream')?dream:f.setup.world
-    rt.load({...f.setup,aircraft:readCraft(rt),world:{...w,seed:num('seed'),relief:num('relief'),structures:num('structures')}})
+    rt.load({...f.setup,departure:undefined,aircraft:readCraft(rt),world:{...w,seed:num('seed'),relief:num('relief'),structures:num('structures')}})
     this.fly();break
    }
   }

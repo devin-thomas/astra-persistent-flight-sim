@@ -31,6 +31,7 @@ export function projection(s:Ship):AircraftSnapshot{
  return snapshot
 }
 export function halt(a:Ship){
+ if(a.playback){a.tape.inputs=a.tape.inputs.filter(row=>row.tick<a.state.tick);a.tape.duration=a.state.tick}
  a.playback=undefined
  a.state.controls=neutral(a.state.controls.throttle)
  a.state.paused=true
@@ -97,7 +98,6 @@ export function act(ship:Ship,c:Action){
    break
   }
   case 'cancel':
-   if(a.playback){a.tape.inputs=a.tape.inputs.filter(row=>row.tick<a.state.tick);a.tape.duration=a.state.tick}
    halt(a);break
   case 'aircraft':resetShip(a,{...a.setup,aircraft:c.aircraft});break
   case 'experiment':

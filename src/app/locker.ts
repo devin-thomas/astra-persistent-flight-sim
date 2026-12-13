@@ -95,7 +95,7 @@ export async function logbook(ui:UI){
    const s=await unpack(await file.text())
    const local={...s,id:crypto.randomUUID(),savedAt:Date.now(),revision:1}
    await saveLocal(local);await logbook(ui)
-  }catch(err){ui.error(err)}
+  }catch(err){rt.signals.push({kind:'error',value:'import'});ui.error(err)}
  }
  const files=el('files')
  try{

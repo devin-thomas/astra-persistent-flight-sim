@@ -17,10 +17,11 @@ async function main(){
  try{
   await rt.init(params.get('backend')==='webgl2')
   ui.sync()
+  rt.signals.push({kind:'visit',value:'page'});rt.signals.push({kind:'renderer',value:rt.g.backend})
   if(location.hash.startsWith('#flight=')){try{fromHash(rt,location.hash)}catch{rt.notice('Invalid configuration link. Starting with the default flight.')}}
   if(location.hash.startsWith("#share="))void openShare(ui,location.hash.slice(7))
   Object.assign(window,{flightProbe:()=>rt.probe()})
   requestAnimationFrame(rt.loop)
- }catch(e){console.error(e);diagnostic(el('root'))}
+ }catch{rt.signals.push({kind:"renderer",value:"unavailable"});diagnostic(el('root'))}
 }
 void main()

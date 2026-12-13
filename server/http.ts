@@ -1,3 +1,5 @@
+import {Batch} from '../src/engine/signals.ts'
+import {record} from './signals.ts'
 import {room} from './rooms.ts'
 import type {IncomingMessage,ServerResponse} from 'node:http'
 import {z} from 'zod'
@@ -52,6 +54,17 @@ async function identity(s:Service,req:IncomingMessage,res:ServerResponse){
 }
 export async function servePrivate(req:IncomingMessage,res:ServerResponse,url:URL){
  const op=url.searchParams.get('op')
+ if(op==='signals'&&req.method==='POST'){
+  const body=Batch.parse(await readBody(req,8192))
+  let s:Service
+  try{s=await service(req.headers.host??'')}catch{return send(res,{stored:false},202)}
+  sameOrigin(req,s.origin)
+  try{
+   const uid=req.headers.cookie?(await s.auth.api.getSession({headers:fromNodeHeaders(req.headers),query:{disableRefresh:true,disableCookieCache:true}}))?.user.id:undefined
+   await record(s.db,body,uid)
+   return send(res,{stored:true},202)
+  }catch{return send(res,{stored:false},202)}
+ }
  const s=await service(req.headers.host??'')
  if(req.method==='GET'&&op==='share')return send(res,await readShare(s.db,url.searchParams.get('id')??''))
  if(req.method!=='POST')throw new Problem(405,'POST required')

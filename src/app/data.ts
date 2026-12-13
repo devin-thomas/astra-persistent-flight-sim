@@ -25,6 +25,6 @@ export function destination(rt:Runtime){
 }
 export function loadCoordinates(rt:Runtime){
  const center=Geo.parse({lat:num('destLat'),lon:num('destLon')})
- rt.load({...rt.flight.setup,start:'air',world:{...sound,kind:'earth',center,elevation:10,runway:{...sound.runway,name:'Virtual strip'}}})
+ rt.load({...rt.flight.setup,start:'air',departure:undefined,world:{...sound,kind:'earth',center,elevation:10,runway:{...sound.runway,name:'Virtual strip'}}})
 }
 export function updateSources(rt:Runtime){rt.setMode(Mode.parse(val('sourceMode')))}

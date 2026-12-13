@@ -66,7 +66,7 @@ export class Connection{
    if(this.fresh)return
    this.saved=snapshot(rt,'Return to solo')
    this.ui.pilot.stop();this.ui.companion.close();rt.connected=true;rt.mode='recorded';rt.registry.clear()
-   this.accept(s);this.ui.fly();this.loop()
+   this.accept(s);this.ui.fly();this.loop();rt.signals.push({kind:'connection',value:'entered'})
   }finally{this.sending=false}
  }
  accept(s:Snapshot){
@@ -81,6 +81,7 @@ export class Connection{
     rt.load(focus.setup)
   }
   if(!previous||previous.grant.id!==s.grant.id)rt.input.clear()
+  if(this.note==='Signal interrupted')rt.signals.push({kind:'connection',value:'returned'})
   this.note=s.grant.role+' · '+s.aircraft.length+' aircraft'
   if(this.cameraVersion!==focus.camera.version){
    this.cameraVersion=focus.camera.version
@@ -163,6 +164,7 @@ export class Connection{
    }
   }catch(e){
    if(gen!==this.generation)return
+   if(this.note!=='Signal interrupted')rt.signals.push({kind:'connection',value:'lost'})
    this.note='Signal interrupted'
    delay=800
    if(e instanceof ApiError&&[401,403,404,410].includes(e.status)||performance.now()-this.arrival>14000){
@@ -182,7 +184,7 @@ export class Connection{
   if(!this.fresh)return
   const rt=this.rt
   this.generation++;clearTimeout(this.timeout);this.fresh=undefined;this.prior=undefined
-  this.note='Solo';this.epoch='';this.formation.dispose();rt.connected=false
+  rt.signals.push({kind:'connection',value:'left'});this.note='Solo';this.epoch='';this.formation.dispose();rt.connected=false
   this.ui.close()
   if(this.saved){const s=this.saved;this.saved=undefined;restore(rt,s);this.ui.fly()}
   rt.notice(reason)
