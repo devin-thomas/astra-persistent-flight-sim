@@ -42,9 +42,10 @@ export async function graphics(recover: (reason: string) => void, forceGL = fals
   }
   // Three deliberately ignores explicit destruction. If our own renderer was
   // not disposing, treat external device destruction as a recoverable loss.
-  if (b.device) void b.device.lost.then(info => {
-    if (!dead && info.reason === 'destroyed') recover('Graphics device was lost')
-  })
+  if (b.device)
+    void b.device.lost.then((info) => {
+      if (!dead && info.reason === 'destroyed') recover('Graphics device was lost')
+    })
   const backend = b.isWebGPUBackend ? 'webgpu' : b.isWebGLBackend ? 'webgl2' : null
   if (!backend || (backend === 'webgl2' && !(renderer.getContext() instanceof WebGL2RenderingContext)))
     throw new Error('No compatible graphics context')

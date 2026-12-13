@@ -1,18 +1,30 @@
 import * as T from 'three/webgpu'
-import {z} from 'zod'
-import {clamp,random} from '../engine/random.ts'
-import type {Runtime} from '../app/runtime.ts'
+import { z } from 'zod'
+import { clamp, random } from '../engine/random.ts'
+import type { Runtime } from '../app/runtime.ts'
 
-export const patterns=['SDF portal','Curl field','Reaction diffusion','Voronoi','Afterimage','Fluid advection','Refraction','Strange attractor'] as const
-export const Pattern=z.int().min(0).max(patterns.length-1)
-const vertex=`#version 300 es
+export const patterns = [
+  'SDF portal',
+  'Curl field',
+  'Reaction diffusion',
+  'Voronoi',
+  'Afterimage',
+  'Fluid advection',
+  'Refraction',
+  'Strange attractor',
+] as const
+export const Pattern = z
+  .int()
+  .min(0)
+  .max(patterns.length - 1)
+const vertex = `#version 300 es
 precision highp float;
 out vec2 uv;
 void main(){
  vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2);
  uv=p;gl_Position=vec4(2.*p-1.,0.,1.);
 }`
-const fragment=`#version 300 es
+const fragment = `#version 300 es
 precision highp float;
 uniform float time,side,bank;
 uniform int display,style,stepIndex;
@@ -77,119 +89,174 @@ void main(){
 
 /** Actual ping-pong texture updates in a dedicated WebGL2 context, independent of
  * which backend Three uses. Readback is only requested by the QA probe. */
-export class Loom{
- canvas=document.createElement('canvas')
- gl?:WebGL2RenderingContext
- ctx?:CanvasRenderingContext2D
- frames:T.WebGLRenderTarget[]=[]
- textures:WebGLTexture[]=[]
- targets:WebGLFramebuffer[]=[]
- shader?:WebGLProgram
- materialMap:T.CanvasTexture
- textureSize:number
- frame=0
- elapsed=0
- disposed=false
- label=''
- constructor(size:number,forceCPU=false){
-  this.textureSize=size
-  this.canvas.width=this.canvas.height=size
-  const gl=forceCPU?null:this.canvas.getContext('webgl2',{preserveDrawingBuffer:true,alpha:false,antialias:false})
-  if(gl){
-   this.gl=gl
-   this.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.disposed=true})
-   const program=gl.createProgram()!
-   for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const){
-    const shader=gl.createShader(type)!
-    gl.shaderSource(shader,source);gl.compileShader(shader)
-    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader)??'Field shader unavailable')
-    gl.attachShader(program,shader);gl.deleteShader(shader)
-   }
-   gl.linkProgram(program)
-   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error('Field pipeline unavailable')
-   this.shader=program;gl.useProgram(program)
-   for(let i=0;i<2;i++){
-    const tex=gl.createTexture()!
-    gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,size,size)
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
-    const fb=gl.createFramebuffer()!;gl.bindFramebuffer(gl.FRAMEBUFFER,fb)
-    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0)
-    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('Field allocation failed')
-    this.textures.push(tex);this.targets.push(fb)
-   }
-   gl.viewport(0,0,size,size);this.label='WebGL2 fragment pass'
-  }else{
-   this.canvas.width=this.canvas.height=this.textureSize=Math.min(72,size)
-   this.ctx=this.canvas.getContext('2d')??undefined
-   this.label='CPU ripple approximation'
+export class Loom {
+  canvas = document.createElement('canvas')
+  gl?: WebGL2RenderingContext
+  ctx?: CanvasRenderingContext2D
+  frames: T.WebGLRenderTarget[] = []
+  textures: WebGLTexture[] = []
+  targets: WebGLFramebuffer[] = []
+  shader?: WebGLProgram
+  materialMap: T.CanvasTexture
+  textureSize: number
+  frame = 0
+  elapsed = 0
+  disposed = false
+  label = ''
+  constructor(size: number, forceCPU = false) {
+    this.textureSize = size
+    this.canvas.width = this.canvas.height = size
+    const gl = forceCPU
+      ? null
+      : this.canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false, antialias: false })
+    if (gl) {
+      this.gl = gl
+      this.canvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault()
+        this.disposed = true
+      })
+      const program = gl.createProgram()!
+      for (const [type, source] of [
+        [gl.VERTEX_SHADER, vertex],
+        [gl.FRAGMENT_SHADER, fragment],
+      ] as const) {
+        const shader = gl.createShader(type)!
+        gl.shaderSource(shader, source)
+        gl.compileShader(shader)
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+          throw new Error(gl.getShaderInfoLog(shader) ?? 'Field shader unavailable')
+        gl.attachShader(program, shader)
+        gl.deleteShader(shader)
+      }
+      gl.linkProgram(program)
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Field pipeline unavailable')
+      this.shader = program
+      gl.useProgram(program)
+      for (let i = 0; i < 2; i++) {
+        const tex = gl.createTexture()!
+        gl.bindTexture(gl.TEXTURE_2D, tex)
+        gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, size, size)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+        const fb = gl.createFramebuffer()!
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fb)
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0)
+        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+          throw new Error('Field allocation failed')
+        this.textures.push(tex)
+        this.targets.push(fb)
+      }
+      gl.viewport(0, 0, size, size)
+      this.label = 'WebGL2 fragment pass'
+    } else {
+      this.canvas.width = this.canvas.height = this.textureSize = Math.min(72, size)
+      this.ctx = this.canvas.getContext('2d') ?? undefined
+      this.label = 'CPU ripple approximation'
+    }
+    this.materialMap = new T.CanvasTexture(this.canvas)
+    this.materialMap.colorSpace = T.SRGBColorSpace
   }
-  this.materialMap=new T.CanvasTexture(this.canvas);this.materialMap.colorSpace=T.SRGBColorSpace
- }
- draw(time:number,bank:number,pattern:number){
-  if(this.disposed)throw new Error('Field context lost')
-  const start=performance.now(),gl=this.gl,n=this.textureSize
-  if(gl&&this.shader){
-   const uniform=(name:string)=>gl.getUniformLocation(this.shader!,name)
-   gl.uniform1f(uniform('time'),time);gl.uniform1f(uniform('bank'),bank);gl.uniform1f(uniform('side'),n)
-   gl.uniform1i(uniform('style'),pattern)
-   for(let j=0;j<3;j++){
-    gl.uniform1i(uniform('stepIndex'),this.frame);gl.uniform1i(uniform('display'),0)
-    gl.bindFramebuffer(gl.FRAMEBUFFER,this.targets[this.frame%2])
-    gl.bindTexture(gl.TEXTURE_2D,this.textures[1-this.frame%2]);gl.drawArrays(gl.TRIANGLES,0,3);this.frame++
-   }
-   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,this.textures[1-this.frame%2])
-   gl.uniform1i(uniform('display'),1);gl.drawArrays(gl.TRIANGLES,0,3)
-  }else if(this.ctx){
-   const image=this.ctx.createImageData(n,n)
-   for(let i=0;i<n*n;i++){
-    const p=Math.hypot(i%n-n*.5,Math.floor(i/n)-n*.5)
-    const v=Math.sin(p*.7+time+bank)
-    image.data.set([127+v*117,104+v*50,207-v*35,255],4*i)
-   }
-   this.frame++;this.ctx.putImageData(image,0,0)
+  draw(time: number, bank: number, pattern: number) {
+    if (this.disposed) throw new Error('Field context lost')
+    const start = performance.now(),
+      gl = this.gl,
+      n = this.textureSize
+    if (gl && this.shader) {
+      const uniform = (name: string) => gl.getUniformLocation(this.shader!, name)
+      gl.uniform1f(uniform('time'), time)
+      gl.uniform1f(uniform('bank'), bank)
+      gl.uniform1f(uniform('side'), n)
+      gl.uniform1i(uniform('style'), pattern)
+      for (let j = 0; j < 3; j++) {
+        gl.uniform1i(uniform('stepIndex'), this.frame)
+        gl.uniform1i(uniform('display'), 0)
+        gl.bindFramebuffer(gl.FRAMEBUFFER, this.targets[this.frame % 2])
+        gl.bindTexture(gl.TEXTURE_2D, this.textures[1 - (this.frame % 2)])
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+        this.frame++
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+      gl.bindTexture(gl.TEXTURE_2D, this.textures[1 - (this.frame % 2)])
+      gl.uniform1i(uniform('display'), 1)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    } else if (this.ctx) {
+      const image = this.ctx.createImageData(n, n)
+      for (let i = 0; i < n * n; i++) {
+        const p = Math.hypot((i % n) - n * 0.5, Math.floor(i / n) - n * 0.5)
+        const v = Math.sin(p * 0.7 + time + bank)
+        image.data.set([127 + v * 117, 104 + v * 50, 207 - v * 35, 255], 4 * i)
+      }
+      this.frame++
+      this.ctx.putImageData(image, 0, 0)
+    }
+    this.materialMap.needsUpdate = true
+    this.elapsed = performance.now() - start
   }
-  this.materialMap.needsUpdate=true;this.elapsed=performance.now()-start
- }
- dispose(){
-  const gl=this.gl
-  if(gl){
-   for(const fb of this.targets)gl.deleteFramebuffer(fb)
-   for(const t of this.textures)gl.deleteTexture(t)
-   if(this.shader)gl.deleteProgram(this.shader)
-   gl.getExtension('WEBGL_lose_context')?.loseContext()
+  dispose() {
+    const gl = this.gl
+    if (gl) {
+      for (const fb of this.targets) gl.deleteFramebuffer(fb)
+      for (const t of this.textures) gl.deleteTexture(t)
+      if (this.shader) gl.deleteProgram(this.shader)
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+    }
+    this.materialMap.dispose()
+    this.disposed = true
   }
-  this.materialMap.dispose();this.disposed=true
- }
 }
 
-export class Playground{
- pattern=0
- surface?:Loom
- object?:T.Mesh<T.CircleGeometry,T.MeshBasicMaterial>
- view?:Runtime['view']
- render(rt:Runtime){
-  if(!rt.registry.activeIn('gpu')){if(this.surface)this.cancel();return}
-  if(!this.surface||this.view!==rt.view){
-   this.cancel()
-   try{this.surface=new Loom(rt.quality.grid)}
-   catch{this.surface=new Loom(rt.quality.grid,true)}
-   this.view=rt.view
-   this.object=new T.Mesh(new T.CircleGeometry(1,86),new T.MeshBasicMaterial({map:this.surface.materialMap,side:T.DoubleSide,transparent:true,opacity:.95,fog:false}))
-   this.view.world.add(this.object)
+export class Playground {
+  pattern = 0
+  surface?: Loom
+  object?: T.Mesh<T.CircleGeometry, T.MeshBasicMaterial>
+  view?: Runtime['view']
+  render(rt: Runtime) {
+    if (!rt.registry.activeIn('gpu')) {
+      if (this.surface) this.cancel()
+      return
+    }
+    if (!this.surface || this.view !== rt.view) {
+      this.cancel()
+      try {
+        this.surface = new Loom(rt.quality.grid)
+      } catch {
+        this.surface = new Loom(rt.quality.grid, true)
+      }
+      this.view = rt.view
+      this.object = new T.Mesh(
+        new T.CircleGeometry(1, 86),
+        new T.MeshBasicMaterial({
+          map: this.surface.materialMap,
+          side: T.DoubleSide,
+          transparent: true,
+          opacity: 0.95,
+          fog: false,
+        }),
+      )
+      this.view.world.add(this.object)
+    }
+    const s = rt.flight.state,
+      screen = this.object!
+    const t = (s.tick / 120) * rt.registry.parameter('gpu')
+    try {
+      this.surface.draw(t, s.bank, this.pattern)
+    } catch {
+      this.cancel()
+      rt.registry.remove('gpu')
+      rt.notice('Field cancelled. Flight continues.')
+      return
+    }
+    screen.position.set(s.x + Math.sin(s.heading) * 785, s.y + 46, s.z - Math.cos(s.heading) * 785)
+    screen.scale.setScalar(364)
+    screen.rotation.y = -s.heading
   }
-  const s=rt.flight.state,screen=this.object!
-  const t=s.tick/120*rt.registry.parameter('gpu')
-  try{this.surface.draw(t,s.bank,this.pattern)}
-  catch{
-   this.cancel();rt.registry.remove('gpu');rt.notice('Field cancelled. Flight continues.');return
+  cancel() {
+    this.surface?.dispose()
+    this.object?.removeFromParent()
+    this.object?.material.dispose()
+    this.object?.geometry.dispose()
+    this.surface = undefined
+    this.object = undefined
+    this.view = undefined
   }
-  screen.position.set(s.x+Math.sin(s.heading)*785,s.y+46,s.z-Math.cos(s.heading)*785)
-  screen.scale.setScalar(364)
-  screen.rotation.y=-s.heading
- }
- cancel(){
-  this.surface?.dispose();this.object?.removeFromParent()
-  this.object?.material.dispose();this.object?.geometry.dispose()
-  this.surface=undefined;this.object=undefined;this.view=undefined
- }
 }

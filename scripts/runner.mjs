@@ -20,7 +20,8 @@ export function evidence(name, data) {
   writeFileSync(out + '/' + name + '.json', JSON.stringify({ ...meta, ...data }, null, 2) + '\n')
 }
 export async function run(test) {
-  process.env.ASTRA_LOCAL="1"; process.env.ASTRA_FIXTURES="1"
+  process.env.ASTRA_LOCAL = '1'
+  process.env.ASTRA_FIXTURES = '1'
   const server = await preview({ preview: { host: '127.0.0.1', port: 0, strictPort: false } })
   const origin = 'http://127.0.0.1:' + server.httpServer.address().port
   let browser

@@ -43,9 +43,9 @@ test('keyboard, pointer, gamepad and separate throttle converge; unplug returns 
   const device = { axes: [1, 0.04, 0], buttons: [], connected: true }
   input.poll([device])
   assert.deepEqual(input.sample(neutral(), 0.1), expected)
-  assert.equal(input.steering(),true)
+  assert.equal(input.steering(), true)
   input.disconnect(0)
-  assert.equal(input.steering(),false)
+  assert.equal(input.steering(), false)
   input.poll([device])
   assert.deepEqual(input.sample(neutral(), 0.1), neutral())
   input.connect(0)
