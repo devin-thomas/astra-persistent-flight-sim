@@ -57,7 +57,7 @@ const post = async body =&gt; {
     body:JSON.stringify({...body, client, room})
   })
   const reply = await response.json()
-  if (!response.ok) throw Error(reply.error)
+  if (!response.ok) throw Object.assign(Error(reply.error), {status:response.status})
   return reply
 }
 let state = await post({action:'join', alias:'Flight lab'})
@@ -79,9 +79,20 @@ await fly({type:'telemetry'})
 console.log(state.aircraft)
 await fly({type:'controls',value:{roll:0}})
 const shot = await fly({type:'capture'})
-const image = await post({action:'image',
-  request:shot.requested,grant:shot.grant.id})
-console.log(image.image.length)
+const until = performance.now() + 14000
+let image
+while (performance.now() &lt; until) {
+  try {
+    image = await post({action:'image',
+      request:shot.requested,grant:shot.grant.id})
+    break
+  } catch (error) {
+    if (error.status !== 409) throw error
+    await new Promise(resolve =&gt; setTimeout(resolve,400))
+  }
+}
+if (image) console.log(image.image.length)
+else console.warn('Host capture timed out')
 await fly({type:'cancel'})
 clearInterval(watch)
 await post({action:'leave',seq:state.next})</pre>

@@ -1,10 +1,10 @@
 import type {IncomingMessage,ServerResponse} from 'node:http'
 import {Envelope,describe} from '../src/engine/commands.ts'
 import {z} from 'zod'
-import {providers} from '../server/signals.ts'
-import {service} from '../server/storage.ts'
-import {serveData} from '../server/data.ts'
-import {fail,servePrivate,send} from '../server/http.ts'
+import {providers} from './signals.ts'
+import {service} from './storage.ts'
+import {serveData} from './data.ts'
+import {fail,servePrivate,send} from './http.ts'
 export default async function flight(req:IncomingMessage,res:ServerResponse){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Content-Type-Options','nosniff')

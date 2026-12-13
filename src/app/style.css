@@ -72,6 +72,8 @@ footer button{padding:0;font:inherit;letter-spacing:inherit;text-transform:inher
 #alertButtons{justify-content:center;margin-top:16px}
 #assist{bottom:132px;max-width:92%;white-space:pre-line}
 #notice{top:16%;background:#071d2e;color:white;border-radius:10px;padding:13px 20px;z-index:9;width:max-content;max-width:94%;pointer-events:none}
+#objective #notice{position:static;transform:none;font:500 13px/1.4 'Manrope Variable',system-ui,sans-serif;letter-spacing:normal;padding:7px 12px}
+#objective:has(#notice:not([hidden])) ~ #ringCue{visibility:hidden}
 #instruments{position:fixed;right:2.5%;bottom:18px;max-width:310px;max-height:48dvh;padding:14px;font-size:14px;overflow:auto}
 dialog{border:1px solid #7095ac8c;background:var(--panel);color:#f5fbff;border-radius:18px;padding:0;width:min(94vw,606px);max-height:90dvh;box-shadow:0 30px 100px #00142266}
 dialog::backdrop{background:#07182777;backdrop-filter:blur(6px)}

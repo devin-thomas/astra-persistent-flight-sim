@@ -1,15 +1,11 @@
 {
   "name": "astra-persistent-flight-sim",
   "version": "0.1.0",
-  "description": "",
-  "directories": {
-    "doc": "docs",
-    "test": "test"
-  },
+  "description": "Browser flight laboratory with procedural worlds, shared skies and a typed pilot interface.",
   "scripts": {
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/openapi.mjs && node scripts/licenses.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/openapi.mjs && node scripts/licenses.mjs && node scripts/build-server.mjs",
     "check": "tsc --noEmit",
     "browser": "node scripts/cloud.mjs",
     "verify": "node scripts/verify.mjs",
@@ -29,7 +25,9 @@
     "survey": "node scripts/survey.mjs",
     "profile": "node scripts/profile.mjs",
     "licenses": "node scripts/licenses.mjs",
-    "security": "node scripts/security.mjs"
+    "security": "node scripts/security.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "preview:qa": "node scripts/preview.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

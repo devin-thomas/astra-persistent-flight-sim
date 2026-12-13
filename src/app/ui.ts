@@ -64,7 +64,10 @@ export class UI{
   })
   el('radar').onclick=()=>this.do('map')
   rt.notice=(text:string)=>{
-    window.clearTimeout(this.timeout);el('notice').hidden=false;el('notice').textContent=text
+    window.clearTimeout(this.timeout)
+    const target=rt.menu?el('root'):el('objective')
+    target.append(el('notice'))
+    el('notice').hidden=false;el('notice').textContent=text
     this.timeout=window.setTimeout(()=>el('notice').hidden=true,3000)
   }
   rt.onUpdate=()=>{updateHUD(rt);instruments(rt);const c=el('companionState');if(c)c.textContent=this.companion.status}

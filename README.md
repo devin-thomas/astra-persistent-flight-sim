@@ -29,7 +29,7 @@ CI pins the matching Linux Chrome for Testing headless shell archive by digest. 
 ## Reference
 
 - [Experiments, art and gameplay](docs/EXPERIMENTS.md) · [Agent commands](public/agent.html) · [Pairing and roles](docs/SHARED.md)
-- [Private saves and migration](docs/IDENTITY.md) · [Privacy and recovery](docs/OPERATIONS.md)
+- [Private saves and migration](docs/IDENTITY.md) · [Privacy and recovery](docs/OPERATIONS.md) · [Staging smoke](docs/PREVIEW.md)
 - [Data and attribution](docs/SOURCES.md) · [Runtime license inventory](docs/LICENSES.md)
 - [Scope, decisions and tickets](docs/README.md) · [Cloud evidence](evidence/README.md) · [Physical validation](docs/HARDWARE.md)
 

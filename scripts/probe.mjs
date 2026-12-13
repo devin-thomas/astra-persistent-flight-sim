@@ -1,5 +1,5 @@
 import {createServer} from 'node:http'
-import flight from '../api/flight.ts'
+import flight from '../api/flight.mjs'
 import {evidence} from './runner.mjs'
 const server=createServer(flight)
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))

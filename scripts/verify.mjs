@@ -3,8 +3,8 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {out,evidence} from './runner.mjs'
 import assert from 'node:assert/strict'
-const tasks=['build','security','schema','test','browser','guest','archive','identity','pilot','studio','gpu','split','shared','survey','inspect','profile']
-const keys=['security','graphics','guest','archive','identity','pilot','creative','gpu','split','shared','showcases','accessibility','profiles']
+const tasks=['build','security','smoke','schema','test','browser','guest','archive','identity','pilot','studio','gpu','split','shared','survey','inspect','profile']
+const keys=['security','compiled-route','graphics','guest','archive','identity','pilot','creative','gpu','split','shared','showcases','accessibility','profiles']
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
 const sha=git('rev-parse','HEAD')
 const tree=git('rev-parse','HEAD^{tree}')
