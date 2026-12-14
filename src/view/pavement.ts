@@ -119,8 +119,10 @@ export function tyreContact(id: Archetype) {
   })
   const occlusion = uniform(1)
   const d = uv().sub(0.5).length().mul(2)
-  mat.opacityNode = d.oneMinus().max(0).pow(2).mul(0.73).mul(occlusion)
-  const g = new T.PlaneGeometry(2.37 * r, 3.03 * r)
+  // Near-umbra shoulder and hard floor directly under the tread. Avoid a
+  // huge opaque disk at altitude; this is only contact occlusion.
+  mat.opacityNode = d.oneMinus().max(0).pow(1.46).mul(1.63).clamp(0, 0.955).mul(occlusion)
+  const g = new T.PlaneGeometry(3.24 * r, 4.28 * r)
   g.rotateX(-Math.PI * 0.5)
   const tyreCentres = [-1, 1].map((s) => [gear[id].track * s * 0.5, gear[id].main])
   if (id === 'halo') for (const s of [-1, 1]) tyreCentres.push([gear[id].track * s * 0.42, gear[id].nose])

@@ -1,5 +1,5 @@
 import { neighbourhood } from './buildings.ts'
-import { bodyDatum } from './optics.ts'
+import { bodyDatum, stroke } from './optics.ts'
 import { tyreContact } from './pavement.ts'
 import * as T from 'three/webgpu'
 import { type Graphics, release } from './render.ts'
@@ -117,7 +117,7 @@ export class View {
     this.terrain.shift(s.x, s.z)
     const p = new T.Vector3(
       s.x - w.origin.x,
-      s.y + bodyDatum(flight.aircraft.id, s.pitch, s.bank, s.agl),
+      s.y + bodyDatum(flight.aircraft.id, s.pitch, s.bank, s.agl) - stroke(flight.aircraft.id, s),
       s.z - w.origin.z,
     )
     this.world.position.set(-w.origin.x, 0, -w.origin.z)
@@ -126,7 +126,7 @@ export class View {
     this.contact.update(p.x, p.z, s.y - s.agl, s.heading, s.agl)
     plane.body.position.copy(p)
     plane.body.rotation.set(menu ? 0.035 : s.pitch, -s.heading, -bank, 'YXZ')
-    plane.animate(time, s.controls.throttle, s.agl, s)
+    plane.animate(time, s.controls.throttle, s.agl, s, w.config.runway.bearing * rad)
     const cockpit = !menu && this.mode === 'cockpit'
     this.cockpit.visible = cockpit
     plane.body.visible = !cockpit

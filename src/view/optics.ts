@@ -1,3 +1,4 @@
+import { HZ, type State } from '../engine/sim.ts'
 // All distance calculations are in metres, material response is scene-linear.
 // This is presentation data, never serialized into the flight/authority state.
 import * as T from 'three/webgpu'
@@ -5,7 +6,7 @@ import { clamp, rad, smooth } from '../engine/random.ts'
 import type { Archetype } from '../engine/aircraft.ts'
 import type { WorldDefinition } from '../engine/world.ts'
 
-export const lookVersion = 'sound-1'
+export const lookVersion = 'sound-2'
 export const pavement = 0.012 // top coat above the solver datum. Paint is in the same texture.
 export const gear = {
   prop: { body: 1.53, track: 2.05, radius: 0.278, main: 0.54, nose: -1.95, fixed: true },
@@ -76,3 +77,14 @@ export const fresnel = (cosine: number) => 0.0204 + 0.9796 * (1 - clamp(cosine, 
 export const bottom = (depth: number) => Math.exp(-0.123 * Math.max(0, depth))
 export const projectedHeight = (height: number, depth: number, bufferHeight: number, fov: number) =>
   (height * bufferHeight) / (2 * depth * Math.tan(fov * rad * 0.5))
+
+// The presentation spring uses the step's recorded impact event. It does
+// not integrate on draws and cannot feed energy back into the simulation.
+export function stroke(id: Archetype, s?: State) {
+  if (!s?.touchdown || s.phase !== 'ground') return 0
+  const t = (s.tick - s.touchdown.tick) / HZ
+  if (t < 0 || t > 0.54) return 0
+  const limit = id === 'glider' ? 0.11 : id === 'jet' ? 0.22 : 0.178
+  const sink = clamp(s.touchdown.sink / 3.9, 0, 1)
+  return limit * sink * smooth(0, 0.052, t) * (1 - smooth(0.065, 0.54, t))
+}

@@ -5,7 +5,12 @@ import { piece, oval, type XYZ } from './assembly.ts'
 import { smooth } from '../engine/random.ts'
 
 type Skin = ReturnType<typeof paintSkin>
-export type Joint = { hinge: T.Group; axis: T.Vector3; channel: 'roll' | 'pitch' | 'yaw'; scale: number }
+export type Joint = {
+  hinge: T.Group
+  axis: T.Vector3
+  channel: 'roll' | 'pitch' | 'yaw' | 'brake'
+  scale: number
+}
 const vec = (v: XYZ) => new T.Vector3(...v)
 export function airfoil(
   parent: T.Group,
@@ -172,6 +177,31 @@ export function airfoil(
       [0.03, 0.046, 0.069],
       12,
     )
+    if (glider) {
+      // A slim brake rises forward of the aileron rather than changing
+      // the entire wing incidence. Its pivot follows the local sweep.
+      const hinge = new T.Group(),
+        A = vec(station(0.214, 0.531, 1)),
+        B = vec(station(0.468, 0.531, 1))
+      const C = vec(station(0.468, 0.658, 1)),
+        D = vec(station(0.214, 0.658, 1))
+      hinge.position.copy(A)
+      const points = [A, B, C, D].flatMap((q) =>
+        q
+          .clone()
+          .sub(A)
+          .add(new T.Vector3(0, 0.006, 0))
+          .toArray(),
+      )
+      const g = new T.BufferGeometry()
+      g.setAttribute('position', new T.Float32BufferAttribute(points, 3))
+      g.setIndex(side > 0 ? [0, 3, 1, 3, 2, 1] : [0, 1, 3, 3, 1, 2])
+      g.computeVertexNormals()
+      const panel = piece(hinge, g, a.accent, 'accent')
+      panel.material.side = T.DoubleSide
+      root.add(hinge)
+      joints.push({ hinge, axis: B.sub(A).normalize(), channel: 'brake', scale: -side * 1.13 })
+    }
     if (!glider) oval(parent, enamel, 'skin', [side * 0.55, -0.098, 0.005], [0.375, 0.126, 1.017], 26)
   }
 }

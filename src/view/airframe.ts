@@ -1,12 +1,13 @@
+import { liftRing, twin, type Drive } from './propulsion.ts'
 import * as T from 'three/webgpu'
 import { dot, normalWorld, positionWorld, cameraPosition, normalize } from 'three/tsl'
 import type { Aircraft } from '../engine/aircraft.ts'
-import { smooth } from '../engine/random.ts'
+import { smooth, clamp } from '../engine/random.ts'
 import { piece, brace, arc, block, oval, weld, type XYZ } from './assembly.ts'
 import { navy, enamel, paintSkin, bladeDisk } from './paint.ts'
 import { airfoil, type Joint } from './wing.ts'
 import { carriage } from './undercarriage.ts'
-import { gear } from './optics.ts'
+import { gear, stroke } from './optics.ts'
 import type { State } from '../engine/sim.ts'
 
 type Station = [number, number, number, number]
@@ -317,24 +318,47 @@ export function originalCraft(a: Aircraft, small = false) {
   const joins: Joint[] = []
   const skin = paintSkin(a, small)
   coachwork(staticParts, skin, a)
-  for (const side of [-1, 1]) {
-    airfoil(staticParts, body, a, skin, side, 'wing', joins)
-    airfoil(staticParts, body, a, skin, side, 'tail', joins)
-    if (side === 1 || a.id === 'jet') airfoil(staticParts, body, a, skin, side, 'fin', joins)
+  const glider = a.id === 'glider'
+  const flex: T.Group[] = []
+  let drive: Drive
+  if (a.id === 'halo') {
+    drive = liftRing(staticParts, body, a, small)
+  } else {
+    for (const side of [-1, 1]) {
+      if (glider) {
+        const spar = new T.Group(),
+          fixed = new T.Group()
+        body.add(spar)
+        spar.name = side < 0 ? 'port spar' : 'starboard spar'
+        airfoil(fixed, spar, a, skin, side, 'wing', joins)
+        weld(fixed)
+        spar.add(...fixed.children)
+        flex.push(spar)
+      } else airfoil(staticParts, body, a, skin, side, 'wing', joins)
+      airfoil(staticParts, body, a, skin, side, 'tail', joins)
+      if (side === 1 || a.id === 'jet') airfoil(staticParts, body, a, skin, side, 'fin', joins)
+    }
+    drive = a.id === 'jet' ? twin(staticParts, body, a, small) : rotor(body, a)
   }
   weld(staticParts)
   body.add(...staticParts.children)
-  const drive = rotor(body, a)
   const wheels = carriage(a.id)
   body.add(wheels.root)
   return {
     body,
     wheels,
     joins,
-    animate(time: number, throttle: number, agl: number, s?: State) {
+    animate(time: number, throttle: number, agl: number, s?: State, bearing = 0) {
       drive(time, throttle)
-      const progress = s ? (s.z * Math.cos(s.heading) - s.x * Math.sin(s.heading)) / gear[a.id].radius : 0
-      wheels.animate(agl, progress * (1 - smooth(0, 4, agl)), s?.controls.yaw ?? 0)
+      // Roll about the immutable runway axis. A heading correction must
+      // not rotate the wheel by a kilometre's worth of accumulated travel.
+      const progress = s ? (s.z * Math.cos(bearing) - s.x * Math.sin(bearing)) / gear[a.id].radius : 0
+      wheels.animate(agl, progress, s?.controls.yaw ?? 0, stroke(a.id, s))
+      if (glider) {
+        const bend = clamp((s?.forces.load ?? 1) * 0.011, -0.017, 0.034)
+        flex[0].rotation.z = -bend
+        flex[1].rotation.z = bend
+      }
       for (const j of joins) {
         j.hinge.quaternion.setFromAxisAngle(j.axis, j.scale * (s?.controls[j.channel] ?? 0))
       }

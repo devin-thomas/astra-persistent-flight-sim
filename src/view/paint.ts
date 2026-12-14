@@ -141,6 +141,7 @@ export function paintSkin(a: Aircraft, small = false) {
     },
     small,
   )
+  if (a.id === 'halo') return { hull, wing: null, fin: null }
   const wing = artwork(
     'enamel/wing/' + code,
     1024,

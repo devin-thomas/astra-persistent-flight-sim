@@ -1,4 +1,4 @@
-import { bodyDatum } from './optics.ts'
+import { bodyDatum, stroke } from './optics.ts'
 import * as T from 'three/webgpu'
 import { aircraftModel } from './model.ts'
 import { release } from './render.ts'
@@ -36,10 +36,14 @@ export class Formation {
           t,
         ),
         p = row.craft
-      p.body.position.set(v.x, v.y + bodyDatum(a.setup.aircraft.id, v.pitch, v.bank, v.agl), v.z)
+      p.body.position.set(
+        v.x,
+        v.y + bodyDatum(a.setup.aircraft.id, v.pitch, v.bank, v.agl) - stroke(a.setup.aircraft.id, v),
+        v.z,
+      )
       p.body.rotation.set(v.pitch, -v.heading, -v.bank, 'YXZ')
       p.body.getObjectByName('peer')!.scale.setScalar(scale)
-      p.animate(v.tick / 120, v.controls.throttle, v.agl, v)
+      p.animate(v.tick / 120, v.controls.throttle, v.agl, v, (a.setup.world.runway.bearing * Math.PI) / 180)
     }
   }
   dispose() {

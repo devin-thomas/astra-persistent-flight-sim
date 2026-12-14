@@ -9,7 +9,16 @@ export function carriage(id: Archetype) {
   const spec = gear[id],
     root = new T.Group()
   root.name = 'landing gear'
-  const axles: { swing: T.Group; tyre: T.Group; side: number; dx: number; x: number; z: number }[] = []
+  const axles: {
+    swing: T.Group
+    tyre: T.Group
+    fixed: T.Group
+    unloaded: number
+    side: number
+    dx: number
+    x: number
+    z: number
+  }[] = []
   const positions =
     id === 'halo'
       ? [-1, 1].flatMap((s) => [
@@ -73,17 +82,18 @@ export function carriage(id: Archetype) {
       block(fixed, '#d1d5d7', 'skin', [joint - side * 0.065, y * 0.34, 0.015], [0.045, -y * 0.6, r * 1.52])
     weld(tyre)
     weld(fixed)
-    axles.push({ swing, tyre, side, dx, x, z })
+    axles.push({ swing, tyre, fixed, unloaded: y, side, dx, x, z })
   }
   return {
     root,
     axles,
     animate(agl: number, roll: number, steer: number, compression = 0) {
       const folded = gearTravel(id, agl)
-      for (const { swing, tyre, x, side } of axles) {
+      for (const { swing, tyre, fixed, unloaded, x, side } of axles) {
         swing.rotation.z = x === 0 ? 0 : -side * folded * 1.42
         swing.rotation.x = x === 0 ? -folded * 1.47 : 0
-        swing.position.y = (id === 'jet' ? -0.35 : -0.24) + compression
+        fixed.scale.y = 1 + compression / unloaded
+        tyre.position.y = unloaded + compression
         tyre.rotation.set(roll, x === 0 ? -0.3 * steer : 0, 0, 'YXZ')
       }
     },
