@@ -88,11 +88,12 @@ export function tarmac(config: WorldDefinition, low: boolean) {
   const spec = texture(grit, square.div(46)).g
   const wet = uniform(0)
   const coat = texture(ink, uv()).rgb
+  const sheen = wet.mul(spec.mul(0.49).add(0.73)).clamp(0, 0.95)
   mat.colorNode = coat
     .mul(fleck.mul(0.55).add(0.725))
     .mul(spec.mul(0.22).add(0.89))
-    .mul(wet.mul(-0.318).add(1))
-  mat.roughnessNode = mix(float(0.902), spec.mul(0.24).add(0.243), wet)
+    .mul(sheen.mul(-0.318).add(1))
+  mat.roughnessNode = mix(float(0.902), spec.mul(0.24).add(0.152), sheen)
   const g = new T.PlaneGeometry(width, length)
   g.rotateX(-Math.PI * 0.5)
   const path = new T.Mesh(g, mat)

@@ -1,3 +1,4 @@
+import { weatherTexture, weatherPeriod, bankBase, weatherPhase, coverAt, cloudCoordinate } from './weather.ts'
 import * as T from 'three/webgpu'
 import {
   Fn,
@@ -65,39 +66,75 @@ export function lightRig(world: World, economy = false) {
   const sunColour = keyColor.mul(directDisc.mul(20).add(glare)).mul(storm.mul(1.25).oneMinus().max(0))
   const worldXZ = positionWorld.xz.add(origin)
   const setting = uniform(1)
-  const cloudBase = uniform(1170)
-  const drift = wind.add(vec2(185, 531))
-  const cloudField = (p: T.Node<'vec2'>) => {
-    const a = texture(field, p.div(9216)).b
-    const b = texture(field, p.div(2304).add(vec2(0.27, 0.35))).a
-    return a.add(b.sub(0.5).mul(0.17)).add(storm.mul(0.235))
+  const weather = weatherTexture()
+  const phase = weatherPhase(world.config.seed)
+  const cloudBase = uniform(bankBase(world.config.elevation))
+  const drift = wind.add(vec2(phase.x, phase.y))
+  const bulk = (p: T.Node<'vec2'>) => texture(weather, p.div(weatherPeriod))
+  const coverAtHeight = (v: T.Node<'float'>) => v.add(storm.mul(0.312))
+  const under = mix(vec3(0.184, 0.248, 0.341), vec3(0.088, 0.11, 0.152), storm)
+  const high = mix(keyColor.mul(1.47), vec3(0.543, 0.594, 0.654), storm)
+  // Different shell intercepts turn into parallax at bank altitude. The
+  // upper layers shrink towards denser centres rather than making a stack
+  // of identical, independently moving sheets. Each costs one texture tap.
+  const shell = (alt: number, cut: number) => {
+    const dy = cloudBase.add(alt).sub(cameraPosition.y)
+    const cos = ray.y.mul(dy.sign())
+    const range = dy.abs().add(8).div(cos.max(0.011)).min(46000)
+    const pos = cameraPosition.xz.add(origin).sub(drift).add(ray.xz.mul(range))
+    const f = bulk(pos)
+    const size = coverAtHeight(f.r).add(f.a.sub(0.5).mul(0.135))
+    const fog = smoothstep(0.133, 0.403, cos).mul(smoothstep(8500, 30500, range).oneMinus())
+    const soft = smoothstep(0, 105, dy.abs())
+    const opacity = smoothstep(cut - 0.077, cut + 0.096, size)
+      .mul(fog)
+      .mul(soft)
+      .mul(setting)
+    const dent = bulk(pos.add(sun.xz.mul(124)))
+    const crest = size.sub(coverAtHeight(dent.r)).mul(2.36)
+    const relief = dot(f.gb.sub(0.5), sun.xz).mul(0.86)
+    const lift = float(alt / 790 + 0.2)
+      .sub(ray.y.mul(0.27))
+      .add(crest)
+      .add(relief)
+    const lining = axis
+      .max(0)
+      .pow(15)
+      .mul(0.87)
+      .add(0.22)
+      .mul(smoothstep(cut - 0.04, cut + 0.065, size).oneMinus())
+    const lit = lift.add(lining).clamp(0.04, 1.22)
+    const tint = mix(under, high, lit).mul(magic ? vec3(1, 0.71, 1) : vec3(1))
+    const fade = range.div(-20900).exp()
+    const lum = mix(skyColour, tint, fade)
+    return { lum, opacity: opacity.mul(alt === 0 ? 0.741 : 0.75) }
   }
-  const cloudRay = (alt: number) => {
-    const dh = cloudBase.add(alt).sub(cameraPosition.y)
-    const sign = dh.sign()
-    const angle = ray.y.mul(sign)
-    const reach = dh.abs().div(angle.max(0.01)).min(60000)
-    const xz = cameraPosition.xz.add(origin).add(ray.xz.mul(reach)).sub(drift)
-    const f = cloudField(xz)
-    const opacity = smoothstep(0.499, 0.671, f)
-      .mul(smoothstep(0.03, 0.295, angle))
-      .mul(reach.div(26500).negate().exp())
-    const edge = smoothstep(0.47, 0.62, f)
-    const shade = cloudField(xz.add(sun.xz.mul(140)))
-    const lit = shade.sub(f).mul(-3.7).add(ray.y.mul(-0.25)).add(0.78).clamp(0.04, 1)
-    const silver = axis.max(0).pow(14).mul(0.69).add(0.31).mul(edge.oneMinus())
-    const under = mix(vec3(0.23, 0.304, 0.386), vec3(0.105, 0.12, 0.152), storm)
-    const light = mix(keyColor.mul(1.77), vec3(0.58, 0.625, 0.67), storm)
-    const cloud = mix(under, light, lit.mul(0.78).add(silver).mul(0.92)).mul(
-      magic ? vec3(1, 0.68, 1) : vec3(1),
+  const bare = skyColour.add(sunColour)
+  const layers = economy
+    ? [shell(275, 0.629), shell(0, 0.554)]
+    : [shell(535, 0.721), shell(334, 0.644), shell(157, 0.592), shell(0, 0.547)]
+  const compose = (list: typeof layers) => list.reduce((lit, s) => mix(lit, s.lum, s.opacity), bare)
+  const skyOutput = mix(
+    compose(layers),
+    compose([...layers].reverse()),
+    smoothstep(0, 505, cameraPosition.y.sub(cloudBase)),
+  )
+  const waterSky = (d: T.Node<'vec3'>) => {
+    const reach = cloudBase.div(d.y.max(0.013)).min(40400)
+    const pos = worldXZ.add(d.xz.mul(reach)).sub(drift)
+    const sample = bulk(pos)
+    const density = smoothstep(0.49, 0.665, coverAtHeight(sample.r))
+    const reflected = atmosphere(d)
+    const tint = mix(under, high, sample.a.mul(0.86))
+    return mix(
+      reflected,
+      tint,
+      density
+        .mul(smoothstep(0.035, 0.16, d.y))
+        .mul(0.63)
+        .mul(setting),
     )
-    return { cloud, opacity }
   }
-  const high = cloudRay(440),
-    low = cloudRay(0)
-  const skyBody = skyColour.add(sunColour)
-  const masses = economy ? skyBody : mix(skyBody, high.cloud, high.opacity.mul(0.53))
-  const skyOutput = mix(masses, low.cloud, low.opacity.mul(setting).mul(0.76))
   // Analytic roughness-filtered hemisphere probe. The sky-only lobe is
   // deliberately dimmer than the visible source. No second solar hotspot.
   const probe = Fn((builder) => {
@@ -134,10 +171,20 @@ export function lightRig(world: World, economy = false) {
     varying(mix(airDirection(ray), skyColour, smoothstep(2200, end, distance))),
     varying(visibility.oneMinus()),
   )
+  const focusCover = uniform(1)
   const cloudShade = (p: T.Node<'vec3'>) => {
-    const path = cloudBase.sub(p.y).max(0).div(sun.y.max(0.09))
-    const here = p.xz.add(origin).add(sun.xz.mul(path)).sub(drift)
-    return smoothstep(0.48, 0.61, cloudField(here)).mul(0.33).mul(setting).oneMinus()
+    const path = cloudBase.add(111).sub(p.y).max(0).div(sun.y.max(0.09))
+    const where = p.xz.add(origin).add(sun.xz.mul(path)).sub(drift)
+    const strength = smoothstep(0.526, 0.692, coverAtHeight(bulk(where).r)).mul(setting)
+    const below = smoothstep(80, 524, p.y.sub(cloudBase)).oneMinus()
+    return strength.mul(below).mul(0.4).oneMinus()
+  }
+  const atFocus = (q: T.Vector3, t: number, east: number, north: number) => {
+    const { x, z } = world.origin
+    const pos = cloudCoordinate(q.x + x, q.y, q.z + z, state.sun, cloudBase.value, phase, t, east, north)
+    const amount = coverAt(pos.east, pos.south, storm.value) * pos.weight * setting.value
+    focusCover.value = 1 - 0.4 * amount
+    return focusCover.value
   }
   return {
     state,
@@ -147,6 +194,10 @@ export function lightRig(world: World, economy = false) {
     probe,
     haze,
     skyOutput,
+    weather,
+    waterSky,
+    focusCover,
+    atFocus,
     field,
     cover,
     atmosphere,
@@ -158,6 +209,7 @@ export function lightRig(world: World, economy = false) {
     setting,
     origin,
     cloudBase,
+    wind,
     update(t: number, amount: number, limit: number, east = 5.8, north = 2.3) {
       storm.value = amount
       clock.value = t

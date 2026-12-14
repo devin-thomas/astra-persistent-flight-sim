@@ -1,3 +1,4 @@
+import { billows } from './billows.ts'
 import * as T from 'three/webgpu'
 import type { World } from '../engine/world.ts'
 import type { Density } from './scenery.ts'
@@ -9,7 +10,7 @@ export function air(w: World, density: Density) {
   const economy = density.resolution < 100
   const rig = lightRig(w, economy)
   group.name = 'authored atmosphere'
-  group.userData.ownedTextures = [rig.field, rig.cover]
+  group.userData.ownedTextures = [rig.field, rig.cover, rig.weather]
   const skyMaterial = new T.MeshBasicNodeMaterial({ side: T.BackSide, fog: false, depthWrite: false })
   skyMaterial.colorNode = rig.skyOutput
   const sky = new T.Mesh(new T.SphereGeometry(28500, 32, 20), skyMaterial)
@@ -17,6 +18,8 @@ export function air(w: World, density: Density) {
   // Opaque surfaces occlude this pass before the sky shader runs.
   sky.renderOrder = 20
   sky.frustumCulled = false
+  const clouds = billows(w, rig, density.clouds)
+  group.add(clouds.body)
   const key = new T.DirectionalLight(rig.state.direct, 3.05)
   key.name = 'sun'
   const fill = new T.HemisphereLight('#d7e7fa', '#9b8d7a', 0.74)
@@ -43,6 +46,7 @@ export function air(w: World, density: Density) {
   ) {
     sky.position.copy(camera.position)
     rig.update(t, storm, Math.min(15100, Math.max(6580, density.range - 1750)), east, north)
+    clouds.update(camera)
     const { sun } = rig.state
     const half = economy ? 18 : 27
     // Snap in light space, including the whole-metre origin offset. A
@@ -63,8 +67,9 @@ export function air(w: World, density: Density) {
       c.top = c.right = half
       c.updateProjectionMatrix()
     }
-    key.intensity = (w.config.kind === 'dream' ? 2.75 : 3.02) * (1 - storm * 0.84)
-    key.shadow.intensity = clamp(0.865 - storm * 0.48, 0, 1)
+    const occlusion = rig.atFocus(focus, t, east, north)
+    key.intensity = occlusion * (w.config.kind === 'dream' ? 2.75 : 3.02) * (1 - storm * 0.84)
+    key.shadow.intensity = clamp(occlusion * (0.865 - storm * 0.48), 0, 1)
     key.shadow.normalBias = texel * 0.52
   }
   return { group, rig, key, sky, animate }

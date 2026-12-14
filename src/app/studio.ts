@@ -85,7 +85,13 @@ function detail(rt: Runtime, id: Experiment) {
       d.weather.direction.toFixed(0) +
       '°. Cloud fraction ' +
       d.weather.clouds.toFixed(2) +
-      '. Gusts and updrafts are simulated. Watch drift against the heading and ground map.</p>' +
+      '. Gusts and updrafts are simulated. The station supplies wind and cloud cover, not rain. Preview showers locally without changing the flight or sharing them in replays.</p>' +
+      (rt.playback
+        ? ''
+        : button(
+            'showers',
+            rt.showersAt === null ? 'Preview simulated showers' : 'Clear simulated showers',
+          )) +
       button('sources', 'Choose data mode')
   if (id === 'atlas') html = atlasList(rt)
   if (id === 'dream')
@@ -224,6 +230,11 @@ export async function studioAction(ui: UI, action: string) {
       rt.load({ ...rt.flight.setup, departure: undefined, world: dream })
       ui.fly()
       break
+    case 'showers':
+      if (r.activeIn('living') && !rt.playback)
+        rt.showersAt = rt.showersAt === null ? rt.flight.state.tick : null
+      openStudio(ui, 'living')
+      break
     case 'audio':
       if (rt.score.context) rt.score.stop()
       else await rt.score.begin()
@@ -357,6 +368,7 @@ export function instruments(rt: Runtime) {
     put(
       'living',
       mode('weather') +
+        (rt.showersAt !== null && !rt.playback ? ' · simulated rain' : '') +
         ' · ' +
         o.payload.weather.station +
         '\n' +

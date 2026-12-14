@@ -1,3 +1,4 @@
+import { dampness } from '../view/weather.ts'
 import { Signals } from './signals.ts'
 import { Tape, Playback, type FlightSession } from '../engine/archive.ts'
 import { Ghost } from '../view/ghost.ts'
@@ -14,7 +15,7 @@ import { graphics, readback, computeProbe, diagnostic, type Graphics } from '../
 import { View, standard, type CameraMode } from '../view/scene.ts'
 import { Flight, original, type Setup } from '../engine/game.ts'
 import { Input } from '../engine/input.ts'
-import { FixedClock, STEP, type Command } from '../engine/sim.ts'
+import { FixedClock, STEP, HZ, type Command } from '../engine/sim.ts'
 import { clamp } from '../engine/random.ts'
 
 export class Runtime {
@@ -31,6 +32,7 @@ export class Runtime {
         this.view.mode = 'director'
       }
       return () => {
+        if (config.id === 'living') this.showersAt = null
         if (config.id === 'dream') this.score.stop()
         if (config.id === 'gpu') this.playground.cancel()
         if (config.id === 'director') {
@@ -55,6 +57,13 @@ export class Runtime {
   fetching = false
   loading = new AbortController()
   dirtyTerrain = false
+  // Visual-only preset. Not an observation, not included in shared sessions.
+  showersAt: number | null = null
+  visualWind() {
+    if (!this.registry.activeIn('living')) return { east: 5.8, north: 2.3 }
+    return this.playback?.data.inputs[this.playback.i]?.wind ?? this.registry.wind(this.data.payload.weather)
+  }
+
   flight = new Flight(original, this.stream.sample)
   tape = new Tape(this.flight, this.stream)
   playback?: Playback
@@ -69,6 +78,7 @@ export class Runtime {
   }
   onData: () => void = () => {}
   setMode(mode: Mode) {
+    this.showersAt = null
     this.mode = mode
     this.stream.choose(mode, this.flight.setup.world.center)
     if (!this.playback) this.tape.recordTerrain(this.flight.state.tick, this.stream)
@@ -199,6 +209,7 @@ export class Runtime {
       this.dirtyTerrain = true
       if (!this.playback) this.tape.recordTerrain(this.flight.state.tick, this.stream)
     }
+    this.showersAt = null
     this.flight = next
     this.view = v
     this.playback = undefined
@@ -226,6 +237,7 @@ export class Runtime {
     this.flight.apply(c)
     if (c.type === 'reset' || c.type === 'recover') {
       this.input.clear()
+      this.showersAt = null
       this.automated = false
       this.clock.remainder = 0
       this.playback = undefined
@@ -277,7 +289,9 @@ export class Runtime {
     this.sculpture.paint(this)
     this.playground.render(this)
     this.score.respond(s, this.registry, this.menu || s.paused || this.modal || document.hidden)
-    this.view.draw(this.menu, t, this.reduced, this.registry.darkness(this.data.payload.weather))
+    const wet = dampness(this.playback ? null : this.showersAt, s.tick, HZ)
+    const cover = Math.max(this.registry.darkness(this.data.payload.weather), wet * 0.763)
+    this.view.draw(this.menu, t, this.reduced, cover, this.visualWind(), wet)
     this.lastRender = t
   }
   async probe() {

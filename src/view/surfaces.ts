@@ -63,17 +63,17 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
   const mask = varying(rig.cloudShade(positionWorld))
   const pale = through.mul(a.b.mul(0.59).add(0.705)).clamp(0, 1)
   const shelf = distanceToLand
-    .mul(-0.016)
-    .add(depth.mul(-0.019))
+    .mul(-0.0095)
+    .add(depth.mul(-0.0115))
     .exp()
     .mul(a.b.mul(0.66).add(0.57))
     .clamp(0, 1)
-  const waterline = mix(shallow, dream ? vec3(0.067, 0.21, 0.242) : vec3(0.033, 0.166, 0.13), shelf)
+  const waterline = mix(shallow, dream ? vec3(0.067, 0.21, 0.242) : vec3(0.037, 0.181, 0.139), shelf)
   const bottom = mix(deep, waterline, pale.max(shelf)).mul(mask)
-  const reflected = rig.atmosphere(dir)
+  const reflected = rig.waterSky(dir)
   const gleam = dot(dir, rig.sun).max(0)
   const blur = smoothstep(480, 3640, dist).add(rig.storm).min(1)
-  const lobe = gleam.pow(mix(float(1800), float(155), blur)).mul(mix(float(10), float(1.04), blur))
+  const lobe = gleam.pow(mix(float(1800), float(155), blur)).mul(mix(float(6.94), float(0.82), blur))
   const glossy = rig.keyColor.mul(lobe).mul(rig.storm.oneMinus()).mul(fresnel.mul(3.5).add(0.37)).mul(mask)
   // Wave fronts arrive at the signed-depth edge rather than translating
   // a uniform white band along the island. Headlands break sooner.
@@ -137,7 +137,7 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
       ? vec3(0.041, 0.067, 0.039)
       : vec3(0.032, 0.107, 0.064)
   const rock = dream ? vec3(0.118, 0.098, 0.175) : vec3(0.266, 0.245, 0.213)
-  const canopy = veil.g.mul(veil.g).mul(3.2).add(0.23)
+  const canopy = veil.g.mul(veil.g).mul(2.25).add(0.34).mul(coarse.a.add(0.61)).mul(mid.b.mul(0.61).add(0.65))
   const shrub = near.b.mul(0.8).add(veil.b.mul(0.84)).add(0.23)
   const plant = mix(soil.mul(shrub), shade.mul(canopy), smoothstep(0.26, 0.72, grove))
   const broken = slope.add(mid.b.sub(0.5).mul(0.174)).add(near.a.sub(0.5).mul(0.092))
@@ -179,6 +179,7 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
   }
   ground.colorNode = dust
     .mul(varying(rig.cloudShade(positionWorld)))
+    .div(rig.focusCover.mul(0.68).add(0.32))
     .mul(1.14)
     .mul(drainage)
     .add(rig.keyColor.mul(dampLight))

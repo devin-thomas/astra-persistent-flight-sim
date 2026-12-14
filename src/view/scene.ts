@@ -24,6 +24,7 @@ export const standard: Density = {
 export type CameraPose = { azimuth: number; elevation: number; distance: number; fov: number }
 export class View {
   scene = new T.Scene()
+  finishes = new Map<T.MeshStandardMaterial, number>()
   camera = new T.PerspectiveCamera(53, innerWidth / innerHeight, 0.18, 32000)
   contact: ReturnType<typeof tyreContact>
   plane: ReturnType<typeof aircraftModel>
@@ -51,6 +52,15 @@ export class View {
     this.contact = tyreContact(flight.aircraft.id)
     this.scene.add(this.contact.group)
     this.plane = aircraftModel(flight.aircraft, density.resolution < 100)
+    this.plane.body.traverse((o) => {
+      if (!(o instanceof T.Mesh)) return
+      const m = o.material
+      if (
+        m instanceof T.MeshStandardMaterial &&
+        (['skin', 'accent', 'rubber'].includes(m.name) || m.map?.name.startsWith('enamel/'))
+      )
+        this.finishes.set(m, m.roughness)
+    })
     this.terrain = landscape(w, density, this.environment.rig)
     this.scene.add(this.environment.group, this.world, this.plane.body, this.terrain.group, this.camera)
     this.world.add(this.field, this.ring)
@@ -93,7 +103,14 @@ export class View {
       if (previous) release(previous)
     }
   }
-  draw(menu: boolean, elapsed: number, reducedMotion = false, storm = 0) {
+  draw(
+    menu: boolean,
+    elapsed: number,
+    reducedMotion = false,
+    storm = 0,
+    wind = { east: 5.8, north: 2.3 },
+    wet = 0,
+  ) {
     const { camera, flight, plane } = this,
       { world: w, state: s } = flight
     rebase(w.origin, s)
@@ -175,7 +192,17 @@ export class View {
       this.ring.rotation.y = -s.heading
     }
     this.terrain.vegetationTime.value = reducedMotion ? 0 : time
-    this.environment.animate(camera, time, storm, p, s.agl)
+    this.field.userData.wet.value = wet
+    for (const [mat, dry] of this.finishes) mat.roughness = dry * (1 - wet * 0.388)
+    this.environment.animate(
+      camera,
+      time,
+      storm,
+      p,
+      s.agl,
+      reducedMotion ? 0 : wind.east,
+      reducedMotion ? 0 : wind.north,
+    )
     this.g.renderer.render(this.scene, camera)
   }
 }

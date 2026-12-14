@@ -39,7 +39,7 @@ export class Sculpture {
     this.lastView = undefined
   }
   paint(rt: Runtime) {
-    const key = JSON.stringify(rt.registry.snapshot())
+    const key = JSON.stringify([rt.registry.snapshot(), rt.showersAt, !!rt.playback, rt.reduced])
     if (
       this.lastView !== rt.view ||
       this.lastFlight !== rt.flight ||
@@ -64,30 +64,47 @@ export class Sculpture {
       s = f.state,
       g = this.root
     const rng = random(w.config.seed)
-    if (r.activeIn('living')) {
-      const count = Math.floor(quality.particles * 0.2)
-      const streaks = new Float32Array(count * 6)
-      for (let i = 0; i < count; i++) {
-        const x = (rng() - 0.5) * 165,
-          y = rng() * 188 - 84,
-          z = (rng() - 0.5) * 280
-        streaks.set([x, y, z, x - 0.22, y - 1.9, z + 0.32], i * 6)
-      }
-      const b = new T.BufferGeometry()
-      b.setAttribute('position', new T.BufferAttribute(streaks, 3))
+    // No precipitation is reported by our weather contract. Only an
+    // explicit private preview can add drops. A stable cell around the
+    // flight keeps them in world space without fitting a box to the camera.
+    if (
+      r.activeIn('living') &&
+      rt.showersAt !== null &&
+      !rt.reduced &&
+      !rt.playback &&
+      quality.resolution >= 100
+    ) {
+      const count = Math.min(2180, Math.floor(quality.particles * 0.21))
+      const coords = new Float32Array(count * 6)
+      const seeds = Float32Array.from({ length: count * 3 }, () => rng() * 128)
+      const gbuf = new T.BufferGeometry()
+      const attr = new T.BufferAttribute(coords, 3).setUsage(T.DynamicDrawUsage)
+      gbuf.setAttribute('position', attr)
       const rain = new T.LineSegments(
-        b,
-        new T.LineBasicMaterial({
-          color: '#dcf5ff',
-          transparent: true,
-          opacity: rt.registry.darkness(data.payload.weather) * 0.64,
-        }),
+        gbuf,
+        new T.LineBasicMaterial({ color: '#cae4f0', transparent: true, opacity: 0.31, depthWrite: false }),
       )
+      rain.frustumCulled = false
+      rain.name = 'simulated showers'
       g.add(rain)
+      const wrap = (a: number) => a - 128 * Math.floor(a / 128 + 0.5)
       this.updates.push((t) => {
-        rain.position.set(s.x, s.y - ((t * 22) % 26), s.z)
-        rain.rotation.y = -s.heading
-        rain.visible = !rt.reduced
+        const { east, north } = rt.visualWind()
+        const dt = 1 / 26
+        rain.position.set(s.x, s.y, s.z)
+        for (let i = 0, n = 0; i < count; i++, n += 6) {
+          const x = wrap(seeds[3 * i] + east * t - s.x),
+            z = wrap(seeds[3 * i + 2] - north * t - s.z)
+          const y = wrap(seeds[3 * i + 1] - 26 * t - s.y)
+          const hidden = x * x + y * y + z * z < 100 || y < -s.agl + 1.9
+          coords[n] = x
+          coords[n + 1] = y
+          coords[n + 2] = z
+          coords[n + 3] = hidden ? x : x + east * dt
+          coords[n + 4] = hidden ? y : y - 1
+          coords[n + 5] = hidden ? z : z - north * dt
+        }
+        attr.needsUpdate = true
       })
     }
     if (r.activeIn('atlas')) {
