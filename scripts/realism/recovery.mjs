@@ -26,6 +26,9 @@ await isolated('recovery', async ({ launch, folder, browser }) => {
     assert.match(field.fallback.canvas, /CPU/)
     for (const row of field.rows)
       assert.ok(row.draws.every((r, i) => r.frame === 3 * (i + 1) && r.error === 0 && r.count === 4))
+    // A mobile context without a viewport tag silently lays out at
+    // 980 CSS pixels. Verify the requested and actual dimensions.
+    assert.deepEqual(info.css, [390, 844])
     const sizes = [info]
     for (const [width, height, custom] of [
       [844, 390, true],
@@ -34,7 +37,9 @@ await isolated('recovery', async ({ launch, folder, browser }) => {
       [390, 844, false],
     ]) {
       await page.setViewportSize({ width, height })
-      sizes.push(await page.evaluate((custom) => window.lab.rotate(custom), custom))
+      const resized = await page.evaluate((custom) => window.lab.rotate(custom), custom)
+      assert.deepEqual(resized.css, [width, height])
+      sizes.push(resized)
     }
     for (const sample of sizes) {
       assert.equal(sample.count, 1)
