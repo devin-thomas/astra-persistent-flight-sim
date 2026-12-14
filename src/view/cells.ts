@@ -73,7 +73,7 @@ export function patches(x: number, z: number, d: Density) {
   const list: Patch[] = []
   const centreX = 1920 * Math.round(x / 1920),
     centreZ = 1920 * Math.round(z / 1920)
-  const inner = d.resolution > 240 ? 64 : d.resolution > 160 ? 56 : d.resolution > 90 ? 40 : 28
+  const inner = d.resolution > 240 ? 64 : d.resolution > 160 ? 56 : d.resolution > 90 ? 36 : 24
   const rings = d.resolution > 160 ? 3 : 2
   for (let level = 0; level < rings; level++) {
     const edge = 1920 * 2 ** level

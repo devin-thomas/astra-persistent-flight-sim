@@ -1,5 +1,6 @@
 import { billows } from './billows.ts'
 import * as T from 'three/webgpu'
+import { texture, vec2 } from 'three/tsl'
 import type { World } from '../engine/world.ts'
 import type { Density } from './scenery.ts'
 import { lightRig } from './sky.ts'
@@ -8,7 +9,7 @@ import { clamp } from '../engine/random.ts'
 export function air(w: World, density: Density) {
   const group = new T.Group()
   const economy = density.resolution < 100
-  const rig = lightRig(w, economy)
+  const rig = lightRig(w, economy, density.resolution > 160)
   group.name = 'authored atmosphere'
   group.userData.ownedTextures = [rig.field, rig.cover, rig.weather]
   const skyMaterial = new T.MeshBasicNodeMaterial({ side: T.BackSide, fog: false, depthWrite: false })
@@ -32,6 +33,28 @@ export function air(w: World, density: Density) {
   key.shadow.normalBias = 0.022
   key.shadow.radius = 1.24
   key.castShadow = true
+  // PCF compares against linear-filtered depth taps on both renderer paths.
+  // A fixed light-space footprint avoids screen-space noise as the camera moves.
+  // Use one hardware compare on the 512 map and two on the 1024 map. Keep
+  // the five-point disk only where the receivers have the projected size.
+  if (shade <= 1024) {
+    const filterNode = ({
+      depthTexture,
+      shadowCoord: p,
+    }: {
+      depthTexture: T.DepthTexture
+      shadowCoord: T.Node<'vec3'>
+    }) => {
+      if (economy) return texture(depthTexture, p.xy).compare(p.z)
+      const d = vec2(0.46 / shade, 0.38 / shade)
+      const a = texture(depthTexture, p.xy.sub(d)).compare(p.z)
+      const b = texture(depthTexture, p.xy.add(d)).compare(p.z)
+      return a.add(b).mul(0.5)
+    }
+    // The pinned ShadowNode implements this hook on LightShadow, but
+    // @types/three does not include it in the LightShadow signature.
+    Object.assign(key.shadow, { filterNode })
+  }
   const right = new T.Vector3(),
     up = new T.Vector3(),
     centre = new T.Vector3()

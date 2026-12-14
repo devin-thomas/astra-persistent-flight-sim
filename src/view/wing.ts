@@ -20,6 +20,7 @@ export function airfoil(
   side: number,
   kind: 'wing' | 'tail' | 'fin',
   joints: Joint[],
+  small = false,
 ) {
   const vertical = kind === 'fin',
     tail = kind === 'tail',
@@ -103,8 +104,13 @@ export function airfoil(
   }
   const chordCut = 0.737
   function surface(t0: number, t1: number, u0: number, u1: number, moving = false) {
-    const seg = Math.max(3, Math.ceil(23 * (t1 - t0))),
-      steps = Math.max(5, Math.ceil(22 * (u1 - u0)))
+    // Keep the hinge endpoints and the airfoil nose exact. Reduce stations, not span,
+    // on narrower tail sections where a larger fraction of the shape is subpixel.
+    const main = kind === 'wing',
+      n = small ? (main ? 10 : 5) : main ? 18 : 10,
+      stepsPerChord = small ? (main ? 12 : 8) : main ? 20 : 14,
+      seg = Math.max(1, Math.ceil(n * (t1 - t0))),
+      steps = Math.max(2, Math.ceil(stepsPerChord * (u1 - u0)))
     const positions: number[] = [],
       uv: number[] = [],
       index: number[] = []
@@ -168,14 +174,14 @@ export function airfoil(
   surface(inner + 0.0007, outer - 0.0007, chordCut + 0.0024, 1, true)
   if (kind === 'wing') {
     const x = station(0.986, 0.18, 1)
-    oval(parent, navy, 'seal', x, [0.041, 0.05, 0.14], 12)
+    oval(parent, navy, 'seal', x, [0.041, 0.05, 0.14], small ? 6 : 10)
     oval(
       parent,
       side < 0 ? '#ec2f44' : '#47cc98',
       'glass',
       [x[0] + 0.028 * side, x[1], x[2] - 0.036],
       [0.03, 0.046, 0.069],
-      12,
+      small ? 6 : 10,
     )
     if (glider) {
       // A slim brake rises forward of the aileron rather than changing

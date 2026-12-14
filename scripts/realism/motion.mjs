@@ -14,6 +14,12 @@ const profile = arg('profile', 'balanced'),
 const pair = arg('pair', null),
   pattern = new RegExp(arg('only', '.*'))
 const directory = out + '/realism/' + tag + '/' + backend + '-' + profile
+// Stop between profile batches if a quiet timing run has claimed this machine.
+// Resume with --resume after the run. Never discard an in-progress take.
+if (existsSync(out + '/realism/benchmark-active')) {
+  console.error('Tour paused at a batch boundary for an isolated benchmark. Resume with --resume.')
+  process.exit(5)
+}
 const size = { width: +arg('width', viewport.width), height: +arg('height', viewport.height) }
 const list = [...shots, ...inspections]
 const by = (id) => list.find((x) => x.id === id)

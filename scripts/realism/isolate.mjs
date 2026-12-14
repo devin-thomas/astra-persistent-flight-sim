@@ -20,8 +20,8 @@ export async function isolated(name, task, width = 704, height = 396) {
     },
   })
   return run(async (browser, origin) => {
-    const launch = async (backend, options = {}, size = { width, height }, extra) => {
-      const page = await browser.newPage({ viewport: size, reducedMotion: 'reduce' })
+    const launch = async (backend, options = {}, size = { width, height }, extra, optionsPage = {}) => {
+      const page = await browser.newPage({ ...optionsPage, viewport: size, reducedMotion: 'reduce' })
       const errors = []
       await page.addInitScript(monitor)
       if (extra) await page.addInitScript(extra)

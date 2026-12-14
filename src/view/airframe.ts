@@ -17,15 +17,15 @@ const metal = '#a6b1b5',
 
 // Axial, radial, vertical, centre height. Sections stay monotone in Z;
 // the tangent spline varies only the radii and waterline.
-function loftPoints(stations: Station[]) {
+function loftPoints(stations: Station[], subdivisions: number) {
   const out: Station[] = []
   for (let k = 0; k < stations.length - 1; k++) {
     const a = stations[k],
       b = stations[k + 1],
       prev = stations[k - 1] ?? a,
       next = stations[k + 2] ?? b
-    for (let j = 0; j < 4; j++) {
-      const t = j * 0.25,
+    for (let j = 0; j < subdivisions; j++) {
+      const t = j / subdivisions,
         t2 = t * t,
         t3 = t2 * t
       const v = (i: number) =>
@@ -39,12 +39,12 @@ function loftPoints(stations: Station[]) {
   out.push(stations.at(-1)!)
   return out
 }
-function shell(sections: Station[], half = false) {
-  const rings = loftPoints(sections)
+function shell(sections: Station[], small: boolean, half = false) {
+  const rings = loftPoints(sections, small ? 2 : 3)
   const vertices: number[] = [],
     uv: number[] = [],
     indices: number[] = []
-  const count = half ? 28 : 40
+  const count = half ? (small ? 14 : 24) : small ? 20 : 36
   const near = rings[0][0],
     far = rings.at(-1)![0]
   for (let j = 0; j < rings.length; j++) {
@@ -79,7 +79,7 @@ function shell(sections: Station[], half = false) {
   }
   return g
 }
-function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) {
+function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft, small: boolean) {
   const jet = a.id === 'jet',
     thin = a.id === 'glider',
     halo = a.id === 'halo'
@@ -101,7 +101,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
     [zEnd - 0.38, width * 0.193, widthH * 0.254, 0.301],
     [zEnd, 0.008, 0.01, 0.328],
   ]
-  const body = piece(p, shell(hull), skin.hull ? '#ffffff' : enamel, 'skin')
+  const body = piece(p, shell(hull, small), skin.hull ? '#ffffff' : enamel, 'skin')
   body.material.map = skin.hull
   body.material.roughness = 0.284
   const base = 0.75 * widthH,
@@ -132,12 +132,12 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
     .pow(3)
     .mul(0.731)
     .add(0.203)
-  const canopy = new T.Mesh(shell(glassRings, true), glass)
+  const canopy = new T.Mesh(shell(glassRings, small, true), glass)
   canopy.renderOrder = 12
   p.add(canopy)
   // A dark sill blocks the lower arc; leave the seat and frame behind real glass.
-  oval(p, seal, 'seal', [0, base + 0.022, cabin], [cw * 1.028, 0.156, length * 1.013], 28)
-  oval(p, navy, 'cockpit', [0, base + 0.068, cabin], [cw * 0.964, 0.15, length * 0.954], 24)
+  oval(p, seal, 'seal', [0, base + 0.022, cabin], [cw * 1.028, 0.156, length * 1.013], small ? 12 : 20)
+  oval(p, navy, 'cockpit', [0, base + 0.068, cabin], [cw * 0.964, 0.15, length * 0.954], small ? 10 : 18)
   block(
     p,
     seat,
@@ -151,6 +151,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
     'cockpit',
     [0, base + high * 0.777, cabin + length * 0.249],
     [cw * 0.335, high * 0.128, 0.112],
+    small ? 8 : 12,
   )
   // Light upholstery and shoulder belts reveal the depth behind the
   // Fresnel surface. A coaming masks the join to the painted nose.
@@ -160,6 +161,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
     'cockpit',
     [0, base + high * 0.286, cabin - length * 0.488],
     [cw * 0.72, high * 0.176, length * 0.151],
+    small ? 10 : 14,
   )
   for (const side of [-1, 1]) {
     brace(
@@ -178,7 +180,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
       [cw * 0.094, high * 0.49, 0.132],
     )
     const line = glassRings.map(([z, r, , y]): XYZ => [side * r, y + 0.028, z])
-    arc(p, seal, 'seal', line, 0.034)
+    arc(p, seal, 'seal', line, 0.034, small)
     brace(
       p,
       '#ddd3bd',
@@ -195,7 +197,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
       y + h * Math.sin((Math.PI * i) / 18),
       z,
     ])
-    arc(p, navy, 'seal', arch, k === 4 ? 0.031 : 0.019)
+    arc(p, navy, 'seal', arch, k === 4 ? 0.031 : 0.019, small)
     if (k === 4)
       arc(
         p,
@@ -203,10 +205,11 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
         'skin',
         arch.map(([x, y, z]): XYZ => [x * 1.012, y + 0.018, z]),
         0.014,
+        small,
       )
   }
   const cap = glassRings.slice(1, 6).map(([z, , h, y]): XYZ => [0, y + h, z])
-  arc(p, navy, 'seal', cap, 0.017)
+  arc(p, navy, 'seal', cap, 0.017, small)
   if (!halo) {
     brace(p, seal, 'seal', [0, 0.523, 1.33], [0, 0.917, 1.5], 0.024, 0.007)
     brace(p, metal, 'steel', [0, 0.444, 1.77], [0, 0.526, 1.77], 0.044, 0.034)
@@ -216,7 +219,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
       if (a.id === 'prop') {
         // Pair of dark intakes set into the cowling. Aluminum headers
         // emerge from the lower edge rather than floating below the wing.
-        oval(p, seal, 'seal', [s * 0.234, 0.065, -2.714], [0.133, 0.089, 0.082])
+        oval(p, seal, 'seal', [s * 0.234, 0.065, -2.714], [0.133, 0.089, 0.082], small ? 10 : 16)
         brace(
           p,
           '#675c55',
@@ -232,7 +235,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
     }
   }
 }
-function rotor(p: T.Group, a: Aircraft) {
+function rotor(p: T.Group, a: Aircraft, small: boolean) {
   const prop = a.id === 'prop',
     thin = a.id === 'glider'
   const spinner = new T.Group(),
@@ -249,7 +252,7 @@ function rotor(p: T.Group, a: Aircraft) {
       [0, hub, hub, 0],
       [0.073, hub * 0.861, hub * 0.861, 0],
     ]
-    piece(spinner, shell(spinnerSkin), metal, 'nickel')
+    piece(spinner, shell(spinnerSkin, small), metal, 'nickel')
     brace(spinner, navy, 'seal', [0, 0, 0], [0, 0, 0.068], hub, hub, 32)
     for (let i = 0; i < (prop ? 3 : 2); i++) {
       const blade = new T.Group()
@@ -317,7 +320,7 @@ export function originalCraft(a: Aircraft, small = false) {
     staticParts = new T.Group()
   const joins: Joint[] = []
   const skin = paintSkin(a, small)
-  coachwork(staticParts, skin, a)
+  coachwork(staticParts, skin, a, small)
   const glider = a.id === 'glider'
   const flex: T.Group[] = []
   let drive: Drive
@@ -330,19 +333,19 @@ export function originalCraft(a: Aircraft, small = false) {
           fixed = new T.Group()
         body.add(spar)
         spar.name = side < 0 ? 'port spar' : 'starboard spar'
-        airfoil(fixed, spar, a, skin, side, 'wing', joins)
+        airfoil(fixed, spar, a, skin, side, 'wing', joins, small)
         weld(fixed)
         spar.add(...fixed.children)
         flex.push(spar)
-      } else airfoil(staticParts, body, a, skin, side, 'wing', joins)
-      airfoil(staticParts, body, a, skin, side, 'tail', joins)
-      if (side === 1 || a.id === 'jet') airfoil(staticParts, body, a, skin, side, 'fin', joins)
+      } else airfoil(staticParts, body, a, skin, side, 'wing', joins, small)
+      airfoil(staticParts, body, a, skin, side, 'tail', joins, small)
+      if (side === 1 || a.id === 'jet') airfoil(staticParts, body, a, skin, side, 'fin', joins, small)
     }
-    drive = a.id === 'jet' ? twin(staticParts, body, a, small) : rotor(body, a)
+    drive = a.id === 'jet' ? twin(staticParts, body, a, small) : rotor(body, a, small)
   }
   weld(staticParts)
   body.add(...staticParts.children)
-  const wheels = carriage(a.id)
+  const wheels = carriage(a.id, small)
   body.add(wheels.root)
   return {
     body,

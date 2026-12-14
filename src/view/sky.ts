@@ -26,7 +26,7 @@ import type { World } from '../engine/world.ts'
 
 // A single lighting rig in the game's east/up/south frame. All directional
 // lookups (including the filtered indirect lobe) omit the direct sun disc.
-export function lightRig(world: World, economy = false) {
+export function lightRig(world: World, economy = false, fine = true) {
   const magic = world.config.kind === 'dream'
   const state = skyState(world.config.kind)
   const sun = uniform(state.sun),
@@ -91,7 +91,9 @@ export function lightRig(world: World, economy = false) {
       .mul(soft)
       .mul(setting)
     const dent = bulk(pos.add(sun.xz.mul(124)))
-    const crest = size.sub(coverAtHeight(dent.r)).mul(2.36)
+    // Lower profiles use the pre-baked first derivative carried by the
+    // same weather sample. No extra 124 m density lookup per shell.
+    const crest = fine ? size.sub(coverAtHeight(dent.r)).mul(2.36) : dot(f.gb.sub(0.5), sun.xz).mul(0.42)
     const relief = dot(f.gb.sub(0.5), sun.xz).mul(0.86)
     const lift = float(alt / 790 + 0.2)
       .sub(ray.y.mul(0.27))
@@ -112,7 +114,9 @@ export function lightRig(world: World, economy = false) {
   const bare = skyColour.add(sunColour)
   const layers = economy
     ? [shell(275, 0.629), shell(0, 0.554)]
-    : [shell(535, 0.721), shell(334, 0.644), shell(157, 0.592), shell(0, 0.547)]
+    : fine
+      ? [shell(535, 0.721), shell(334, 0.644), shell(157, 0.592), shell(0, 0.547)]
+      : [shell(485, 0.686), shell(229, 0.607), shell(0, 0.547)]
   const compose = (list: typeof layers) => list.reduce((lit, s) => mix(lit, s.lum, s.opacity), bare)
   const skyOutput = mix(
     compose(layers),
@@ -124,7 +128,15 @@ export function lightRig(world: World, economy = false) {
     const pos = worldXZ.add(d.xz.mul(reach)).sub(drift)
     const sample = bulk(pos)
     const density = smoothstep(0.49, 0.665, coverAtHeight(sample.r))
-    const reflected = atmosphere(d)
+    // Broad water reflection omits the solar lobe. The resolved normal
+    // already receives the single, roughness-filtered sun in channel().
+    const reflected = fine
+      ? atmosphere(d)
+      : mix(
+          mix(blue, vec3(0.22, 0.29, 0.36), storm),
+          mix(horizon, vec3(0.47, 0.52, 0.56), storm),
+          d.y.max(0).mul(5.57).add(1).reciprocal(),
+        )
     const tint = mix(under, high, sample.a.mul(0.86))
     return mix(
       reflected,
@@ -188,6 +200,7 @@ export function lightRig(world: World, economy = false) {
   }
   return {
     state,
+    fine,
     sun,
     blue,
     horizon,

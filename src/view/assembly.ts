@@ -26,21 +26,21 @@ export function brace(p: T.Object3D, c: string, f: Finish, a: XYZ, b: XYZ, r: nu
   m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), axis.normalize())
   return m
 }
-export function arc(p: T.Object3D, c: string, f: Finish, points: XYZ[], r: number) {
+export function arc(p: T.Object3D, c: string, f: Finish, points: XYZ[], r: number, coarse = false) {
   return piece(
     p,
     new T.TubeGeometry(
       new T.CatmullRomCurve3(points.map((q) => new T.Vector3(...q))),
-      Math.max(12, points.length * 2),
+      Math.max(coarse ? 6 : 10, Math.round(points.length * (coarse ? 0.62 : 1.08))),
       r,
-      7,
+      coarse ? 4 : 6,
     ),
     c,
     f,
   )
 }
 export function oval(p: T.Object3D, c: string, f: Finish, at: XYZ, scale: XYZ, segments = 20) {
-  const m = piece(p, new T.SphereGeometry(1, segments, Math.max(8, Math.floor(segments * 0.65))), c, f, at)
+  const m = piece(p, new T.SphereGeometry(1, segments, Math.max(4, Math.floor(segments * 0.55))), c, f, at)
   m.scale.set(...scale)
   return m
 }

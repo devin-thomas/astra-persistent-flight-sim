@@ -5,7 +5,7 @@ import { brace, piece, block, weld } from './assembly.ts'
 const steel = '#9da4aa',
   black = '#26272b',
   grey = '#535b64'
-export function carriage(id: Archetype) {
+export function carriage(id: Archetype, small = false) {
   const spec = gear[id],
     root = new T.Group()
   root.name = 'landing gear'
@@ -46,21 +46,37 @@ export function carriage(id: Archetype) {
     tyre.name = 'tyre'
     const r = spec.radius,
       width = r * 0.278
-    const ring = piece(tyre, new T.TorusGeometry(r - width, width, 12, 32), black, 'rubber')
+    const ring = piece(
+      tyre,
+      new T.TorusGeometry(r - width, width, small ? 6 : 10, small ? 16 : 28),
+      black,
+      'rubber',
+    )
     ring.rotation.y = Math.PI * 0.5
-    for (const offset of [-0.23, 0, 0.23]) {
-      const tread = piece(tyre, new T.TorusGeometry(r * 0.977, 0.005, 6, 32), '#181a1d', 'rubber', [
-        offset * width,
-        0,
-        0,
-      ])
+    for (const offset of small ? [] : [-0.23, 0, 0.23]) {
+      const tread = piece(
+        tyre,
+        new T.TorusGeometry(r * 0.977, 0.005, 4, small ? 12 : 20),
+        '#181a1d',
+        'rubber',
+        [offset * width, 0, 0],
+      )
       tread.rotation.y = Math.PI * 0.5
     }
-    brace(tyre, grey, 'steel', [-width * 0.83, 0, 0], [width * 0.83, 0, 0], r * 0.475, r * 0.475, 24)
-    brace(tyre, '#d4d6ce', 'steel', [-width, 0, 0], [width, 0, 0], r * 0.35, r * 0.35, 24)
+    brace(
+      tyre,
+      grey,
+      'steel',
+      [-width * 0.83, 0, 0],
+      [width * 0.83, 0, 0],
+      r * 0.475,
+      r * 0.475,
+      small ? 12 : 20,
+    )
+    brace(tyre, '#d4d6ce', 'steel', [-width, 0, 0], [width, 0, 0], r * 0.35, r * 0.35, small ? 12 : 20)
     brace(tyre, '#505960', 'steel', [-width * 1.14, 0, 0], [width * 1.14, 0, 0], r * 0.15)
-    for (let i = 0; i < 6; i++) {
-      const a = (i * Math.PI) / 3,
+    for (let i = 0; i < (small ? 3 : 6); i++) {
+      const a = (i * Math.PI) / (small ? 1.5 : 3),
         b = r * 0.265
       brace(
         tyre,

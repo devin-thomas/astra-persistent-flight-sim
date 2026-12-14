@@ -193,6 +193,9 @@ function makeTile(
     geometry.boundingSphere = bounds.getBoundingSphere(new T.Sphere())
     const m = new T.Mesh(geometry, mat)
     m.name = isSea ? 'water' : 'ground'
+    // Clip costly water shading against opaque land and the aircraft first.
+    // This changes submission only; transparent passes and HUD remain last.
+    m.renderOrder = isSea ? 12 : 2
     m.receiveShadow = !isSea && edge <= 1920
     group.add(m)
   }

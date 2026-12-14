@@ -78,7 +78,7 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
   // Wave fronts arrive at the signed-depth edge rather than translating
   // a uniform white band along the island. Headlands break sooner.
   const crest = sin(distanceToLand.mul(0.92).add(a.b.mul(4.4)).add(rig.clock.mul(1.8)))
-  const band = smoothstep(0.2, 1.2, crest.add(b.a.sub(0.5).mul(1.8)))
+  const band = smoothstep(0.2, 1.2, crest.add((economy ? a : b).a.sub(0.5).mul(1.8)))
   const foamZone = smoothstep(
     0.1,
     exposure.mul(7.5).add(4.1),
@@ -107,7 +107,8 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
   const dream = w.config.kind === 'dream',
     earth = w.config.kind === 'earth'
   const p = rig.worldXZ
-  const coarse = texture(rig.field, p.div(2304))
+  const broad = texture(rig.field, p.div(2304))
+  const coarse = rig.fine || dream ? broad : varying(broad)
   const mid = texture(rig.field, p.div(576).add(vec2(0.44, 0.89)))
   const near = texture(rig.field, p.div(72))
   const mask = attribute('land', 'vec3')
@@ -223,7 +224,7 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
   const strip = sin(cross.mul(0.714).add(0.572).add(near.b.sub(0.5).mul(0.131)))
     .mul(0.065)
     .mul(nearFlight)
-  const fibre = texture(rig.field, vec2(cross.mul(0.142), along.mul(0.034)))
+  const fibre = !rig.fine ? near : texture(rig.field, vec2(cross.mul(0.142), along.mul(0.034)))
   const cut = mix(
     vec3(0.078, 0.096, 0.037),
     vec3(0.177, 0.172, 0.063),
@@ -258,7 +259,7 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
     : mix(strand, shelves, smoothstep(2, 15, margin))
   const contact = mask.b.mul(0.45).add(0.63)
   const dry = field.mul(near.a.mul(0.52).add(0.66)).mul(contact)
-  const dust = economy ? dry : dry.mul(texture(rig.field, p.div(9)).b.mul(0.41).add(0.79))
+  const dust = !rig.fine ? dry : dry.mul(texture(rig.field, p.div(9)).b.mul(0.41).add(0.79))
   const sun = dot(normalWorldGeometry, rig.sun).max(0)
   const waterBreak = smoothstep(0.1, 3.3, absoluteY)
   const dampLight = waterBreak.mul(damp).mul(sun.pow(4)).mul(0.12)
