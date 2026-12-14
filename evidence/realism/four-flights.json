@@ -1,0 +1,17 @@
+{
+  "source": "webgl2-balanced",
+  "width": 1280,
+  "height": 720,
+  "r_frame_rate": "60/1",
+  "avg_frame_rate": "60/1",
+  "duration": "16.000000",
+  "nb_read_frames": "960",
+  "unique": 960,
+  "sha256": "4746a283663f7cba02a6cd4f50973ae653269cd1870ec496a4687675caaf5920",
+  "inputPairs": [
+    "7f06528f90edcc4b49f2d593c8e7213964e68b3a11277eb9009e14e6d18d18e2",
+    "94f9c8cbaf4244eb8e053a2f073f8181552d45e4b1d3638fadfc5d919df75ebf",
+    "c13f3425f7bd635667e554f14ad480a7ac07ede786cc823eed7fbfa658f4001a",
+    "55fa7682abb64fd42c4cd767fb8bc8fe0f9c98c08521117b77f188ed46c380b4"
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "control": "b336c3c29a5201a614a36c88eec559d709f44657",
+  "candidate": "a39309aac4afd53d272a8417fb7776e4a5ee6d48",
+  "hash": "fa6e5d20d6a1a4841d4b6350d7cbf63c75105527f146b91291688856fac6693b",
+  "frames": {
+    "expected": 359,
+    "matched": 55,
+    "bothRepeated": 0,
+    "table": [
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "kind": "base",
+        "n": 55,
+        "contexts": [
+          2,
+          1
+        ],
+        "matched": true,
+        "repeated": false
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "kind": "base",
+        "n": 55,
+        "contexts": [
+          1,
+          0
+        ],
+        "matched": false,
+        "repeated": false
+      },
+      {
+        "backend": "webgl2",
+        "profile": "economy",
+        "kind": "base",
+        "n": 55,
+        "contexts": [
+          2,
+          0
+        ],
+        "matched": false,
+        "repeated": false
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "kind": "inspection",
+        "n": 97,
+        "contexts": [
+          2,
+          0
+        ],
+        "matched": false,
+        "repeated": false
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "kind": "inspection",
+        "n": 97,
+        "contexts": [
+          0,
+          0
+        ],
+        "matched": false,
+        "repeated": false
+      }
+    ]
+  },
+  "motion": {
+    "expected": 32,
+    "matched": 4,
+    "extraExpected": 26,
+    "extraMatched": 0,
+    "ticksPerFrame": 2,
+    "slotCount": 960,
+    "table": [
+      {
+        "backend": "webgl2",
+        "profile": "economy",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "economy",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "economy",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "economy",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "matched"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "matched"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "matched"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "matched"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "rotation",
+        "count": 60,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "gear",
+        "count": 60,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "landing",
+        "count": 60,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "contact",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "seat",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "sweep",
+        "count": 60,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "pan",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "glint",
+        "count": 60,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "west",
+        "count": 132,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "east",
+        "count": 132,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "cloud",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "dream",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "balanced",
+        "id": "passage",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "enhanced",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "enhanced",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "enhanced",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "enhanced",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "extreme",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "extreme",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "extreme",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgl2",
+        "profile": "extreme",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "economy",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "economy",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "economy",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "economy",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "control only"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "rotation",
+        "count": 60,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "gear",
+        "count": 60,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "landing",
+        "count": 60,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "contact",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "seat",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "sweep",
+        "count": 60,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "pan",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "glint",
+        "count": 60,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "west",
+        "count": 132,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "east",
+        "count": 132,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "cloud",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "dream",
+        "count": 90,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "balanced",
+        "id": "passage",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "enhanced",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "enhanced",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "enhanced",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "enhanced",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "extreme",
+        "id": "tour-prop",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "extreme",
+        "id": "tour-glider",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "extreme",
+        "id": "tour-jet",
+        "count": 240,
+        "result": "open"
+      },
+      {
+        "backend": "webgpu",
+        "profile": "extreme",
+        "id": "tour-halo",
+        "count": 240,
+        "result": "open"
+      }
+    ]
+  }
+}
