@@ -7,7 +7,7 @@ import { Sculpture } from '../experiments/sculpt.ts'
 import { Score } from '../experiments/fields.ts'
 import { Director, track } from '../experiments/director.ts'
 import { Budget } from '../engine/quality.ts'
-import { Stream } from '../providers/terrain.ts'
+import { Stream, flightLevel } from '../providers/terrain.ts'
 import { fixture, observe } from '../providers/sources.ts'
 import type { Mode, Observation } from '../providers/contracts.ts'
 import { graphics, readback, computeProbe, diagnostic, type Graphics } from '../view/render.ts'
@@ -260,7 +260,7 @@ export class Runtime {
     const t = (performance.now() - this.started) / 1000
     if (this.flight.setup.world.kind === 'earth') {
       const { x, z, y } = this.flight.state
-      this.stream.request(this.flight.world.geo(x, z), y > 2500 ? 10 : this.quality.range > 10000 ? 12 : 11)
+      this.stream.request(this.flight.world.geo(x, z), flightLevel(y))
       if (this.dirtyTerrain) {
         this.view.rebuildTerrain()
         if (!this.playback) this.tape.recordTerrain(this.flight.state.tick, this.stream)
