@@ -1,0 +1,102 @@
+{
+  "revision": "b336c3c29a5201a614a36c88eec559d709f44657",
+  "sourceTree": "8ea45a5a78d2355f5b91d13a704c7c66b99ca15f",
+  "comparison": "Original app, not a candidate or display-rate measurement",
+  "method": "Software WebGL2, SwiftShader, manual ticks, loopback only, reduced motion, 1280x720, DPR 1",
+  "spriteGroupOriginAngleDeg": 85.648,
+  "runwayTopM": 19.36,
+  "tyreBottomM": 19.04,
+  "treeSets": {
+    "metric": "Absolute X/Z coordinates rounded to centimetres; +/-2500 m square, left / right / shared",
+    "economy": [
+      137,
+      132,
+      0
+    ],
+    "balanced": [
+      700,
+      704,
+      0
+    ],
+    "enhanced": [
+      2101,
+      2075,
+      0
+    ],
+    "extreme": [
+      5045,
+      4909,
+      0
+    ]
+  },
+  "baselineJpegSha256": "4056df8faa92bc4c22db6f7e0ff5be0b3c077696efd0189db53b05343f4b2d0e",
+  "browser": "160.0.8195.19",
+  "seed": 1773,
+  "profile": "balanced",
+  "shots": [
+    {
+      "id": "park",
+      "tick": 0,
+      "agl": 0,
+      "phase": "ground",
+      "backend": "webgl2",
+      "sha256": "44c5dde0a08bea0448c4a0b16c4087466c79eb2cad49cc137cd70634ac59b797"
+    },
+    {
+      "id": "seat",
+      "tick": 0,
+      "agl": 0,
+      "phase": "ground",
+      "backend": "webgl2",
+      "sha256": "f56fb42d3f40318314f06f342ac8ecd6585bdac6ad524f37943381f6fa6baec8"
+    },
+    {
+      "id": "before",
+      "tick": 1854,
+      "agl": 24.943787805228652,
+      "phase": "air",
+      "backend": "webgl2",
+      "sha256": "afb7c8a259af86561a69bb3824bf424582ca3f473e15a9265d054ec4a8ddc117"
+    },
+    {
+      "id": "after",
+      "tick": 1855,
+      "agl": 25.01492439358463,
+      "phase": "air",
+      "backend": "webgl2",
+      "sha256": "f137ff7c77cfdde40dca786e45bf49ecfd40c6ebdca92cbe294465236c2d611a"
+    },
+    {
+      "id": "east479",
+      "tick": 0,
+      "agl": 700,
+      "phase": "air",
+      "backend": "webgl2",
+      "sha256": "40a78596c9a7d4c401c63c10a3d10b6ac0646b348c6ad5ba2e0dc209ba05f20d"
+    },
+    {
+      "id": "east481",
+      "tick": 0,
+      "agl": 700,
+      "phase": "air",
+      "backend": "webgl2",
+      "sha256": "07b67c3682af0c8137645e2f3c22f8aec3b9db0d28281b7c96968062781e13c4"
+    },
+    {
+      "id": "jet",
+      "tick": 0,
+      "agl": 0,
+      "phase": "ground",
+      "backend": "webgl2",
+      "sha256": "374fd92cd11f4b1a4576c371590c82d455843b07a5f2cea9feaf32c30aa843ac"
+    },
+    {
+      "id": "halo",
+      "tick": 0,
+      "agl": 0,
+      "phase": "ground",
+      "backend": "webgl2",
+      "sha256": "178a2a91148ecd7cec291aa1941687b3efd02e4dd35b5cd97746e61d867afbeb"
+    }
+  ]
+}

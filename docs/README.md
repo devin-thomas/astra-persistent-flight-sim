@@ -6,6 +6,7 @@ This repository implements the browser flight laboratory. Decisions and tickets 
 - [Decisions](ADR.md)
 - [Vocabulary](GLOSSARY.md)
 - [Acceptance tickets](tickets)
+- [Graphics realism review](graphics/README.md) · FLT-032 to FLT-075 are proposals, separate from the original build.
 - [Verification](../evidence/README.md)
 
 Development and automated verification run in cloud. A final owner-only hardware pass is separate.
