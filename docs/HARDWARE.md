@@ -29,3 +29,13 @@ Capture / audio / storage / pairing:
 Pass, fail or skipped with reason:
 Evidence:
 ```
+
+## Graphics extension to FLT-031
+
+Use the same device session and report above. Do not start a second owner checklist. The [proof matrix](graphics/PROOF.md) names the fixtures. The software renderer cannot establish any of the results below.
+
+1. On each available backend, hold browser zoom, CSS size, DPR, quality, controls and seed fixed. Log the real canvas dimensions. Compare the old and candidate S02 Kestrel pass, S07 recorded Earth pass and S09 Lucid pass. Then let Automatic downshift on its own. Manual overrides must hold until cancelled. Verify Shift + Escape, rotation and a safe reload.
+2. Watch the **moving image**. Bank through the sun streak, look across a wing root, cross the beach and pass a ring. Check for duplicate highlights, texture swimming, tree flashes, seams at the moving origin or overbright mineral cracks. Repeat a no-sun holdout. On approach, note the distance where threshold markings become clear without guidance.
+3. In the hop, inspect the main tyre shadow, propeller and body load at rotation and touchdown. Check the instrument tapes and touch target reach in portrait and landscape. Try a track seek, pause, take over and turn on reduced motion. Note strobe, edge shimmer, readability, latency, audio or discomfort separately. A strong image does not compensate for lost input.
+4. Keep the same 30-second warm-up and two-minute sample from FLT-031. Report the first interactive frame and cold compilation separately. Record median, p95, p99, slowest interval and number over 25 ms on the intended 60 Hz route. If testing 120 Hz, count intervals over 12.5 ms separately. The planning ceilings are 16.67 / 8.33 ms per displayed frame and 13.3 / 6.7 ms of GPU time respectively. Label the tool: issue time, completed GPU work, callback cadence and actual presentation are not interchangeable. Leave missing GPU or presentation data unknown.
+5. Repeat the slowest scene warm. Note thermal throttling, fan noise, battery saver and power source. Include standalone browser/device behavior if different. Never attach account or room details. Stop stress testing on sustained unresponsiveness or a thermal warning.

@@ -1,5 +1,6 @@
 // Crash probes live only inside the ephemeral same-origin test. Don't expose
 // device-loss or renderer selection commands to an HTTP/Pilot client.
+import { setPreference } from '../../src/app/signals.ts'
 import { Runtime } from '../../src/app/runtime.ts'
 import { automatic, Budget } from '../../src/engine/quality.ts'
 import { patterns } from '../../src/experiments/loom.ts'
@@ -7,6 +8,8 @@ window.launch = async (backend) => {
   const root = document.createElement('div')
   root.id = 'root'
   document.body.append(root)
+  // The lab has no aggregate-count endpoint. Opt out only in its temporary context.
+  setPreference(false)
   const rt = new Runtime()
   rt.manual = true
   const notices = []

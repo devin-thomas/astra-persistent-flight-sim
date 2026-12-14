@@ -73,7 +73,9 @@ window.launch = async (backend, { profile = 'balanced' }) => {
         lab = new T.Group()
         lab.userData.normals = new T.MeshNormalMaterial()
         lab.userData.ownedResources = [kit.timber, kit.trunk, lab.userData.normals]
-        const tree = new T.Mesh(kit.brush, kit.mat)
+        const tree = new T.InstancedMesh(kit.brush, kit.mat, 1)
+        tree.setMatrixAt(0, new T.Matrix4())
+        tree.setColorAt(0, new T.Color('#415633'))
         tree.position.set(flight.state.x - 3.6, w.config.elevation, flight.state.z - 4.2)
         tree.scale.set(1.8, 4, 1.8)
         lab.add(tree)
