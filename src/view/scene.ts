@@ -1,9 +1,11 @@
+import { chase, gate } from './guide.ts'
+import { cockpit as buildSeat } from './cockpit.ts'
 import { neighbourhood } from './buildings.ts'
 import { bodyDatum, stroke } from './optics.ts'
 import { tyreContact } from './pavement.ts'
 import * as T from 'three/webgpu'
 import { type Graphics, release } from './render.ts'
-import { aircraftModel, mesh, box } from './model.ts'
+import { aircraftModel } from './model.ts'
 import { air } from './air.ts'
 import { landscape, airfield, type Density } from './scenery.ts'
 import type { Flight } from '../engine/game.ts'
@@ -34,8 +36,10 @@ export class View {
   terrain: ReturnType<typeof landscape>
   mode: CameraMode = 'chase'
   pose: CameraPose = { azimuth: 1.05, elevation: 0.3, distance: 19, fov: 48 }
-  ring = new T.Group()
-  cockpit = new T.Group()
+  ring = gate()
+  guidance = true
+  stabilized = false
+  seat: ReturnType<typeof buildSeat> | undefined
   g: Graphics
   density: Density
   flight: Flight
@@ -64,24 +68,7 @@ export class View {
     this.terrain = landscape(w, density, this.environment.rig)
     this.scene.add(this.environment.group, this.world, this.plane.body, this.terrain.group, this.camera)
     this.world.add(this.field, this.ring)
-    for (const radius of [78, 84]) {
-      mesh(
-        this.ring,
-        new T.TorusGeometry(radius, radius === 78 ? 2.1 : 0.65, 6, 52),
-        '#b0ff88',
-        0,
-        0,
-        0,
-        true,
-      )
-    }
-    this.camera.add(this.cockpit)
-    for (const side of [-1, 1]) {
-      const strut = box(this.cockpit, '#142332', side * 0.71, 0.01, -0.96, 0.05, 1.25, 0.043)
-      strut.rotation.z = side * 0.29
-    }
-    box(this.cockpit, '#173044', 0, -0.493, -0.88, 2.2, 0.32, 0.1)
-    box(this.cockpit, '#071827', 0, -0.337, -0.88, 2.2, 0.038, 0.14)
+    // Do not allocate or upload cockpit instruments for the guest deck.
     this.resize()
   }
   resize() {
@@ -128,7 +115,11 @@ export class View {
     plane.body.rotation.set(menu ? 0.035 : s.pitch, -s.heading, -bank, 'YXZ')
     plane.animate(time, s.controls.throttle, s.agl, s, w.config.runway.bearing * rad)
     const cockpit = !menu && this.mode === 'cockpit'
-    this.cockpit.visible = cockpit
+    if (cockpit && !this.seat) {
+      this.seat = buildSeat(flight.aircraft)
+      this.camera.add(this.seat.g)
+    }
+    if (this.seat) this.seat.g.visible = cockpit
     plane.body.visible = !cockpit
     const aspect = camera.aspect,
       narrow = aspect < 0.94
@@ -156,8 +147,9 @@ export class View {
       camera.rotateZ(narrow ? -0.04 : -0.051)
     } else if (cockpit) {
       camera.fov = 68
-      camera.position.copy(p)
-      camera.position.y += 0.85
+      const seat = this.seat!
+      seat.draw(s, aspect, reducedMotion ? 0 : time)
+      camera.position.copy(seat.eye).applyQuaternion(plane.body.quaternion).add(p)
       camera.rotation.set(s.pitch - 0.09, -s.heading, -s.bank, 'YXZ')
     } else if (this.mode === 'chase') {
       const dist = (flight.aircraft.id === 'glider' ? 31 : 20.25) * Math.max(1, 0.89 / aspect)
@@ -169,12 +161,13 @@ export class View {
         camera.position.y,
         w.ground(camera.position.x + w.origin.x, camera.position.z + w.origin.z) + 2.4,
       )
+      const { yaw, roll, look } = chase(s, this.stabilized)
       camera.lookAt(
-        p.x + Math.sin(s.heading) * 40,
-        p.y + 40 * Math.tan(clamp(s.path, -0.7, 0.7)) - 2.45,
-        p.z - Math.cos(s.heading) * 40,
+        p.x + Math.sin(yaw) * look,
+        p.y + look * Math.tan(clamp(s.path, -0.7, 0.7)) - 2.45,
+        p.z - Math.cos(yaw) * look,
       )
-      camera.rotateZ(-s.bank * 0.19)
+      camera.rotateZ(roll)
     } else {
       const { distance: d, elevation: e, azimuth: a, fov } = this.pose,
         az = a - s.heading
@@ -186,10 +179,12 @@ export class View {
     }
     camera.updateProjectionMatrix()
     const target = flight.activity.target
-    this.ring.visible = !menu && !!target && flight.activity.id !== 'landing'
+    this.ring.visible =
+      this.guidance && this.mode !== 'director' && !menu && !!target && flight.activity.id !== 'landing'
     if (target) {
       this.ring.position.copy(target)
-      this.ring.rotation.y = -s.heading
+      this.ring.quaternion.copy(camera.quaternion)
+      this.ring.scale.setScalar(flight.activity.id === 'explore' ? 260 / 78 : 1)
     }
     this.terrain.vegetationTime.value = reducedMotion ? 0 : time
     this.field.userData.wet.value = wet

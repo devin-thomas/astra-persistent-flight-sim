@@ -442,9 +442,16 @@ footer button {
   border: 1px solid white;
 }
 #ringCue {
-  color: var(--grass);
-  top: 26%;
-  font-size: 18px;
+  color: #edfafd;
+  background: #102738;
+  border: 1px solid #c9e8ee;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  line-height: 23px;
+  font-size: 14px;
+  pointer-events: none;
+  box-shadow: 0 1px 4px #04152455;
 }
 #radar {
   position: absolute;

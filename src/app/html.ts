@@ -109,7 +109,7 @@ export const shell = `
    <nav>${glyph('lab', 'Lab')}${glyph('help', 'Help')}${glyph('settings', 'Controls & graphics')}</nav>
   </header>
   <section id="objective"><span id="goal"></span><small id="status"></small></section>
-  <div id="ringCue" hidden>▲</div>
+  <div id="ringCue" aria-hidden="true" hidden>▲</div>
   <div id="reticle"><i></i><b></b><i></i></div>
   <div id="cockpitDial" hidden></div>
   <div id="instrument"><div><small>Knots</small><strong id="speed"></strong></div><div><small>AGL ft</small><strong id="height"></strong></div><div><small>V/S fpm</small><strong id="climb"></strong></div><div><small>Pwr %</small><strong id="power"></strong></div></div>

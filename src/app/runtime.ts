@@ -124,6 +124,8 @@ export class Runtime {
   clock = new FixedClock()
   menu = true
   modal = false
+  guidance = true
+  stabilized = false
   reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   touch = matchMedia('(pointer: coarse)').matches
   budget = new Budget(this.touch || innerWidth < 700)
@@ -285,6 +287,8 @@ export class Runtime {
         this.director.sequence,
         (s.tick - this.director.start) * STEP * this.registry.parameter('director'),
       )
+    this.view.guidance = this.guidance
+    this.view.stabilized = this.stabilized
     this.ghost?.update(this.view, s.tick)
     this.sculpture.paint(this)
     this.playground.render(this)

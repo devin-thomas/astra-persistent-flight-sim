@@ -1,3 +1,4 @@
+import { readings } from '../engine/readout.ts'
 import { z } from 'zod'
 import { el, button } from './html.ts'
 import type { Runtime } from './runtime.ts'
@@ -162,14 +163,8 @@ export function companionScreen() {
     controls = s.controls
     el('coupled').textContent = name
     el('skyline').style.transform = 'rotate(' + s.bank / rad + 'deg) translateY(' + s.pitch * 150 + 'px)'
-    const values = [
-      s.speed * 1.943844,
-      s.agl * 3.28084,
-      Math.round(360 + s.heading / rad) % 360,
-      s.velocity.y * 196.85,
-      s.controls.throttle * 100,
-      s.controls.trim * 100,
-    ]
+    const r = readings(s)
+    const values = [r.knots, r.feet, r.heading, r.climb, r.power, r.trim]
     values.forEach((v, i) => {
       el('meter' + i).textContent = Math.round(v) + (i >= 4 ? '%' : i === 2 ? '°' : '')
     })
