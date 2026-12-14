@@ -6,6 +6,13 @@ import { writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 await run(async (browser, origin) => {
   const errors = []
+  // FLT-059 runs the original authority assertions again with a slower
+  // observer and deliberately different raster sizes. No grants are mocked.
+  const mixed = process.argv.includes('--profiles')
+  let delayedSyncs = 0
+  const resize = (p) => p.locator('canvas#sky').evaluate((c) => [c.width, c.height])
+  const rasters = []
+
   const ctx = () => browser.newContext({ viewport: { width: 720, height: 480 }, reducedMotion: 'reduce' })
   const a = await ctx(),
     b = await ctx(),
@@ -16,6 +23,21 @@ await run(async (browser, origin) => {
   const make = async (context) => {
     const page = await context.newPage()
     page.setDefaultTimeout(50000)
+    if (mixed && context === b) {
+      await page.route(
+        (u) => u.origin === origin && u.searchParams.get('op') === 'room',
+        async (route) => {
+          const request = route.request()
+          if (delayedSyncs >= 5 || request.method() !== 'POST' || request.postDataJSON()?.action !== 'sync')
+            return route.continue()
+          const response = await route.fetch()
+          await new Promise((r) => setTimeout(r, 110))
+          delayedSyncs++
+          await route.fulfill({ response })
+        },
+      )
+    }
+
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('dialog', (d) => d.accept())
     let latest, key
@@ -39,6 +61,17 @@ await run(async (browser, origin) => {
         .click()
     await page.goto(origin + '/?backend=webgl2&safe=1')
     await page.waitForFunction(() => !!window.flightProbe)
+    if (mixed) {
+      await act('settings')
+      await page.selectOption('#profile', context === a ? 'balanced' : 'economy')
+      for (const id of ['pixels', 'density'])
+        await page.locator('#' + id).evaluate((el) => {
+          el.value = '1'
+          el.dispatchEvent(new Event('input', { bubbles: true }))
+        })
+      await page.locator('dialog[open] [data-action="saveSettings"]').click()
+      rasters[context === a ? 0 : 1] = await resize(page)
+    }
     await act('shows')
     return {
       page,
@@ -129,6 +162,13 @@ await run(async (browser, origin) => {
   await peer.page.keyboard.up('ArrowRight')
   await until(() => host.latest.aircraft[1].state.controls.roll === 0, 'stick released')
   await peer.page.screenshot({ path: out + '/shared.png' })
+  if (mixed) {
+    assert.deepEqual(await resize(host.page), rasters[0])
+    assert.deepEqual(await resize(peer.page), rasters[1])
+    assert.equal(rasters[0][0], 720)
+    assert.ok(rasters[0][0] > rasters[1][0])
+    assert.ok(delayedSyncs > 0)
+  }
   const before = peer.latest.serverTime
   await b.setOffline(true)
   await peer.page.waitForTimeout(1100)
@@ -190,7 +230,8 @@ await run(async (browser, origin) => {
   await host.page.getByText('Solo flight restored').waitFor()
   await bot.room({ ...base, action: 'sync' }, 404)
   assert.deepEqual(errors, [])
-  evidence('shared', {
+  evidence(mixed ? 'shared-profiles' : 'shared', {
+    ...(mixed ? { profiles: ['Balanced', 'Economy'], rasters, delayedSyncs, delayedMs: 110 } : {}),
     browser: browser.version(),
     backend: 'webgl2',
     storage: 'in-memory SQLite with Better Auth',

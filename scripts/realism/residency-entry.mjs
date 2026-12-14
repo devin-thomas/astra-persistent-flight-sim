@@ -25,7 +25,16 @@ window.launch = async (backend) => {
     const aircraft = fleet[['prop', 'halo', 'glider', 'jet'][(i + kind) % 4]]
     const start = performance.now()
     const next = new Flight({ ...original, aircraft, world })
-    const v = new View(g, next, profiles[profile])
+    const outgoing = previous ? footprint([previous]).bytes : 0
+    const sh = previous?.environment?.key?.shadow
+    let released = 0
+    const retired = () => released++
+    sh?.map?.addEventListener('dispose', retired)
+    // Use the shipping handoff where it exists, not a test-only release.
+    const v = previous?.replacement
+      ? previous.replacement(next, profiles[profile])
+      : new View(g, next, profiles[profile])
+    sh?.map?.removeEventListener('dispose', retired)
     v.mode = ['orbit', 'chase', 'cockpit'][i % 3]
     const allocated = performance.now() - start
     const overlap = footprint(previous ? [previous, v] : [v])
@@ -49,6 +58,8 @@ window.launch = async (backend) => {
       allocated,
       submit,
       finish,
+      outgoing,
+      released,
       peak: Math.max(overlap.bytes, resident.bytes),
       ...resident,
       output: outputCost(g),

@@ -1,0 +1,197 @@
+{
+  "commit": "a39309aac4afd53d272a8417fb7776e4a5ee6d48",
+  "dirty": false,
+  "utc": "2026-12-14T03:12:12.261Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "tree": "8cca0ad28facd681bd098e84397aa6160f3f72cc",
+  "started": "2026-12-14T02:54:10.771Z",
+  "results": [
+    {
+      "task": "build",
+      "exit": 0,
+      "ms": 9658
+    },
+    {
+      "task": "security",
+      "exit": 0,
+      "ms": 2399
+    },
+    {
+      "task": "smoke",
+      "exit": 0,
+      "ms": 3639
+    },
+    {
+      "task": "schema",
+      "exit": 0,
+      "ms": 11523
+    },
+    {
+      "task": "test",
+      "exit": 0,
+      "ms": 11316,
+      "tests": 50
+    },
+    {
+      "task": "browser",
+      "exit": 1,
+      "ms": 89116
+    },
+    {
+      "task": "guest",
+      "exit": 0,
+      "ms": 118501
+    },
+    {
+      "task": "archive",
+      "exit": 1,
+      "ms": 52700
+    },
+    {
+      "task": "identity",
+      "exit": 1,
+      "ms": 87405
+    },
+    {
+      "task": "pilot",
+      "exit": 0,
+      "ms": 44114
+    },
+    {
+      "task": "studio",
+      "exit": 1,
+      "ms": 118339
+    },
+    {
+      "task": "gpu",
+      "exit": 0,
+      "ms": 104310
+    },
+    {
+      "task": "split",
+      "exit": 0,
+      "ms": 64610
+    },
+    {
+      "task": "shared",
+      "exit": 1,
+      "ms": 98764
+    },
+    {
+      "task": "survey",
+      "exit": 0,
+      "ms": 112555
+    },
+    {
+      "task": "inspect",
+      "exit": 0,
+      "ms": 40875
+    },
+    {
+      "task": "contrast",
+      "exit": 0,
+      "ms": 50151
+    },
+    {
+      "task": "profile",
+      "exit": 1,
+      "ms": 58298
+    },
+    {
+      "task": "video decode",
+      "exit": 1,
+      "clip": null,
+      "visualFrames": 0
+    }
+  ],
+  "receipts": [
+    {
+      "name": "security",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "db046515516ddf72ba351efcbbcc0f19755a69cceefa161795ba400d9774e3cf"
+    },
+    {
+      "name": "compiled-route",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "4a2ab1754067ea82a0c750b22102d21bcd479fc26b876f156b6e64c703febeb0"
+    },
+    {
+      "name": "graphics",
+      "fresh": false,
+      "sha256": null
+    },
+    {
+      "name": "guest",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "602ff6508295e169e961b1bd062984c82f6184e27e830bc90b41da2a0582131e"
+    },
+    {
+      "name": "archive",
+      "fresh": false,
+      "sha256": null
+    },
+    {
+      "name": "identity",
+      "fresh": false,
+      "sha256": null
+    },
+    {
+      "name": "pilot",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "3546bb09c17debb140b0ab9296a4084e49b95ce40ca788c48a457c08d976b38d"
+    },
+    {
+      "name": "creative",
+      "fresh": false,
+      "sha256": null
+    },
+    {
+      "name": "gpu",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "5e73f3b4e125ffd1dcc9a7351603f7ce19ae100e64a3fbed7caef31281388e3a"
+    },
+    {
+      "name": "split",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "184c7f73954c0427bda51e37a550b9d818f510a7506a6e3f8378909a4e6d25b5"
+    },
+    {
+      "name": "shared",
+      "fresh": false,
+      "sha256": null
+    },
+    {
+      "name": "showcases",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "60ce9a373d3840008aab489b0e791349a239e22bc1f176047cab12654ecaaa03"
+    },
+    {
+      "name": "accessibility",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "db7d512e68380f58ea0b12e9bad486eee4972463edeb85c9468530a0919be1aa"
+    },
+    {
+      "name": "access-review",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "cc762ab759cdab9055cb64147f6c263cb30e47c936bdb60d872140ec1db59e63"
+    },
+    {
+      "name": "profiles",
+      "fresh": false,
+      "sha256": null
+    }
+  ]
+}

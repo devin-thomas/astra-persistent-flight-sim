@@ -1,0 +1,208 @@
+{
+  "commit": "40d5636523974069b26616fe07b427b559eb50bd",
+  "dirty": false,
+  "utc": "2026-12-14T03:29:59.030Z",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "node": "v24.24.0",
+  "seed": 1773,
+  "tree": "2f439d5a33d6a91f6104136eec1d528d8084b59b",
+  "started": "2026-12-14T03:21:07.418Z",
+  "results": [
+    {
+      "task": "build",
+      "exit": 0,
+      "ms": 4615
+    },
+    {
+      "task": "security",
+      "exit": 0,
+      "ms": 934
+    },
+    {
+      "task": "smoke",
+      "exit": 0,
+      "ms": 2141
+    },
+    {
+      "task": "schema",
+      "exit": 0,
+      "ms": 4409
+    },
+    {
+      "task": "test",
+      "exit": 0,
+      "ms": 5873,
+      "tests": 50
+    },
+    {
+      "task": "browser",
+      "exit": 0,
+      "ms": 66044
+    },
+    {
+      "task": "guest",
+      "exit": 0,
+      "ms": 37620
+    },
+    {
+      "task": "archive",
+      "exit": 0,
+      "ms": 32753
+    },
+    {
+      "task": "identity",
+      "exit": 0,
+      "ms": 41916
+    },
+    {
+      "task": "pilot",
+      "exit": 0,
+      "ms": 13129
+    },
+    {
+      "task": "studio",
+      "exit": 0,
+      "ms": 94551
+    },
+    {
+      "task": "gpu",
+      "exit": 0,
+      "ms": 24272
+    },
+    {
+      "task": "split",
+      "exit": 0,
+      "ms": 18532
+    },
+    {
+      "task": "shared",
+      "exit": 0,
+      "ms": 76236
+    },
+    {
+      "task": "survey",
+      "exit": 0,
+      "ms": 39326
+    },
+    {
+      "task": "inspect",
+      "exit": 0,
+      "ms": 14492
+    },
+    {
+      "task": "contrast",
+      "exit": 0,
+      "ms": 17220
+    },
+    {
+      "task": "profile",
+      "exit": 0,
+      "ms": 37200
+    },
+    {
+      "task": "video decode",
+      "exit": 0,
+      "clip": {
+        "codec_name": "vp8",
+        "width": 522,
+        "height": 330,
+        "nb_read_frames": "6"
+      },
+      "visualFrames": 6
+    }
+  ],
+  "receipts": [
+    {
+      "name": "security",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "7a860e057f1677f8d122218be81b1559e27c29189080cdedfbb66de2c1bc8e0c"
+    },
+    {
+      "name": "compiled-route",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "c7b882e2a5947535743e1d4685d1b23b0cca7b0b52fd27510789cc67f0d7ce6e"
+    },
+    {
+      "name": "graphics",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "bd009a15bf4cdd4836b249ed13862b5f2b73ed5b3dc2974cfa7375a586b34e2e"
+    },
+    {
+      "name": "guest",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "75b0d7091c24e824ca185a411d22a56089d9dd135b8f311713b534929b7166cf"
+    },
+    {
+      "name": "archive",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "f2d8f1b85cf92623335cb11124396d0b477d9274e44dc71072fc97ab32d0e31a"
+    },
+    {
+      "name": "identity",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "571f6a79bec60894eb0a37f3dcfeee9ea12ea6d8428b2105529e4dfac8683ebd"
+    },
+    {
+      "name": "pilot",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "84fc0e9b4ad9cb7dce7a1db04f6c1b564c4154f3352fb38a8e38ae50fa653bfd"
+    },
+    {
+      "name": "creative",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "15dbcea55cac1c96f114f68f17ae2e33669b831f79b25fba03b07e3a12c3b828"
+    },
+    {
+      "name": "gpu",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "659c636d7d0c00f73ab954bade61788387d20b857e5960686d153791363e281a"
+    },
+    {
+      "name": "split",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "a0852fd370f9d75ebb7f0e618f90644592e7c03b6f94d599e6c645ca095a1dad"
+    },
+    {
+      "name": "shared",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "3d8a93fd98841404a2b3c472143b0f6ed8377fd598185a561b61a7015dc287bd"
+    },
+    {
+      "name": "showcases",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "6b88e34c476c0b48129cf788c781b9f5da42f0dd46519bbcdc4efd5fe5601b8b"
+    },
+    {
+      "name": "accessibility",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "1b400a1a1a850d2f9a0b003abb48e07c8766c61d3c7eccea5ae47410188d32b6"
+    },
+    {
+      "name": "access-review",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "bece9869376d2a9fd2c077a85431bbf4abbf27619e5a98271405767442a77f35"
+    },
+    {
+      "name": "profiles",
+      "fresh": true,
+      "dirty": false,
+      "sha256": "069510d016a0c476956f3e14e8fbae8369509928190799301bd61db7e9cfc17e"
+    }
+  ]
+}

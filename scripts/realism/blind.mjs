@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { randomInt } from 'node:crypto'
-import { match } from './harness.mjs'
+import { match, digest } from './harness.mjs'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
 const arg = (key, other) =>
@@ -34,7 +34,11 @@ const sources = ids.map((a) =>
   path(
     a,
     (a === old ? arg('beforeTag', 'before') : a === neutral ? arg('offTag', tag) : tag) +
-      (profile === 'balanced' ? '' : '-' + profile),
+      (profile === 'balanced'
+        ? ''
+        : profile === 'economy' && ['before', 'after'].includes(tag)
+          ? '-low'
+          : '-' + profile),
   ),
 )
 const dirs = ids.map((a) => join(path(a, a === old ? 'before-motion' : 'motion'), backend + '-' + profile))
@@ -172,12 +176,44 @@ if (kind === 'motion') {
       Math.floor(n * 0.7),
       n - 1,
     ]
+    // A vault keeps only six original PNGs. For evenly spaced review
+    // poses, decode the missing RGB images from its verified lossless
+    // master, never from the 4:2:0 presentation copy. Leave it untouched.
+    const stills = dirs.map((d, side) => {
+      const source = join(d, id)
+      const real = k.map((i) => join(source, String(i).padStart(4, '0') + '.png'))
+      if (real.every((name) => existsSync(name))) return real
+      const report = reports[side],
+        master = join(source, 'master.mkv')
+      assert.equal(digest(readFileSync(master)), report.master.hash)
+      const target = join(root, 'decoded', id, String(side))
+      mkdirSync(target, { recursive: true })
+      const where = k.map((j) => 'eq(n\\,' + j + ')').join('+')
+      execFileSync('ffmpeg', [
+        '-v',
+        'error',
+        '-y',
+        '-threads',
+        '2',
+        '-i',
+        master,
+        '-vf',
+        'select=' + where,
+        '-fps_mode',
+        'vfr',
+        '-pix_fmt',
+        'rgb24',
+        '-threads',
+        '2',
+        '-start_number',
+        '0',
+        join(target, '%d.png'),
+      ])
+      return k.map((_, index) => join(target, index + '.png'))
+    })
     sheet(
       'strip-' + id,
-      k.map((i) => [
-        id + ' / ' + reports[0].frames[i].tick,
-        dirs.map((d) => join(d, id, String(i).padStart(4, '0') + '.png')),
-      ]),
+      k.map((i, j) => [id + ' / ' + reports[0].frames[i].tick, stills.map((row) => row[j])]),
       364,
       205,
     )
