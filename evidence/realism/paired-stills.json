@@ -1,0 +1,213 @@
+[
+  {
+    "slug": "cobalt",
+    "name": "Cobalt Sound",
+    "aircraft": "Kestrel P-6",
+    "id": "tour-prop-242",
+    "backend": "webgl2",
+    "browser": "160.0.8195.19",
+    "profile": "balanced",
+    "width": 1280,
+    "height": 720,
+    "tick": 242,
+    "input": {
+      "setup": {
+        "world": {
+          "v": 1,
+          "kind": "sound",
+          "seed": 1773,
+          "relief": 1,
+          "structures": 34,
+          "center": {
+            "lat": 48.37,
+            "lon": -123.27
+          },
+          "elevation": 19,
+          "runway": {
+            "name": "Northpoint",
+            "bearing": 0,
+            "length": 1670,
+            "width": 52
+          }
+        },
+        "aircraft": {
+          "mass": 1010,
+          "area": 16.4,
+          "thrust": 3300,
+          "cruise": 57,
+          "drag": 0.034,
+          "liftSlope": 4.65,
+          "maxLift": 1.61,
+          "rollRate": 1.75,
+          "pitchRate": 0.68,
+          "stallAngle": 17,
+          "v": 1,
+          "id": "prop",
+          "name": "Kestrel P-6",
+          "accent": "#ef3153"
+        },
+        "start": "air",
+        "activity": "free"
+      },
+      "shot": {
+        "id": "tour-prop",
+        "world": "sound",
+        "aircraft": "prop",
+        "controls": {
+          "roll": -0.31,
+          "pitch": 0.017
+        },
+        "track": [
+          {
+            "azimuth": -1.12,
+            "elevation": 0.14,
+            "distance": 18,
+            "fov": 43,
+            "t": 0
+          },
+          {
+            "azimuth": -0.1,
+            "elevation": 0.33,
+            "distance": 22,
+            "fov": 41,
+            "t": 4
+          }
+        ],
+        "effects": {},
+        "ticks": [
+          2,
+          242,
+          480
+        ]
+      },
+      "examples": [],
+      "effects": [
+        {
+          "v": 1,
+          "id": "director",
+          "value": 1
+        }
+      ]
+    },
+    "inputHash": "058a671caca8f50f26dc62b1a843c269c2d74ed646b0b9b4048eb44ed528c53e",
+    "stateHash": "55f773556f9936aaa9c08b00859a1dbb2540de63c524197bbc7f6465a7866a23",
+    "camera": "director",
+    "mode": "recorded",
+    "beforePng": "b2f3a1a0d614fa1c250a9a4ce170caf845a0246eea8f21a1c8b95f86b05bdab3",
+    "afterPng": "03555561ba5316315c8d8d66e37d0e210ee6e2468b1374bece99ad0fd4e5100b",
+    "jpg": "b45b9f9a29e191f149e110104d21e00780559b7c34e03c107bcd3d5e1421b8e2",
+    "sourceFingerprints": [
+      "69957ad4eb19ef6c4d4232fd0d3f9210250a99d0ce151f03f15276e51b0d6799",
+      "49224506cd601b3e04b91a5d8a6acb147ab0a9af06a998f1c546828428e1bd95"
+    ]
+  },
+  {
+    "slug": "lucid",
+    "name": "Lucid Reach",
+    "aircraft": "Halo lift ring",
+    "id": "tour-halo-242",
+    "backend": "webgl2",
+    "browser": "160.0.8195.19",
+    "profile": "balanced",
+    "width": 1280,
+    "height": 720,
+    "tick": 242,
+    "input": {
+      "setup": {
+        "world": {
+          "v": 1,
+          "kind": "dream",
+          "seed": 714,
+          "relief": 1.34,
+          "structures": 62,
+          "center": {
+            "lat": 48.37,
+            "lon": -123.27
+          },
+          "elevation": 19,
+          "runway": {
+            "name": "Lumen",
+            "bearing": 0,
+            "length": 1670,
+            "width": 52
+          }
+        },
+        "aircraft": {
+          "v": 1,
+          "id": "halo",
+          "name": "Halo lift ring",
+          "mass": 1850,
+          "area": 43,
+          "thrust": 13200,
+          "cruise": 46,
+          "drag": 0.064,
+          "liftSlope": 3.5,
+          "maxLift": 2.14,
+          "rollRate": 2.45,
+          "pitchRate": 1.42,
+          "stallAngle": 25,
+          "accent": "#ab71fc"
+        },
+        "start": "air",
+        "activity": "free"
+      },
+      "shot": {
+        "id": "tour-halo",
+        "world": "dream",
+        "aircraft": "halo",
+        "controls": {
+          "roll": -0.26,
+          "pitch": 0.017
+        },
+        "track": [
+          {
+            "azimuth": 0.19,
+            "elevation": 0.29,
+            "distance": 21,
+            "fov": 45,
+            "t": 0
+          },
+          {
+            "azimuth": -1.72,
+            "elevation": -0.09,
+            "distance": 15,
+            "fov": 44,
+            "t": 4
+          }
+        ],
+        "effects": {
+          "dream": 1.65
+        },
+        "ticks": [
+          2,
+          242,
+          480
+        ]
+      },
+      "examples": [],
+      "effects": [
+        {
+          "v": 1,
+          "id": "dream",
+          "value": 1.65
+        },
+        {
+          "v": 1,
+          "id": "director",
+          "value": 1
+        }
+      ]
+    },
+    "inputHash": "6c91eb61a7c462aacf7095205a42763291d193b8735a58c9a7ecc8bdc32e31a0",
+    "stateHash": "335803956e4c68d71148968dfb45a5f30e5db298efbb2ab5754786592e4372ba",
+    "camera": "director",
+    "mode": "recorded",
+    "beforePng": "604e6d3775272d6c8fc60d35acaa6d8193fbd8d919209c249adc4eff5f399d59",
+    "afterPng": "61534c57c7d6a456e70926ccd59c682902477aac02afc87793a3cfafadfb7add",
+    "jpg": "71316fc1abeeaa504bbeed97f8dfe050f800928b21eed20b965fa705f35636f1",
+    "sourceFingerprints": [
+      "69957ad4eb19ef6c4d4232fd0d3f9210250a99d0ce151f03f15276e51b0d6799",
+      "49224506cd601b3e04b91a5d8a6acb147ab0a9af06a998f1c546828428e1bd95"
+    ]
+  }
+]

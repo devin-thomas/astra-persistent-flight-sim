@@ -1,3 +1,4 @@
+import { artwork } from '../view/paint.ts'
 import * as T from 'three/webgpu'
 import type { Runtime } from '../app/runtime.ts'
 import { clamp, smooth } from '../engine/random.ts'
@@ -28,6 +29,7 @@ function turned(profile: Profile, segments: number) {
   const xyz: number[] = [],
     normals: number[] = [],
     colours: number[] = [],
+    uv: number[] = [],
     indices: number[] = []
   for (let i = 1; i < profile.length; i++) {
     const [a, z, colour] = profile[i - 1],
@@ -40,6 +42,8 @@ function turned(profile: Profile, segments: number) {
         y = Math.sin(t)
       const k = xyz.length / 3
       xyz.push(x * a, y * a, z, x * b, y * b, w)
+      const u = j / segments
+      uv.push(u, 0.5 + z * 2.83 + (a - 0.99) * 3.1, u, 0.5 + w * 2.83 + (b - 0.99) * 3.1)
       const nx = x * (w - z) * f,
         ny = y * (w - z) * f,
         nz = (a - b) * f
@@ -50,6 +54,7 @@ function turned(profile: Profile, segments: number) {
   }
   const g = new T.BufferGeometry()
   g.setAttribute('position', new T.Float32BufferAttribute(xyz, 3))
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
   g.setAttribute('normal', new T.Float32BufferAttribute(normals, 3))
   g.setAttribute('color', new T.Float32BufferAttribute(colours, 3))
   g.setIndex(indices)
@@ -92,7 +97,8 @@ function casting(n: number, near: boolean) {
       const t = (i * Math.PI) / 8
       const magnet = (r: number, d: number, l: number, h: number, z: number, colour: string) => {
         const p = new T.BoxGeometry(d, l, h).translate(r, 0, z).rotateZ(t)
-        p.deleteAttribute('uv')
+        const uv = p.getAttribute('uv')
+        for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * 0.033, uv.getY(k) * 0.55)
         const c = new T.Color(colour)
         p.setAttribute(
           'color',
@@ -129,12 +135,85 @@ function trough(n: number) {
 }
 
 const hues = ['#94efdc', '#edaabd', '#8dc2ea']
+function brushed(low: boolean, glass = false) {
+  const map = artwork(
+    glass ? 'arc / cover ribs' : 'arc / backing plate',
+    1024,
+    256,
+    (c) => {
+      c.fillStyle = glass ? '#ffffff' : '#ededed'
+      c.fillRect(0, 0, 1024, 256)
+      if (glass) {
+        for (let i = 0; i < 1024; i += 8) {
+          c.fillStyle = i % 128 === 0 ? '#899799' : '#dfe4e7'
+          c.fillRect(i, 0, i % 128 === 0 ? 4 : 1, 256)
+        }
+        for (const y of [15, 89, 166, 242]) {
+          c.fillStyle = '#bdcacc'
+          c.fillRect(0, y, 1024, 6)
+        }
+        return
+      }
+      for (let y = 0; y < 256; y++) {
+        c.fillStyle =
+          'rgba(47,59,74,' + (0.042 + 0.019 * Math.sin(y * 5.381) + 0.02 * Math.sin(y * 0.772)) + ')'
+        c.fillRect(0, y, 1024, 1)
+      }
+      for (let x = 0; x < 1024; x += 128) {
+        const y = x % 256 === 0 ? 24 : 137
+        c.fillStyle = '#8d8e92'
+        c.fillRect(x, 0, 2, 256)
+        c.fillRect(x, y, 128, 2)
+        c.fillStyle = '#f7f7f7'
+        c.fillRect(x + 2, 0, 2, 256)
+        for (const k of [13, 115])
+          for (const r of [14, 82, 179, 241]) {
+            c.fillStyle = '#70767b'
+            c.beginPath()
+            c.arc(x + k, r, 2.9, 0, Math.PI * 2)
+            c.fill()
+            c.fillStyle = '#c5c6c5'
+            c.beginPath()
+            c.arc(x + k, r - 1, 1.44, 0, Math.PI * 2)
+            c.fill()
+          }
+        if (x % 256 === 0) {
+          for (let i = 0; i < 12; i++) {
+            c.fillStyle = '#73767b'
+            c.fillRect(x + 27 + i * 6, 57, 3, 29)
+            c.fillStyle = '#ffffff'
+            c.fillRect(x + 30 + i * 6, 57, 1, 29)
+          }
+          c.fillStyle = '#838389'
+          c.fillRect(x + 26, 160, 56, 4)
+          c.fillRect(x + 26, 171, 38, 4)
+        } else {
+          c.font = 'bold 36px monospace'
+          c.fillStyle = '#949591'
+          c.fillText('0' + Math.ceil(x / 256), x + 43, 205)
+        }
+      }
+    },
+    low,
+  )
+  if (map) {
+    map.wrapS = map.wrapT = T.RepeatWrapping
+    map.repeat.set(glass ? 12 : 8, 1)
+    map.anisotropy = 2
+  }
+  return map
+}
 export function orrery(rt: Runtime, root: T.Group) {
   const rings = dreamRings(rt.flight.world),
     n = rings.length,
     low = rt.quality.resolution < 100
-  const alloy = new T.MeshStandardMaterial({ metalness: 0.47, roughness: 0.362, vertexColors: true })
-  const light = new T.MeshBasicMaterial({ vertexColors: true })
+  const alloy = new T.MeshStandardMaterial({
+    map: brushed(low),
+    metalness: 0.394,
+    roughness: 0.332,
+    vertexColors: true,
+  })
+  const light = new T.MeshBasicMaterial({ map: brushed(low, true), vertexColors: true })
   const bands = [false, true].map((near) => {
     const edges = near ? (low ? 48 : 80) : low ? 20 : 32
     const hoop = new T.InstancedMesh(casting(edges, near), alloy, n)
@@ -163,7 +242,17 @@ export function orrery(rt: Runtime, root: T.Group) {
   root.add(weights, bounce)
   const o = new T.Object3D(),
     c = new T.Color()
-  const draw = (clock: number) => {
+  const lens = new T.Frustum(),
+    vp = new T.Matrix4(),
+    sphere = new T.Sphere()
+  const draw = (clock: number, camera?: T.PerspectiveCamera) => {
+    if (camera) {
+      camera.updateMatrixWorld()
+      lens.setFromProjectionMatrix(
+        vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+        camera.coordinateSystem,
+      )
+    }
     const f = rt.flight.state,
       rate = rt.registry.parameter('dream')
     const height = rt.view.g.canvas.height
@@ -180,16 +269,24 @@ export function orrery(rt: Runtime, root: T.Group) {
     for (let i = 0; i < n; i++) {
       const r = rings[i],
         a = align(r, clock, rate, rt.reduced)
-      const d = Math.hypot(f.x - r.x, f.y - r.y, f.z - r.z)
-      const extent = projectedHeight(r.radius, Math.max(1, d - r.radius), height, fov)
-      const { hoop, track } = bands[Number(extent > (low ? 69 : 49))]
-      o.position.set(r.x, r.y, r.z)
-      o.rotation.set(a.pitch, a.yaw, a.roll)
-      o.scale.setScalar(r.radius)
-      o.updateMatrix()
-      hoop.setMatrixAt(hoop.count++, o.matrix)
-      track.setColorAt(track.count, c.set(hues[r.color]).multiplyScalar(1.21))
-      track.setMatrixAt(track.count++, o.matrix)
+      // Sphere includes every rib. The moving shuttle can be outside
+      // the view while still lighting the airframe, so test it separately.
+      sphere.center.set(r.x, r.y, r.z).sub(rt.flight.world.origin)
+      sphere.radius = r.radius * 1.112
+      if (!camera || lens.intersectsSphere(sphere)) {
+        const d = camera
+          ? camera.position.distanceTo(sphere.center)
+          : Math.hypot(f.x - r.x, f.y - r.y, f.z - r.z)
+        const extent = projectedHeight(r.radius, Math.max(1, d - r.radius), height, fov)
+        const { hoop, track } = bands[Number(extent > (low ? 77 : 64))]
+        o.position.set(r.x, r.y, r.z)
+        o.rotation.set(a.pitch, a.yaw, a.roll)
+        o.scale.setScalar(r.radius)
+        o.updateMatrix()
+        hoop.setMatrixAt(hoop.count++, o.matrix)
+        track.setColorAt(track.count, c.set(hues[r.color]).multiplyScalar(1.21))
+        track.setMatrixAt(track.count++, o.matrix)
+      }
       o.position.set(a.x, a.y, a.z)
       o.rotation.set(a.pitch, a.angle, a.roll)
       const radius = r.radius * 0.094

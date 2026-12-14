@@ -93,7 +93,12 @@ export class Sculpture {
     }
     if (r.activeIn('atlas') || r.activeIn('storm')) this.place = markers(rt, g)
     if (r.activeIn('dream')) {
-      this.updates.push(orrery(rt, g))
+      const arcs = orrery(rt, g),
+        measure = this.place
+      this.place = (focus) => {
+        measure?.(focus)
+        arcs(rt.flight.state.tick / HZ, rt.view.camera)
+      }
       const n = quality.particles,
         values = new Float32Array(n * 3),
         colors = new Float32Array(n * 3)

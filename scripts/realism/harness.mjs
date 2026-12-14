@@ -37,7 +37,27 @@ export function monitor() {
     pending.calls++
     pending.triangles += Math.floor(count / 3) * instances
   }
+  const samples = { targets: [], resolves: 0 }
+  window.msaa = samples
   const GL = WebGL2RenderingContext.prototype
+  wrap(GL, 'renderbufferStorageMultisample', ([, count, format, width, height]) => {
+    if (samples.targets.length < 80) samples.targets.push({ count, format, width, height })
+  })
+  wrap(GL, 'blitFramebuffer', () => samples.resolves++)
+  if (window.GPUDevice) {
+    wrap(GPUDevice.prototype, 'createTexture', ([a]) => {
+      if (samples.targets.length < 80)
+        samples.targets.push({
+          count: a.sampleCount ?? 1,
+          format: a.format,
+          width: a.size.width ?? a.size[0],
+          height: a.size.height ?? a.size[1],
+        })
+    })
+    wrap(GPUCommandEncoder.prototype, 'beginRenderPass', ([a]) => {
+      for (const color of a.colorAttachments ?? []) if (color?.resolveTarget) samples.resolves++
+    })
+  }
   for (const key of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
     wrap(GL, key, function (a) {
       draw(

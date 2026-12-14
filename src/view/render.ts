@@ -14,11 +14,15 @@ export type Graphics = {
 
 /** Both backends go through Three's common renderer. Inspect its initialized backend,
  * not navigator.gpu and not the WebGPURenderer class name. */
-export async function graphics(recover: (reason: string) => void, forceGL = false): Promise<Graphics> {
+export async function graphics(
+  recover: (reason: string) => void,
+  forceGL = false,
+  antialias = true,
+): Promise<Graphics> {
   const canvas = document.createElement('canvas')
   canvas.id = 'sky'
   canvas.setAttribute('aria-label', 'Three-dimensional flight view')
-  const renderer = new T.WebGPURenderer({ canvas, antialias: true, alpha: false, forceWebGL: forceGL })
+  const renderer = new T.WebGPURenderer({ canvas, antialias, alpha: false, forceWebGL: forceGL })
   renderer.outputColorSpace = T.SRGBColorSpace
   renderer.toneMapping = T.NeutralToneMapping
   renderer.toneMappingExposure = 1.02
@@ -54,7 +58,23 @@ export async function graphics(recover: (reason: string) => void, forceGL = fals
   const backend = b.isWebGPUBackend ? 'webgpu' : b.isWebGLBackend ? 'webgl2' : null
   if (!backend || (backend === 'webgl2' && !(renderer.getContext() instanceof WebGL2RenderingContext)))
     throw new Error('No compatible graphics context')
+  // The WebGL backend may expose a half-float target without supporting
+  // four samples for that exact format. Test the format, not MAX_SAMPLES.
+  if (backend === 'webgl2' && antialias) {
+    const gl = renderer.getContext() as WebGL2RenderingContext
+    const formats = [gl.RGBA16F, gl.DEPTH_COMPONENT24]
+    const missing = formats.some(
+      (format) =>
+        !Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES) ?? []).includes(4),
+    )
+    if (missing) {
+      dead = true
+      await renderer.dispose()
+      return graphics(recover, true, false)
+    }
+  }
   const features: string[] = []
+  if (!antialias) features.push('Single sample')
   if (b.device) features.push('Compute', 'WebGPU')
   if (backend === 'webgl2') features.push('WebGL2')
   if ('MediaRecorder' in window && 'captureStream' in canvas) features.push('Video')

@@ -199,6 +199,7 @@ export class View {
       reducedMotion ? 0 : wind.east,
       reducedMotion ? 0 : wind.north,
     )
+    this.terrain.clip(camera)
     beforeRender?.()
     this.g.renderer.render(this.scene, camera)
   }

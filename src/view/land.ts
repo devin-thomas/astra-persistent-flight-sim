@@ -184,7 +184,13 @@ function makeTile(
       geometry.setAttribute('land', new T.Float32BufferAttribute(land, 3))
     }
     geometry.setIndex(index)
-    geometry.computeBoundingSphere()
+    // The index is sparse on coasts. Vertices retained for the opposite
+    // surface must not expand this surface's frustum bounds.
+    const bounds = new T.Box3(),
+      v = new T.Vector3()
+    for (const i of index) bounds.expandByPoint(v.fromArray(pos, i * 3))
+    geometry.boundingBox = bounds
+    geometry.boundingSphere = bounds.getBoundingSphere(new T.Sphere())
     const m = new T.Mesh(geometry, mat)
     m.name = isSea ? 'water' : 'ground'
     m.receiveShadow = !isSea && edge <= 1920
@@ -221,6 +227,31 @@ export function landscape(w: World, q: Density, rig: LightRig) {
   if (district) group.userData.ownedTextures.push(district.atlas)
   if (fissures) group.userData.ownedTextures.push(fissures)
   const stems = new Map<T.Group, T.Object3D>()
+  const regions = new Map<T.Mesh, T.Box3>()
+  const frustum = new T.Frustum(),
+    vp = new T.Matrix4(),
+    bounds = new T.Box3(),
+    origin = new T.Vector3()
+  // Compute before submission, using the final camera and current rebase.
+  // These are opaque, non-casting render tiles. Shadow casters must never
+  // be dropped just because they are not visible to this camera.
+  function clip(camera: T.Camera) {
+    camera.updateMatrixWorld()
+    frustum.setFromProjectionMatrix(
+      vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+      camera.coordinateSystem,
+    )
+    origin.copy(group.position)
+    for (const [node, box] of regions) {
+      const visible = frustum.intersectsBox(bounds.copy(box).translate(origin))
+      if (node.name === 'near branch mass') {
+        const tile = node.parent!.parent!
+        const x = camera.position.x - origin.x - tile.position.x
+        const z = camera.position.z - origin.z - tile.position.z
+        node.visible = visible && x >= -350 && x < 2270 && z >= -350 && z < 2270
+      } else node.visible = visible
+    }
+  }
   function woodVisibility(x: number, z: number) {
     for (const [tile, trunks] of stems) {
       const left = tile.position.x,
@@ -250,6 +281,9 @@ export function landscape(w: World, q: Density, rig: LightRig) {
     for (const [key, old] of tiles)
       if (refresh || !required.has(key)) {
         stems.delete(old)
+        old.traverse((o) => {
+          if (o instanceof T.Mesh) regions.delete(o)
+        })
         retire(old)
         tiles.delete(key)
       }
@@ -258,6 +292,15 @@ export function landscape(w: World, q: Density, rig: LightRig) {
       const trunks = chunk.getObjectByName('near branch mass')
       if (trunks) stems.set(chunk, trunks)
       group.add(chunk)
+      chunk.traverse((o) => {
+        if (!(o instanceof T.Mesh) || o.castShadow) return
+        if (o instanceof T.InstancedMesh) {
+          o.computeBoundingBox()
+          if (o.boundingBox) regions.set(o, o.boundingBox.clone().translate(chunk.position).expandByScalar(2))
+        } else if (o.geometry.boundingBox) {
+          regions.set(o, o.geometry.boundingBox.clone().translate(chunk.position).expandByScalar(0.05))
+        }
+      })
     }
 
     woodVisibility(x, z)
@@ -266,5 +309,5 @@ export function landscape(w: World, q: Density, rig: LightRig) {
     centreZ = next.centreZ
   }
   shift(w.origin.x, w.origin.z)
-  return { group, shift, sea, soil, tiles, vegetationTime: kit.time }
+  return { group, shift, clip, sea, soil, tiles, vegetationTime: kit.time }
 }

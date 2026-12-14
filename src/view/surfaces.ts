@@ -208,7 +208,35 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
     .mul(mid.a.mul(1.2).add(0.19))
     .mul(coarse.a.mul(0.96).add(0.42))
     .mul(grain.r.pow(2).mul(2.92).add(0.16))
-  const vegetated = mix(plant, cliff, exposed)
+  // The approach clearance is cut grass, not an aerial forest texture.
+  // Field boundaries are measured along the working runway, not a camera
+  // plane. Fade the 4.4 m alternating cuts well before their sampling limit.
+  const beta = (w.config.runway.bearing * Math.PI) / 180
+  const cross = p.x.mul(Math.cos(beta)).add(p.y.mul(Math.sin(beta)))
+  const along = p.x.mul(Math.sin(beta)).sub(p.y.mul(Math.cos(beta)))
+  const edge = cross
+    .abs()
+    .sub(w.config.runway.width * 0.5)
+    .max(along.abs().sub(w.config.runway.length * 0.5))
+  const apron = smoothstep(45, 146, edge.add(mid.a.sub(0.5).mul(24))).oneMinus()
+  const nearFlight = varying(smoothstep(260, 795, positionWorld.sub(cameraPosition).length()).oneMinus())
+  const strip = sin(cross.mul(0.714).add(0.572).add(near.b.sub(0.5).mul(0.131)))
+    .mul(0.065)
+    .mul(nearFlight)
+  const fibre = texture(rig.field, vec2(cross.mul(0.142), along.mul(0.034)))
+  const cut = mix(
+    vec3(0.078, 0.096, 0.037),
+    vec3(0.177, 0.172, 0.063),
+    smoothstep(0.17, 0.854, near.b.mul(0.31).add(mid.a.mul(0.36)).add(coarse.b.mul(0.33))),
+  )
+    .mul(fibre.g.mul(0.435).add(0.78).add(strip))
+    .mul(near.a.mul(0.275).add(0.86))
+  const verge = mix(
+    vec3(0.264, 0.227, 0.134),
+    cut,
+    smoothstep(-0.28, 2.75, edge.add(fibre.r.sub(0.5).mul(2.62))),
+  )
+  const vegetated = mix(mix(plant, cliff, exposed), verge, apron)
   const line = absoluteY
     .add(coarse.b.sub(0.5).mul(294))
     .add(mid.b.sub(0.5).mul(108))

@@ -31,7 +31,11 @@ if (!existsSync(keyPath)) {
 const ids = JSON.parse(readFileSync(keyPath, 'utf8'))
 const path = (a, d) => join(a, '.test-output', 'realism', d)
 const sources = ids.map((a) =>
-  path(a, (a === old ? 'before' : tag) + (profile === 'balanced' ? '' : '-' + profile)),
+  path(
+    a,
+    (a === old ? arg('beforeTag', 'before') : a === neutral ? arg('offTag', tag) : tag) +
+      (profile === 'balanced' ? '' : '-' + profile),
+  ),
 )
 const dirs = ids.map((a) => join(path(a, a === old ? 'before-motion' : 'motion'), backend + '-' + profile))
 const im = (...args) => execFileSync('convert', ['-limit', 'thread', '2', ...args])
@@ -86,12 +90,26 @@ function sheet(name, rows, w = 476, h = 268) {
   )
   console.log('sealed', prefix, name)
 }
-if (kind === 'images' || kind === 'sweep') {
+if (['images', 'sweep', 'plate'].includes(kind)) {
   const meta = sources.map((a) => JSON.parse(readFileSync(join(a, backend + '.json'), 'utf8')).frames)
-  const row = (id, label, crop) => {
+  const row = (id, label, crop, suffix = '') => {
     const matches = meta.map((x) => x.find((y) => y.id === id))
     for (let i = 1; i < matches.length; i++) match(matches[0], matches[i])
-    return [label, sources.map((x) => join(x, backend + '-' + id + '.png')), crop]
+    return [label, sources.map((x) => join(x, backend + '-' + id + suffix + '.png')), crop]
+  }
+  if (kind === 'plate') {
+    for (const [i, group] of arg('rows', 'tour-halo-242,hop-1855').split(';').entries()) {
+      sheet(
+        (i + 1).toString().padStart(2, '0'),
+        group.split(',').map((x) => {
+          const [id, crop, suffix = ''] = x.split(':')
+          return row(id, id, crop, suffix)
+        }),
+        +arg('width', 526),
+        +arg('height', 296),
+      )
+    }
+    process.exit(0)
   }
   sheet('01', [
     row('tour-prop-2', 'S02 / 002'),
