@@ -1,3 +1,5 @@
+import { originalCraft } from './airframe.ts'
+import { carriage } from './undercarriage.ts'
 import * as T from 'three/webgpu'
 import type { Aircraft } from '../engine/aircraft.ts'
 
@@ -145,7 +147,8 @@ function wing(group: T.Group, a: Aircraft, side: number, tail = false) {
     center.rotation.copy(inner.rotation)
   }
 }
-export function aircraftModel(a: Aircraft) {
+export function aircraftModel(a: Aircraft, small = false) {
+  if (a.id === 'prop') return originalCraft(a, small)
   const body = new T.Group(),
     spinning: T.Object3D[] = []
   const jet = a.id === 'jet',
@@ -278,7 +281,7 @@ export function aircraftModel(a: Aircraft) {
   rod(cabin, ink, [0, width * 0.9, -1.06], [0, width * 1.69, 0], 0.036)
   for (const i of [-1, 1])
     rod(cabin, ink, [0, width * 1.69, 0], [i * width * 0.95, width * 0.42, 0.19], 0.037)
-  if (a.id === 'prop') {
+  if (String(a.id) === 'prop') {
     loft(body, accent, [
       [-2.99, 0.32, 0.32, 0],
       [-2.74, 0.43, 0.43, 0],
@@ -297,24 +300,22 @@ export function aircraftModel(a: Aircraft) {
     spinning.push(prop)
     ball(body, metal, 0, 0, -3.1, 0.257, 0.257, 0.38)
   }
-  const wheels = new T.Group()
-  body.add(wheels)
-  for (const [x, z] of [
-    [-0.88, 0.49],
-    [0.88, 0.49],
-    [0, -1.83],
-  ]) {
-    rod(wheels, metal, [x * 0.36, -0.18, z], [x, -1.03, z], 0.047)
-    const tyre = mesh(wheels, new T.CylinderGeometry(0.22, 0.22, 0.16, 12), dark, x, -1.03, z)
-    tyre.rotation.z = PI / 2
-  }
+  const wheels = carriage(a.id)
+  body.add(wheels.root)
+  body.traverse((o) => {
+    if (o instanceof T.Mesh) {
+      o.castShadow = true
+      o.receiveShadow = true
+    }
+  })
   return {
     body,
+    wheels,
     animate(time: number, throttle: number, agl: number) {
       for (const fan of spinning)
         if (halo) fan.rotation.y = time * (7 + 18 * throttle)
         else fan.rotation.z = time * (7 + 26 * throttle)
-      wheels.visible = agl < 25
+      wheels.animate(agl, 0, 0)
     },
   }
 }

@@ -1,3 +1,4 @@
+import { bodyDatum } from './optics.ts'
 import * as T from 'three/webgpu'
 import { aircraftModel } from './model.ts'
 import { release } from './render.ts'
@@ -20,7 +21,7 @@ export class Formation {
       if (a.id === focus) continue
       let row = this.peers.get(a.id)
       if (!row) {
-        const craft = aircraftModel(a.setup.aircraft)
+        const craft = aircraftModel(a.setup.aircraft, true)
         const marker = new T.Mesh(new T.OctahedronGeometry(1), new T.MeshBasicMaterial({ color: '#cdff96' }))
         marker.name = 'peer'
         marker.position.y = 7
@@ -35,10 +36,10 @@ export class Formation {
           t,
         ),
         p = row.craft
-      p.body.position.set(v.x, v.y + 1.29, v.z)
+      p.body.position.set(v.x, v.y + bodyDatum(a.setup.aircraft.id, v.pitch, v.bank, v.agl), v.z)
       p.body.rotation.set(v.pitch, -v.heading, -v.bank, 'YXZ')
       p.body.getObjectByName('peer')!.scale.setScalar(scale)
-      p.animate(v.tick / 120, v.controls.throttle, v.agl)
+      p.animate(v.tick / 120, v.controls.throttle, v.agl, v)
     }
   }
   dispose() {

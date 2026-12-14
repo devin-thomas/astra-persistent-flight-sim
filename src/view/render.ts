@@ -19,6 +19,11 @@ export async function graphics(recover: (reason: string) => void, forceGL = fals
   canvas.id = 'sky'
   canvas.setAttribute('aria-label', 'Three-dimensional flight view')
   const renderer = new T.WebGPURenderer({ canvas, antialias: true, alpha: false, forceWebGL: forceGL })
+  renderer.outputColorSpace = T.SRGBColorSpace
+  renderer.toneMapping = T.NeutralToneMapping
+  renderer.toneMappingExposure = 1.02
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = T.PCFShadowMap
   let dead = false
   renderer.onDeviceLost = () => {
     if (!dead) recover('Graphics context lost')
@@ -79,11 +84,13 @@ export async function graphics(recover: (reason: string) => void, forceGL = fals
 export function release(root: T.Object3D) {
   const resources = new Set<{ dispose: () => void }>()
   root.traverse((o) => {
+    for (const t of o.userData.ownedTextures ?? []) if (t instanceof T.Texture) resources.add(t)
+    if (o instanceof T.DirectionalLight) resources.add(o.shadow)
     if ('geometry' in o && o.geometry instanceof T.BufferGeometry) resources.add(o.geometry)
     if (o instanceof T.InstancedMesh) resources.add(o)
     if ('material' in o)
       for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
-        if (m?.map) resources.add(m.map)
+        if (m) for (const t of Object.values(m)) if (t instanceof T.Texture) resources.add(t)
         if (m?.dispose) resources.add(m)
       }
   })

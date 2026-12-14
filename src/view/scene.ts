@@ -1,3 +1,4 @@
+import { bodyDatum } from './optics.ts'
 import * as T from 'three/webgpu'
 import { type Graphics, release } from './render.ts'
 import { aircraftModel, mesh, box } from './model.ts'
@@ -30,7 +31,6 @@ export class View {
   mode: CameraMode = 'chase'
   pose: CameraPose = { azimuth: 1.05, elevation: 0.3, distance: 19, fov: 48 }
   ring = new T.Group()
-  shadow: T.Mesh
   cockpit = new T.Group()
   g: Graphics
   density: Density
@@ -42,10 +42,11 @@ export class View {
     const w = flight.world
     rebase(w.origin, flight.state)
     this.environment = air(w, density)
-    this.scene.fog = this.environment.fog
+    this.scene.fogNode = this.environment.rig.haze
+    this.scene.environmentNode = this.environment.rig.probe
     this.field = airfield(w)
-    this.plane = aircraftModel(flight.aircraft)
-    this.terrain = landscape(w, density)
+    this.plane = aircraftModel(flight.aircraft, density.resolution < 100)
+    this.terrain = landscape(w, density, this.environment.rig)
     this.scene.add(this.environment.group, this.world, this.plane.body, this.terrain.group, this.camera)
     this.world.add(this.field, this.ring)
     for (const radius of [78, 84]) {
@@ -59,12 +60,6 @@ export class View {
         true,
       )
     }
-    this.shadow = new T.Mesh(
-      new T.CircleGeometry(1, 24),
-      new T.MeshBasicMaterial({ color: '#0a2836', transparent: true, opacity: 0.31, depthWrite: false }),
-    )
-    this.shadow.rotation.x = -Math.PI / 2
-    this.scene.add(this.shadow)
     this.camera.add(this.cockpit)
     for (const side of [-1, 1]) {
       const strut = box(this.cockpit, '#142332', side * 0.71, 0.01, -0.96, 0.05, 1.25, 0.043)
@@ -83,26 +78,25 @@ export class View {
     release(this.scene)
   }
   rebuildTerrain() {
-    const next = landscape(this.flight.world, this.density)
-    release(this.terrain.group)
-    this.terrain = next
-    this.scene.add(next.group)
+    const s = this.flight.state
+    this.terrain.shift(s.x, s.z, true)
   }
   draw(menu: boolean, elapsed: number, reducedMotion = false, storm = 0) {
     const { camera, flight, plane } = this,
       { world: w, state: s } = flight
-    if (rebase(w.origin, s)) this.rebuildTerrain()
-    const p = new T.Vector3(s.x - w.origin.x, s.y + 1.29, s.z - w.origin.z)
+    rebase(w.origin, s)
+    this.terrain.shift(s.x, s.z)
+    const p = new T.Vector3(
+      s.x - w.origin.x,
+      s.y + bodyDatum(flight.aircraft.id, s.pitch, s.bank, s.agl),
+      s.z - w.origin.z,
+    )
     this.world.position.set(-w.origin.x, 0, -w.origin.z)
     const time = menu ? (reducedMotion ? 0 : elapsed) : s.tick / HZ
     const bank = menu ? -0.395 + Math.sin(time * 0.38) * 0.061 : s.bank
     plane.body.position.copy(p)
     plane.body.rotation.set(menu ? 0.035 : s.pitch, -s.heading, -bank, 'YXZ')
-    plane.animate(time, s.controls.throttle, s.agl)
-    this.shadow.visible = s.agl < 92
-    this.shadow.position.set(p.x, w.ground(s.x, s.z) + 0.59, p.z)
-    this.shadow.scale.set(5 + s.agl * 0.06, 3 + s.agl * 0.07, 1)
-    this.terrain.animate(time)
+    plane.animate(time, s.controls.throttle, s.agl, s)
     const cockpit = !menu && this.mode === 'cockpit'
     this.cockpit.visible = cockpit
     plane.body.visible = !cockpit
@@ -167,7 +161,7 @@ export class View {
       this.ring.position.copy(target)
       this.ring.rotation.y = -s.heading
     }
-    this.environment.animate(camera, time, storm)
+    this.environment.animate(camera, time, storm, p, s.agl)
     this.g.renderer.render(this.scene, camera)
   }
 }
