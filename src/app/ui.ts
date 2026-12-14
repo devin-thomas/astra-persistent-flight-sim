@@ -159,6 +159,7 @@ export class UI {
     rt.draw()
   }
   show(id: string, title: string, contents: string) {
+    this.parkReadouts()
     this.rt.activePanel = id
     this.rt.modal = true
     this.rt.input.clear()
@@ -169,10 +170,15 @@ export class UI {
     this.panel.scrollTop = 0
   }
   close() {
+    this.parkReadouts()
     this.panel.close()
     this.rt.modal = false
     this.rt.activePanel = ''
     this.rt.previous = 0
+  }
+  parkReadouts() {
+    const readouts = el('instruments')
+    if (this.panel.contains(readouts)) el('hud').after(readouts)
   }
   fly() {
     this.close()
@@ -252,6 +258,7 @@ export class UI {
             '</div><div class="row">' +
             button('shows', 'Showcases') +
             button('flight', 'Experiments') +
+            (rt.registry.active.size ? button('readouts', 'Active readouts') : '') +
             button('lab', 'Lab') +
             button('map', 'Map') +
             button('log', 'Logbook') +
@@ -264,6 +271,17 @@ export class UI {
             h(f.setup.world.runway.name) +
             '</p>',
         )
+        break
+      case 'readouts':
+        this.show(
+          action,
+          'Active readouts',
+          rt.registry.active.size ? '<div id="readoutSlot"></div>' : '<p>No experiments are active.</p>',
+        )
+        if (rt.registry.active.size) {
+          el('readoutSlot').append(el('instruments'))
+          instruments(rt)
+        }
         break
       case 'sources':
         this.show(action, 'Data & attribution', dataPanel(rt))
