@@ -202,7 +202,7 @@ export class Runtime {
     nextStream.choose(this.mode, config.world.center)
     const next = new Flight(config, nextStream.sample)
     next.progress = this.flight.progress
-    const v = new View(this.g, next, this.quality)
+    const v = this.view.replacement(next, this.quality)
     this.ghost?.dispose()
     this.ghost = undefined
     this.playground.cancel()
@@ -230,7 +230,7 @@ export class Runtime {
     this.onLoad()
   }
   rebuild() {
-    const next = new View(this.g, this.flight, this.quality)
+    const next = this.view.replacement(this.flight, this.quality)
     next.mode = this.view.mode
     next.pose = this.view.pose
     this.ghost?.root.removeFromParent()

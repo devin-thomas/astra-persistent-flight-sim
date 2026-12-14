@@ -25,7 +25,10 @@ export function air(w: World, density: Density) {
   key.name = 'sun'
   const fill = new T.HemisphereLight('#d7e7fa', '#9b8d7a', 0.74)
   group.add(key, key.target, sky, fill)
-  const shade = density.resolution > 160 ? 2048 : economy ? 512 : 1024
+  // Keep the same metres per texel, including on the folded glider. Cut
+  // empty apron beyond a 22.5 m square (Economy) or 33.75 m (Balanced)
+  // instead of changing display resolution or removing caster geometry.
+  const shade = density.resolution > 160 ? 2048 : economy ? 320 : 640
   key.shadow.mapSize.set(shade, shade)
   key.shadow.camera.near = 0.5
   key.shadow.camera.far = 385
@@ -35,7 +38,7 @@ export function air(w: World, density: Density) {
   key.castShadow = true
   // PCF compares against linear-filtered depth taps on both renderer paths.
   // A fixed light-space footprint avoids screen-space noise as the camera moves.
-  // Use one hardware compare on the 512 map and two on the 1024 map. Keep
+  // Use one hardware compare on the narrow map and two on the middle map. Keep
   // the five-point disk only where the receivers have the projected size.
   if (shade <= 1024) {
     const filterNode = ({
@@ -71,7 +74,7 @@ export function air(w: World, density: Density) {
     rig.update(t, storm, Math.min(15100, Math.max(6580, density.range - 1750)), east, north)
     clouds.update(camera)
     const { sun } = rig.state
-    const half = economy ? 18 : 27
+    const half = economy ? 11.25 : shade === 640 ? 16.875 : 27
     // Snap in light space, including the whole-metre origin offset. A
     // handoff changes the local transform, not the projected shadow grid.
     right.crossVectors(T.Object3D.DEFAULT_UP, sun).normalize()

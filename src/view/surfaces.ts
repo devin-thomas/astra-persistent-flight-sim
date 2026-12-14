@@ -14,7 +14,6 @@ import {
   reflect,
   smoothstep,
   texture,
-  uniform,
   vec2,
   vec3,
 } from 'three/tsl'
@@ -34,7 +33,7 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
   const b = texture(rig.field, p.div(36).add(vec2(time.mul(-0.01215277778), time.mul(0.02170138889))))
   const eye = cameraPosition.sub(positionWorld)
   const dist = eye.length()
-  const v = normalize(eye)
+  const v = eye.div(dist.max(0.001))
   const waves = a.rg.sub(0.5).mul(0.21)
   const ripples = economy
     ? waves
@@ -47,7 +46,9 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
   const sl = ripples.mul(rig.storm.mul(1.4).add(dream ? 0.73 : 1))
   const n = normalize(vec3(sl.x, 1, sl.y))
   const facing = dot(v, n).clamp(0, 1)
-  const fresnel = facing.oneMinus().pow(5).mul(0.9796).add(0.0204)
+  const cosine = facing.oneMinus()
+  const square = cosine.mul(cosine)
+  const fresnel = square.mul(square).mul(cosine).mul(0.9796).add(0.0204)
   const dir = reflect(v.negate(), n)
   const depth = attribute('bed', 'float').negate().max(0)
   const gradient = attribute('bottomSlope', 'float').clamp(0.06, 1.24)
@@ -89,19 +90,19 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
     .mul(smoothstep(0.27, 0.64, a.b))
     .mul(0.63)
   const shaded = mix(bottom, reflected, fresnel).add(glossy)
-  const view = uniform(0)
-  const lit = mix(shaded, vec3(0.67, 0.75, 0.71), foam)
-  mat.colorNode = view
-    .equal(1)
-    .select(
-      n.mul(0.5).add(0.5),
-      view
-        .equal(2)
-        .select(vec3(through), view.equal(3).select(vec3(fresnel), view.equal(4).select(reflected, lit))),
-    )
-  return { mat, view }
+  // Diagnostics reuse these exact expressions in a separate offline
+  // material. No per-pixel debug selector or capture switch in public flight.
+  mat.colorNode = mix(shaded, vec3(0.67, 0.75, 0.71), foam)
+  return { mat, channels: { n, depth, through, fresnel, reflected, foam, bottom, glossy } }
 }
-export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Texture, fissures?: T.Texture) {
+export function strata(
+  rig: LightRig,
+  w: World,
+  economy: boolean,
+  atlas?: T.Texture,
+  fissures?: T.Texture,
+  inspect?: (weights: T.Node<'vec3'>) => void,
+) {
   const ground = new T.MeshLambertNodeMaterial()
   ground.name = 'terrain'
   const dream = w.config.kind === 'dream',
@@ -109,7 +110,8 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
   const p = rig.worldXZ
   const broad = texture(rig.field, p.div(2304))
   const coarse = rig.fine || dream ? broad : varying(broad)
-  const mid = texture(rig.field, p.div(576).add(vec2(0.44, 0.89)))
+  const middle = texture(rig.field, p.div(576).add(vec2(0.44, 0.89)))
+  const mid = economy && !dream ? varying(middle) : middle
   const near = texture(rig.field, p.div(72))
   const mask = attribute('land', 'vec3')
   const absoluteY = positionWorld.y
@@ -122,9 +124,18 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
   const gX = texture(rig.cover, vec2(p.y, absoluteY).div(144).add(mid.gr.mul(0.037)))
   const gZ = texture(rig.cover, vec2(p.x, absoluteY).div(144).add(mid.rg.mul(0.039)))
   const axes = normalWorldGeometry.abs().pow(3)
-  const grain = economy
-    ? gY
-    : gY.mul(axes.y).add(gX.mul(axes.x)).add(gZ.mul(axes.z)).div(axes.x.add(axes.y).add(axes.z).max(0.01))
+  const grain =
+    economy && !dream
+      ? veil
+      : !rig.fine && !dream
+        ? mix(gY, veil, 0.23)
+        : economy
+          ? gY
+          : gY
+              .mul(axes.y)
+              .add(gX.mul(axes.x))
+              .add(gZ.mul(axes.z))
+              .div(axes.x.add(axes.y).add(axes.z).max(0.01))
 
   if (dream && fissures) {
     // Cut folded, alternating beds through the analytic surface. No change
@@ -237,6 +248,7 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
     cut,
     smoothstep(-0.28, 2.75, edge.add(fibre.r.sub(0.5).mul(2.62))),
   )
+  if (inspect) inspect(vec3(exposed.oneMinus().mul(apron.oneMinus()), exposed.mul(apron.oneMinus()), apron))
   const vegetated = mix(mix(plant, cliff, exposed), verge, apron)
   const line = absoluteY
     .add(coarse.b.sub(0.5).mul(294))

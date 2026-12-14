@@ -45,8 +45,9 @@ export function lightRig(world: World, economy = false, fine = true) {
   const ray = normalize(positionWorld.sub(cameraPosition))
   const airDirection = (d: T.Node<'vec3'>) => {
     const facing = dot(d, sun).max(0)
+    const squared = facing.mul(facing)
     const scattering = keyColor
-      .mul(pow(facing, 7))
+      .mul(squared.mul(squared).mul(squared).mul(facing))
       .mul(storm.oneMinus())
       .mul(magic ? 0.402 : 0.31)
     return mix(horizon, vec3(0.47, 0.52, 0.56), storm).add(scattering)
@@ -179,8 +180,11 @@ export function lightRig(world: World, economy = false, fine = true) {
   const visibility = throughput.mul(smoothstep(end.mul(0.72), end, distance).oneMinus())
   // Interpolate the smooth air integral, not a screen-wide post effect.
   // The sun itself is a separate, unfiltered background term.
+  // In the lower budgets, the far, diffuse medium does not need to
+  // compute the sharp aerial aureole at every vertex of every airfoil.
+  // Keep the altitude integral and broad directional phase in all modes.
   const haze = fog(
-    varying(mix(airDirection(ray), skyColour, smoothstep(2200, end, distance))),
+    varying(fine ? mix(airDirection(ray), skyColour, smoothstep(2200, end, distance)) : airDirection(ray)),
     varying(visibility.oneMinus()),
   )
   const focusCover = uniform(1)

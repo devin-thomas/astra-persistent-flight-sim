@@ -76,6 +76,31 @@ export class View {
     this.camera.aspect = innerWidth / innerHeight
     this.camera.updateProjectionMatrix()
   }
+  /**
+   * An emergency retreat can skip straight from the longest shadow budget
+   * to the smallest one. Don't carry a 2048² depth + color allocation into
+   * the incoming economy build. No draw can interleave this synchronous
+   * transition. The old view stays owned until its replacement is valid.
+   */
+  replacement(flight: Flight, density: Density) {
+    const key = this.environment.key
+    const retire = density.resolution < 100 && key.castShadow && key.shadow.mapSize.x > 1024
+    if (retire) {
+      key.castShadow = false
+      key.shadow.dispose()
+    }
+    try {
+      return new View(this.g, flight, density)
+    } catch (error) {
+      if (retire) {
+        // RenderTarget.dispose releases backing resources, not the target
+        // object. Three allocates its attachments again on the next render.
+        key.castShadow = true
+        key.shadow.needsUpdate = true
+      }
+      throw error
+    }
+  }
   release() {
     release(this.scene)
   }
