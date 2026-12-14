@@ -69,7 +69,7 @@ export const shots = [
 export function setupFor(shot, info) {
   const start = shot.start ?? 'air'
   return {
-    world: info.worlds[shot.world ?? 'sound'],
+    world: { ...info.worlds[shot.world ?? 'sound'], ...(shot.patch ?? {}) },
     aircraft: info.aircraft[shot.aircraft ?? 'prop'],
     start,
     activity: shot.activity ?? (start === 'runway' ? 'landing' : 'free'),
@@ -77,6 +77,32 @@ export function setupFor(shot, info) {
   }
 }
 export const inspections = [
+  {
+    id: 'passage',
+    world: 'dream',
+    aircraft: 'halo',
+    departure: departure(167.05158902530272, 437.88655969593674, -821.0145295069563, 2.278778626666556),
+    effects: { dream: 0.14 },
+    pose: [-0.112, 0.16, 19, 55],
+    ticks: [2, 120, 242, 288, 360, 480],
+  },
+  {
+    id: 'read-atlas',
+    world: 'earth',
+    departure: departure(-1042.46, 403, 1011),
+    effects: { atlas: 1 },
+    pose: [0.22, 0.16, 22, 52],
+    ticks: [2, 242],
+  },
+  {
+    id: 'read-storm',
+    departure: departure(1684.88, 490, -559),
+    effects: { storm: 1 },
+    pose: [0.22, 0.16, 22, 52],
+    ticks: [2, 242],
+  },
+  { id: 'read-wing', effects: { anatomy: 1 }, pose: [1.19, 0.27, 23, 51], ticks: [2, 242] },
+  { id: 'read-field', effects: { gpu: 1 }, camera: 'chase', ticks: [2, 242] },
   ...[-1, 1].flatMap((dir) =>
     lineup.map((aircraft) => ({
       id: 'gear' + (dir < 0 ? 'port' : 'starboard') + aircraft,
@@ -116,6 +142,28 @@ export const inspections = [
       ticks: [2, 242],
     })),
   ),
+  ...[714, 2911].flatMap((seed) =>
+    ['dream', 'sound'].flatMap((world) =>
+      [false, true].map((on) => ({
+        id: 'arc-' + world + '-' + seed + '-' + Number(on),
+        world,
+        patch: { seed },
+        aircraft: 'halo',
+        effects: on ? { dream: 1.65 } : {},
+        pose: [0.19, 0.29, 21, 45],
+        ticks: [2],
+      })),
+    ),
+  ),
+  ...[0, 240].map((structures) => ({
+    id: 'limit-' + structures,
+    world: 'dream',
+    patch: { structures },
+    aircraft: 'halo',
+    effects: { dream: 1.65 },
+    pose: [-0.14, 0.299, 25, 51],
+    ticks: [2, 242],
+  })),
   ...[550, 1450, 2800].map((y) => ({
     id: 'weather' + y,
     world: 'earth',

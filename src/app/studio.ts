@@ -60,7 +60,7 @@ function safeLink(site: Site) {
 export function atlasList(rt: Runtime) {
   return (
     cardSelector(rt) +
-    '<h3>Internet Atlas</h3><p>Choose an article to start an approach. Enter its beacon to inspect the source. Article titles and coordinates: Wikipedia contributors, CC BY-SA 4.0.</p>' +
+    '<h3>Internet Atlas</h3><p>Choose an article to start an approach. Stem ticks mark 20 m. Titles below link to the source only when you choose to open it. Article titles and coordinates: Wikipedia contributors, CC BY-SA 4.0.</p>' +
     rt.data.payload.atlas
       .map(
         (site, i) =>
@@ -103,7 +103,7 @@ function detail(rt: Runtime, id: Experiment) {
       button('dreamworld', 'Enter Lucid Reach')
   if (id === 'storm')
     html =
-      '<p>Longitude × 16 m → east. Latitude × 27 m → north. Magnitude × 87 m → height. Deeper events create wider footprints. Spread scales the map, not the magnitude.</p>' +
+      '<p>This is a scale model, not a hazard map. Each tick marks one magnitude unit (87 m of height, with a 20 m minimum stem). Pink marks M 5 and up. The ring radius is 18 m plus twice the square root of depth in km, using zero for negative depths. Each degree of longitude maps to 16 m east and latitude to 27 m north. Spread changes the spacing, not the measurements.</p>' +
       button('sources', 'Inspect data') +
       d.quakes
         .map((q, i) =>
@@ -117,8 +117,14 @@ function detail(rt: Runtime, id: Experiment) {
   if (id === 'pilot') html = pilotPanel()
   if (id === 'gpu')
     html =
-      '<p>The disc runs an independent WebGL2 feedback texture. The main scene may still run on WebGPU. The timer measures CPU submission, not GPU completion. If the field context fails, flight stays active.</p>' +
+      '<p>This analysis panel uses its own WebGL2 feedback texture. It does not change the wind or water. The main scene may still run on WebGPU. The timer measures CPU submission, not GPU completion. If the field context fails, flight stays active.</p>' +
       select('pattern', 'Field', Object.fromEntries(patterns.entries()), rt.playground.pattern) +
+      select(
+        'fieldPanel',
+        'Display',
+        { 0: 'Left panel', 1: 'Right panel', 2: 'Full art' },
+        rt.playground.panel,
+      ) +
       button('runField', 'Apply field', 'accent') +
       button('settings', 'Change grid or density') +
       button('safe', 'Cancel and recover')
@@ -217,6 +223,7 @@ export async function studioAction(ui: UI, action: string) {
       break
     case 'runField':
       rt.playground.pattern = Pattern.parse(num('pattern'))
+      rt.playground.panel = Math.min(2, Math.max(0, Math.round(num('fieldPanel'))))
       ui.fly()
       break
     case 'continue':
@@ -251,6 +258,7 @@ export async function studioAction(ui: UI, action: string) {
       const p = atlasField([site], rt.flight.world, r.parameter('atlas'))[0]
       r.set('atlas', r.parameter('atlas'))
       jump(rt, p)
+      rt.sculpture.focus = 'atlas:' + arg
       ui.fly()
       break
     }
@@ -258,6 +266,7 @@ export async function studioAction(ui: UI, action: string) {
       const p = quakeField(rt.data.payload.quakes, rt.flight.world, r.parameter('storm'))[Number(arg)]
       if (!p) throw new Error('Event unavailable')
       jump(rt, { ...p, y: p.y + p.height + 35 })
+      rt.sculpture.focus = 'quake:' + arg
       ui.fly()
       break
     }
@@ -400,11 +409,15 @@ export function instruments(rt: Runtime) {
         mode('quakes') +
           ' · ' +
           o.payload.quakes.length +
-          ' events\nM ' +
+          ' events · model\nM ' +
           n.mag +
           ' · ' +
           n.km.toFixed(1) +
-          ' km deep',
+          ' km depth\n' +
+          Math.round(n.height) +
+          ' m tall · ' +
+          Math.round(n.radius) +
+          ' m radius',
       )
   }
   if (r.activeIn('anatomy')) {
@@ -423,7 +436,7 @@ export function instruments(rt: Runtime) {
         v.load.toFixed(2) +
         ' g · α ' +
         ((v.aoa * 180) / Math.PI).toFixed(1) +
-        '°',
+        '°\nFlow lines: illustration',
     )
   }
   if (r.activeIn('dream'))

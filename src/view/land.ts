@@ -1,3 +1,4 @@
+import { facets } from './outcrop.ts'
 import { districtAtlas } from './district.ts'
 import * as T from 'three/webgpu'
 import { noise, runwayFrame, type World } from '../engine/world.ts'
@@ -206,7 +207,8 @@ export function landscape(w: World, q: Density, rig: LightRig) {
   group.name = 'absolute terrain'
   const economy = q.resolution < 100
   const district = w.config.kind === 'earth' ? districtAtlas(w, economy) : null
-  const soil = strata(rig, w, economy, district?.atlas)
+  const fissures = w.config.kind === 'dream' ? facets() : undefined
+  const soil = strata(rig, w, economy, district?.atlas, fissures)
   const sea = channel(rig, w, economy)
   const tiles = new Map<string, T.Group>()
   let centreX = NaN,
@@ -214,8 +216,10 @@ export function landscape(w: World, q: Density, rig: LightRig) {
   const kit = treeMaterials(w)
   // Keep ownership even over an entirely treeless area.
   group.userData.ownedResources = [kit.brush, kit.mat, kit.trunk, kit.timber, soil, sea.mat]
+  if (kit.rocks) group.userData.ownedResources.push(kit.rocks.geometry, kit.rocks.material)
   group.userData.ownedTextures = kit.mat.map ? [kit.mat.map] : []
   if (district) group.userData.ownedTextures.push(district.atlas)
+  if (fissures) group.userData.ownedTextures.push(fissures)
   const stems = new Map<T.Group, T.Object3D>()
   function woodVisibility(x: number, z: number) {
     for (const [tile, trunks] of stems) {

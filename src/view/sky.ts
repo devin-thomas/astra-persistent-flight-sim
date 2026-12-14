@@ -48,7 +48,7 @@ export function lightRig(world: World, economy = false) {
     const scattering = keyColor
       .mul(pow(facing, 7))
       .mul(storm.oneMinus())
-      .mul(magic ? 0.52 : 0.31)
+      .mul(magic ? 0.402 : 0.31)
     return mix(horizon, vec3(0.47, 0.52, 0.56), storm).add(scattering)
   }
   const atmosphere = (d: T.Node<'vec3'>) => {
@@ -104,7 +104,7 @@ export function lightRig(world: World, economy = false) {
       .add(0.22)
       .mul(smoothstep(cut - 0.04, cut + 0.065, size).oneMinus())
     const lit = lift.add(lining).clamp(0.04, 1.22)
-    const tint = mix(under, high, lit).mul(magic ? vec3(1, 0.71, 1) : vec3(1))
+    const tint = mix(under, high, lit).mul(magic ? vec3(1, 0.85, 0.97) : vec3(1))
     const fade = range.div(-20900).exp()
     const lum = mix(skyColour, tint, fade)
     return { lum, opacity: opacity.mul(alt === 0 ? 0.741 : 0.75) }

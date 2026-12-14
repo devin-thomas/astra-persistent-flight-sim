@@ -123,22 +123,22 @@ export function cockpit(a: Aircraft) {
         new T.TorusGeometry(r, 0.094, 9, 64),
         r < 3 ? '#596b72' : a.accent,
         'steel',
-        [0, -0.818, 0.286],
+        [0, -0.424, 0.232],
       )
       rail.rotation.x = Math.PI * 0.5
       rail.scale.y = 0.854
     }
     for (const side of [-1, 1]) {
       const x = side * 1.869
-      const lip = piece(frame, new T.TorusGeometry(0.737, 0.083, 8, 32), enamel, 'skin', [x, -0.61, -2.701])
+      const lip = piece(frame, new T.TorusGeometry(0.737, 0.083, 8, 32), enamel, 'skin', [x, -0.36, -2.701])
       lip.rotation.x = Math.PI * 0.5
       const duct = piece(frame, new T.CylinderGeometry(0.685, 0.71, 0.3, 32), seal, 'seal', [
         x,
-        -0.725,
+        -0.475,
         -2.701,
       ])
       duct.material.roughness = 0.5
-      oval(frame, silver, 'steel', [x, -0.564, -2.701], [0.173, 0.075, 0.173], 14)
+      oval(frame, silver, 'steel', [x, -0.314, -2.701], [0.173, 0.075, 0.173], 14)
     }
   }
   // Gasket follows the silhouette of the laminated windshield.

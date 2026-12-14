@@ -34,7 +34,10 @@ export class Runtime {
       return () => {
         if (config.id === 'living') this.showersAt = null
         if (config.id === 'dream') this.score.stop()
-        if (config.id === 'gpu') this.playground.cancel()
+        if (config.id === 'gpu') {
+          this.playground.cancel()
+          this.playground.panel = 0
+        }
         if (config.id === 'director') {
           this.view.mode = 'chase'
           if (this.director.recorder) void this.director.end().catch(() => {})
@@ -179,6 +182,9 @@ export class Runtime {
     this.quality = this.budget.levels
     this.input.clear()
     try {
+      this.ghost?.root.removeFromParent()
+      this.playground.cancel()
+      this.sculpture.clear()
       this.view?.release()
       void this.g?.dispose().catch(() => {})
       await this.init(true)
@@ -199,6 +205,8 @@ export class Runtime {
     const v = new View(this.g, next, this.quality)
     this.ghost?.dispose()
     this.ghost = undefined
+    this.playground.cancel()
+    this.sculpture.clear()
     this.view.release()
     this.flight.release()
     this.input.clear()
@@ -214,6 +222,7 @@ export class Runtime {
     this.showersAt = null
     this.flight = next
     this.view = v
+    this.sculpture.focus = ''
     this.playback = undefined
     this.tape = new Tape(next, this.stream)
     this.director.start = 0
@@ -224,6 +233,9 @@ export class Runtime {
     const next = new View(this.g, this.flight, this.quality)
     next.mode = this.view.mode
     next.pose = this.view.pose
+    this.ghost?.root.removeFromParent()
+    this.playground.cancel()
+    this.sculpture.clear()
     this.view.release()
     this.view = next
   }
@@ -295,7 +307,20 @@ export class Runtime {
     this.score.respond(s, this.registry, this.menu || s.paused || this.modal || document.hidden)
     const wet = dampness(this.playback ? null : this.showersAt, s.tick, HZ)
     const cover = Math.max(this.registry.darkness(this.data.payload.weather), wet * 0.763)
-    this.view.draw(this.menu, t, this.reduced, cover, this.visualWind(), wet)
+    this.view.draw(
+      this.menu,
+      t,
+      this.reduced,
+      cover,
+      this.visualWind(),
+      wet,
+      this.sculpture.place || this.playground.surface
+        ? () => {
+            this.sculpture.place?.(this.sculpture.focus)
+            this.playground.fit()
+          }
+        : undefined,
+    )
     this.lastRender = t
   }
   async probe() {

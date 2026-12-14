@@ -44,7 +44,7 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
           .mul(0.124)
           .mul(smoothstep(350, 1950, dist).oneMinus()),
       )
-  const sl = ripples.mul(rig.storm.mul(1.4).add(1))
+  const sl = ripples.mul(rig.storm.mul(1.4).add(dream ? 0.73 : 1))
   const n = normalize(vec3(sl.x, 1, sl.y))
   const facing = dot(v, n).clamp(0, 1)
   const fresnel = facing.oneMinus().pow(5).mul(0.9796).add(0.0204)
@@ -56,9 +56,9 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
   const exposure = smoothstep(0.14, 0.74, gradient)
   const absorption = mix(float(0.073), float(0.192), exposure)
   const through = depth.mul(absorption.negate()).div(facing.mul(0.55).add(0.45)).exp()
-  const deep = dream ? vec3(0.022, 0.029, 0.082) : vec3(0.006, 0.048, 0.078)
+  const deep = dream ? vec3(0.03, 0.013, 0.066) : vec3(0.006, 0.048, 0.078)
   const shallow = dream
-    ? vec3(0.133, 0.17, 0.255)
+    ? vec3(0.184, 0.125, 0.306)
     : mix(vec3(0.018, 0.068, 0.081), vec3(0.041, 0.193, 0.155), shoal)
   const mask = varying(rig.cloudShade(positionWorld))
   const pale = through.mul(a.b.mul(0.59).add(0.705)).clamp(0, 1)
@@ -68,7 +68,7 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
     .exp()
     .mul(a.b.mul(0.66).add(0.57))
     .clamp(0, 1)
-  const waterline = mix(shallow, dream ? vec3(0.067, 0.21, 0.242) : vec3(0.037, 0.181, 0.139), shelf)
+  const waterline = mix(shallow, dream ? vec3(0.106, 0.166, 0.296) : vec3(0.037, 0.181, 0.139), shelf)
   const bottom = mix(deep, waterline, pale.max(shelf)).mul(mask)
   const reflected = rig.waterSky(dir)
   const gleam = dot(dir, rig.sun).max(0)
@@ -101,7 +101,7 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
     )
   return { mat, view }
 }
-export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Texture) {
+export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Texture, fissures?: T.Texture) {
   const ground = new T.MeshLambertNodeMaterial()
   ground.name = 'terrain'
   const dream = w.config.kind === 'dream',
@@ -125,18 +125,80 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
     ? gY
     : gY.mul(axes.y).add(gX.mul(axes.x)).add(gZ.mul(axes.z)).div(axes.x.add(axes.y).add(axes.z).max(0.01))
 
+  if (dream && fissures) {
+    // Cut folded, alternating beds through the analytic surface. No change
+    // to the pilot's collision surface; a vein re-emerges on the other bank.
+    const plate = texture(
+      fissures,
+      p
+        .add(vec2(absoluteY.mul(0.29), absoluteY.mul(-0.38)))
+        .div(303)
+        .add(grain.rg.mul(0.0037)),
+    )
+    const split = plate.b.oneMinus()
+    const vein = absoluteY
+      .add(plate.a.sub(0.5).mul(11))
+      .add(p.x.mul(0.14))
+      .sub(p.y.mul(0.093))
+      .add(mid.b.sub(0.5).mul(39))
+      .add(grain.r.sub(0.5).mul(5))
+    const phase = sin(vein.mul(0.105))
+    const bed = smoothstep(-0.47, 0.28, phase.add(coarse.a.sub(0.5).mul(1.1)))
+    const cleavage = smoothstep(0.36, 0.68, grain.b.mul(0.69).add(near.g.mul(0.31)))
+    const slopeMask = smoothstep(0.033, 0.32, slope.add(grain.g.sub(0.5).mul(0.08)))
+    const crack = smoothstep(0.907, 0.997, phase)
+      .mul(smoothstep(0.29, 0.74, grain.r))
+      .mul(slopeMask.mul(0.67).add(0.25))
+      .add(split.mul(plate.r).mul(0.74))
+      .min(1)
+    const granite = mix(vec3(0.048, 0.056, 0.079), vec3(0.162, 0.17, 0.218), bed).mul(
+      grain.g.mul(1.76).add(0.19),
+    )
+    const floor = mix(
+      vec3(0.033, 0.049, 0.061),
+      vec3(0.118, 0.096, 0.164),
+      smoothstep(0.22, 0.78, coarse.b.add(mid.g.sub(0.5).mul(1.14))),
+    )
+    const silica = mix(vec3(0.252, 0.363, 0.482), vec3(0.616, 0.634, 0.665), cleavage)
+    const deposit = smoothstep(-0.1, 0.97, mid.r.add(near.b.mul(0.4)).sub(mask.r.mul(0.53)))
+    const mineral = mix(mix(floor, granite, slopeMask.add(deposit.mul(0.28)).min(1)), silica, crack)
+    const snow = smoothstep(
+      446,
+      549,
+      absoluteY.sub(slope.mul(422)).add(grain.r.sub(0.5).mul(102)).add(coarse.b.sub(0.5).mul(259)),
+    )
+    const tide = smoothstep(0.32, 9, absoluteY.add(near.b.sub(0.5).mul(8))).oneMinus()
+    const relief = near.rg
+      .add(mid.gr.mul(0.31))
+      .sub(0.655)
+      .mul(slopeMask.mul(0.233).add(0.09))
+      .add(plate.rg.sub(0.5).mul(0.427))
+    const n = normalize(normalWorldGeometry.add(vec3(relief.x, 0, relief.y)))
+    const eye = normalize(cameraPosition.sub(positionWorld))
+    const grazing = dot(n, eye).clamp(0, 1).oneMinus().pow(3)
+    const ambient = rig.waterSky(reflect(eye.negate(), n))
+    const reflectance = tide.mul(0.67).add(crack.mul(0.43)).add(deposit.mul(0.179)).add(split.mul(0.28))
+    const lobe = dot(reflect(eye.negate(), n), rig.sun).max(0).pow(44)
+    const radiance = ambient
+      .mul(grazing.mul(0.54).add(0.086))
+      .add(rig.keyColor.mul(lobe).mul(0.62))
+      .mul(reflectance)
+    ground.normalNode = transformNormalToView(n)
+    ground.colorNode = mix(mineral, silica, snow)
+      .mul(tide.mul(-0.47).add(1))
+      .mul(plate.a.mul(0.48).add(0.79))
+      .mul(split.mul(-0.36).add(1))
+      .mul(mask.b.mul(0.38).add(0.64))
+      .mul(near.b.mul(0.54).add(0.769))
+      .mul(varying(rig.cloudShade(positionWorld)))
+      .div(rig.focusCover.mul(0.68).add(0.32))
+      .add(radiance)
+    return ground
+  }
   const grove = mask.r.mul(0.73).add(coarse.b.mul(0.41)).add(mid.a.mul(0.42)).add(veil.b.mul(0.35)).sub(0.32)
-  const soil = dream
-    ? vec3(0.168, 0.112, 0.208)
-    : earth
-      ? vec3(0.189, 0.167, 0.103)
-      : vec3(0.223, 0.28, 0.108)
-  const shade = dream
-    ? vec3(0.046, 0.037, 0.095)
-    : earth
-      ? vec3(0.041, 0.067, 0.039)
-      : vec3(0.032, 0.107, 0.064)
-  const rock = dream ? vec3(0.118, 0.098, 0.175) : vec3(0.266, 0.245, 0.213)
+  const soil = earth ? vec3(0.189, 0.167, 0.103) : vec3(0.223, 0.28, 0.108)
+  const shade = earth ? vec3(0.041, 0.067, 0.039) : vec3(0.032, 0.107, 0.064)
+  const rock = vec3(0.266, 0.245, 0.213)
   const canopy = veil.g.mul(veil.g).mul(2.25).add(0.34).mul(coarse.a.add(0.61)).mul(mid.b.mul(0.61).add(0.65))
   const shrub = near.b.mul(0.8).add(veil.b.mul(0.84)).add(0.23)
   const plant = mix(soil.mul(shrub), shade.mul(canopy), smoothstep(0.26, 0.72, grove))
@@ -152,8 +214,8 @@ export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Text
     .add(mid.b.sub(0.5).mul(108))
     .sub(slope.mul(585))
     .add(grain.r.sub(0.5).mul(124))
-  const snow = smoothstep(dream ? 449 : 652, dream ? 594 : 748, line)
-  const shelves = mix(vegetated, dream ? vec3(0.7, 0.626, 0.754) : vec3(0.806, 0.842, 0.877), snow)
+  const snow = smoothstep(652, 748, line)
+  const shelves = mix(vegetated, vec3(0.806, 0.842, 0.877), snow)
   const margin = absoluteY.add(near.b.sub(0.5).mul(7)).add(mid.a.sub(0.5).mul(12))
   const drain = smoothstep(0.08, 0.65, mask.b).oneMinus()
   const damp = smoothstep(0.21, 4.67, margin.sub(drain.mul(1.74))).oneMinus()

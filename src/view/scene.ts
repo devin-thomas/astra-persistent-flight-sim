@@ -97,6 +97,7 @@ export class View {
     storm = 0,
     wind = { east: 5.8, north: 2.3 },
     wet = 0,
+    beforeRender?: () => void,
   ) {
     const { camera, flight, plane } = this,
       { world: w, state: s } = flight
@@ -198,6 +199,7 @@ export class View {
       reducedMotion ? 0 : wind.east,
       reducedMotion ? 0 : wind.north,
     )
+    beforeRender?.()
     this.g.renderer.render(this.scene, camera)
   }
 }

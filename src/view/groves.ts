@@ -1,3 +1,4 @@
+import { basalt, prism } from './outcrop.ts'
 import * as T from 'three/webgpu'
 import {
   positionGeometry,
@@ -184,7 +185,14 @@ export function treeMaterials(w: World) {
       0,
     ),
   )
-  return { mat, time, brush: brush(), trunk: wood(oak), timber }
+  const rocks =
+    w.config.kind === 'dream'
+      ? {
+          geometry: prism(),
+          material: new T.MeshStandardMaterial({ roughness: 0.327, metalness: 0.145, vertexColors: true }),
+        }
+      : null
+  return { mat, time, brush: brush(), trunk: wood(oak), timber, rocks }
 }
 export function grove(
   w: World,
@@ -272,8 +280,12 @@ export function grove(
       }
     }
   const group = new T.Group()
-  const deep = new T.Color(lucid ? '#3c304e' : oak ? '#484b34' : '#213d30'),
-    light = new T.Color(lucid ? '#a78bba' : oak ? '#878f55' : '#769359')
+  if (kit.rocks) {
+    const ridge = basalt(w, x, z, soil, q.resolution < 100, kit.rocks.geometry, kit.rocks.material)
+    if (ridge) group.add(ridge)
+  }
+  const deep = new T.Color(lucid ? '#272c41' : oak ? '#484b34' : '#213d30'),
+    light = new T.Color(lucid ? '#736f80' : oak ? '#878f55' : '#769359')
   const c = new T.Color(),
     o = new T.Object3D()
   const batch = (list: Site[], name: string, base: boolean) => {

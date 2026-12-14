@@ -44,11 +44,11 @@ export function skyState(kind: WorldDefinition['kind']) {
   const magic = kind === 'dream'
   return {
     sun: magic ? sunVector(-23, 14) : sunVector(26, 22),
-    sky: new T.Color(magic ? '#7757b2' : '#2267aa'),
-    horizon: new T.Color(magic ? '#dba7c8' : '#aecbd8'),
-    direct: new T.Color(magic ? '#ffd1ab' : '#fff1d3'),
+    sky: new T.Color(magic ? '#534583' : '#2267aa'),
+    horizon: new T.Color(magic ? '#9396c0' : '#aecbd8'),
+    direct: new T.Color(magic ? '#ffd09d' : '#fff1d3'),
     ground: new T.Color(magic ? '#5e475f' : '#514e46'),
-    extinction: magic ? 0.00043 : 0.00019,
+    extinction: magic ? 0.000238 : 0.00019,
   }
 }
 export function gearTravel(id: Archetype, agl: number) {

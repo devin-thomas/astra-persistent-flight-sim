@@ -36,7 +36,12 @@ export function updateHUD(rt: Runtime) {
   }
   const heading = goal ? (Math.round(Math.atan2(goal.x - s.x, s.z - goal.z) / rad) + 360) % 360 : 0
   const bearing = rt.guidance ? ' · ' + String(heading).padStart(3, '0') + '°' : ''
-  print('goal', f.activity.title + (goal ? bearing + ' · ' + number(distance(s, goal)) + ' m' : ''))
+  print(
+    'goal',
+    (rt.ghost ? (rt.ghost.marker.visible ? 'Replay · ' : 'Route · ') : '') +
+      f.activity.title +
+      (goal ? bearing + ' · ' + number(distance(s, goal)) + ' m' : ''),
+  )
   print(
     'status',
     s.stalled

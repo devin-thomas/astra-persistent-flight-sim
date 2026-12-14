@@ -151,8 +151,16 @@ export class Connection {
     }
     this.formation.update(rt.view, s, p, id, t, rt.registry.parameter('skies'))
     const desc = el('read_skies')
-    if (desc)
-      desc.textContent = this.note + '\n' + (s.host === s.me ? 'Host · ' : '') + 'tick ' + b.state.tick
+    if (desc) {
+      const peers = s.aircraft.filter((a) => a.id !== id).map((a) => a.setup.aircraft.name)
+      desc.textContent =
+        this.note +
+        '\n' +
+        (s.host === s.me ? 'Host · ' : '') +
+        'tick ' +
+        b.state.tick +
+        (peers.length ? '\nLive: ' + peers.join(', ') : '')
+    }
     const badge = el('connection')
     if (badge) badge.textContent = this.note + ' · ' + b.state.tick
   }

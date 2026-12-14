@@ -40,6 +40,7 @@ const movies = [
   ],
   ['cloud', by('cloud'), 0, 90],
   ['dream', by('tour-halo'), 160, 90],
+  ['passage', by('passage'), 0, 240],
   ...shots.filter((x) => x.id.startsWith('tour-')).map((s) => [s.id, s, 0, 240]),
 ].filter(([id]) => pattern.test(id))
 assert.ok(movies.length)
