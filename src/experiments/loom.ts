@@ -1,6 +1,6 @@
 import * as T from 'three/webgpu'
 import { z } from 'zod'
-import { clamp, random } from '../engine/random.ts'
+import { clamp } from '../engine/random.ts'
 import type { Runtime } from '../app/runtime.ts'
 
 export const patterns = [
@@ -93,7 +93,6 @@ export class Loom {
   canvas = document.createElement('canvas')
   gl?: WebGL2RenderingContext
   ctx?: CanvasRenderingContext2D
-  frames: T.WebGLRenderTarget[] = []
   textures: WebGLTexture[] = []
   targets: WebGLFramebuffer[] = []
   shader?: WebGLProgram
@@ -101,6 +100,7 @@ export class Loom {
   textureSize: number
   frame = 0
   elapsed = 0
+  lost = false
   disposed = false
   label = ''
   constructor(size: number, forceCPU = false) {
@@ -108,46 +108,58 @@ export class Loom {
     this.canvas.width = this.canvas.height = size
     const gl = forceCPU
       ? null
-      : this.canvas.getContext('webgl2', { preserveDrawingBuffer: true, alpha: false, antialias: false })
+      : this.canvas.getContext('webgl2', {
+          preserveDrawingBuffer: true,
+          alpha: false,
+          antialias: false,
+          depth: false,
+          stencil: false,
+        })
     if (gl) {
       this.gl = gl
       this.canvas.addEventListener('webglcontextlost', (e) => {
         e.preventDefault()
-        this.disposed = true
+        this.lost = true
       })
-      const program = gl.createProgram()!
-      for (const [type, source] of [
-        [gl.VERTEX_SHADER, vertex],
-        [gl.FRAGMENT_SHADER, fragment],
-      ] as const) {
-        const shader = gl.createShader(type)!
-        gl.shaderSource(shader, source)
-        gl.compileShader(shader)
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-          throw new Error(gl.getShaderInfoLog(shader) ?? 'Field shader unavailable')
-        gl.attachShader(program, shader)
-        gl.deleteShader(shader)
+      try {
+        const program = gl.createProgram()!
+        this.shader = program
+        for (const [type, source] of [
+          [gl.VERTEX_SHADER, vertex],
+          [gl.FRAGMENT_SHADER, fragment],
+        ] as const) {
+          const shader = gl.createShader(type)!
+          gl.shaderSource(shader, source)
+          gl.compileShader(shader)
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+            throw new Error(gl.getShaderInfoLog(shader) ?? 'Field shader unavailable')
+          gl.attachShader(program, shader)
+          gl.deleteShader(shader)
+        }
+        gl.linkProgram(program)
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Field pipeline unavailable')
+        this.shader = program
+        gl.useProgram(program)
+        for (let i = 0; i < 2; i++) {
+          const tex = gl.createTexture()!
+          gl.bindTexture(gl.TEXTURE_2D, tex)
+          gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, size, size)
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+          const fb = gl.createFramebuffer()!
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fb)
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0)
+          if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+            throw new Error('Field allocation failed')
+          this.textures.push(tex)
+          this.targets.push(fb)
+        }
+        gl.viewport(0, 0, size, size)
+        this.label = 'WebGL2 fragment pass'
+      } catch (e) {
+        this.closeGL()
+        throw e
       }
-      gl.linkProgram(program)
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Field pipeline unavailable')
-      this.shader = program
-      gl.useProgram(program)
-      for (let i = 0; i < 2; i++) {
-        const tex = gl.createTexture()!
-        gl.bindTexture(gl.TEXTURE_2D, tex)
-        gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, size, size)
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
-        const fb = gl.createFramebuffer()!
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fb)
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0)
-        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
-          throw new Error('Field allocation failed')
-        this.textures.push(tex)
-        this.targets.push(fb)
-      }
-      gl.viewport(0, 0, size, size)
-      this.label = 'WebGL2 fragment pass'
     } else {
       this.canvas.width = this.canvas.height = this.textureSize = Math.min(72, size)
       this.ctx = this.canvas.getContext('2d') ?? undefined
@@ -155,9 +167,22 @@ export class Loom {
     }
     this.materialMap = new T.CanvasTexture(this.canvas)
     this.materialMap.colorSpace = T.SRGBColorSpace
+    this.materialMap.generateMipmaps = false
+    this.materialMap.minFilter = T.LinearFilter
+    this.materialMap.name = 'analysis field display'
+  }
+  get allocations() {
+    // RGBA8, no depth or MSAA. Unknown browser compositor copies excluded.
+    const frame = 4 * this.textureSize ** 2
+    return {
+      fieldTargets: this.gl ? frame * 2 : 0,
+      preserved: frame,
+      mainTexture: frame,
+      cpuStaging: this.gl ? 0 : frame,
+    }
   }
   draw(time: number, bank: number, pattern: number) {
-    if (this.disposed) throw new Error('Field context lost')
+    if (this.disposed || this.lost || this.gl?.isContextLost()) throw new Error('Field context lost')
     const start = performance.now(),
       gl = this.gl,
       n = this.textureSize
@@ -167,6 +192,13 @@ export class Loom {
       gl.uniform1f(uniform('bank'), bank)
       gl.uniform1f(uniform('side'), n)
       gl.uniform1i(uniform('style'), pattern)
+      if (this.frame === 0) {
+        gl.clearColor(0, 0, 0, 0)
+        for (const target of this.targets) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, target)
+          gl.clear(gl.COLOR_BUFFER_BIT)
+        }
+      }
       for (let j = 0; j < 3; j++) {
         gl.uniform1i(uniform('stepIndex'), this.frame)
         gl.uniform1i(uniform('display'), 0)
@@ -192,7 +224,7 @@ export class Loom {
     this.materialMap.needsUpdate = true
     this.elapsed = performance.now() - start
   }
-  dispose() {
+  private closeGL() {
     const gl = this.gl
     if (gl) {
       for (const fb of this.targets) gl.deleteFramebuffer(fb)
@@ -200,16 +232,46 @@ export class Loom {
       if (this.shader) gl.deleteProgram(this.shader)
       gl.getExtension('WEBGL_lose_context')?.loseContext()
     }
+    this.gl = undefined
+    this.targets = []
+    this.textures = []
+    this.shader = undefined
+  }
+  dispose() {
+    if (this.disposed) return
+    this.closeGL()
     this.materialMap.dispose()
     this.disposed = true
   }
 }
 
+export function fieldBox(mode: number, width: number, height: number) {
+  const short = Math.min(width, height)
+  const side = mode === 2 ? short * 0.87 : clamp(short * 0.298, Math.min(80, short * 0.28), 237)
+  const top = mode === 2 ? (height - side) / 2 : Math.min(height - side - 19, Math.max(76, height * 0.182))
+  return { x: mode === 2 ? (width - side) / 2 : mode === 1 ? width - side - 16 : 16, y: top, side }
+}
 export class Playground {
   pattern = 0
+  panel = 0
   surface?: Loom
-  object?: T.Mesh<T.CircleGeometry, T.MeshBasicMaterial>
+  object?: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>
   view?: Runtime['view']
+  private prior = ''
+  private step = -1
+  private style = -1
+  fit() {
+    if (!this.object || !this.view) return
+    const camera = this.view.camera,
+      h = innerHeight,
+      w = innerWidth
+    const box = fieldBox(this.panel, w, h)
+    const z = 1.02
+    const unit = (2 * z * Math.tan((Math.PI * camera.fov) / 360)) / h
+    this.object.position.set((box.x + box.side / 2 - w / 2) * unit, (h / 2 - box.y - box.side / 2) * unit, -z)
+    this.object.scale.set(box.side * unit, box.side * unit, 1)
+    this.object.visible = this.view.mode !== 'director' || this.panel === 2
+  }
   render(rt: Runtime) {
     if (!rt.registry.activeIn('gpu')) {
       if (this.surface) this.cancel()
@@ -223,32 +285,49 @@ export class Playground {
         this.surface = new Loom(rt.quality.grid, true)
       }
       this.view = rt.view
-      this.object = new T.Mesh(
-        new T.CircleGeometry(1, 86),
+      const object = new T.Mesh(
+        new T.PlaneGeometry(),
         new T.MeshBasicMaterial({
           map: this.surface.materialMap,
-          side: T.DoubleSide,
           transparent: true,
-          opacity: 0.95,
+          depthTest: false,
+          depthWrite: false,
+          toneMapped: false,
           fog: false,
         }),
       )
-      this.view.world.add(this.object)
+      object.name = 'analysis field'
+      object.renderOrder = 26
+      this.object = object
+      this.view.camera.add(object)
     }
-    const s = rt.flight.state,
-      screen = this.object!
-    const t = (s.tick / 120) * rt.registry.parameter('gpu')
+    const s = rt.flight.state
+    const rate = rt.registry.parameter('gpu')
+    const t = rt.reduced ? 0 : (s.tick / 120) * rate
+    const phase = (rt.reduced ? 'still' : s.tick) + '/' + this.pattern + '/' + rate
+    // Repeating a paused frame, a telemetry read or a resize must not
+    // advance the feedback state. Never apply one pattern's history to another.
+    if (phase === this.prior && !this.surface.lost) return
+    if (s.tick < this.step || this.style !== this.pattern) this.surface.frame = 0
+    this.style = this.pattern
+    this.step = s.tick
+    this.prior = phase
     try {
-      this.surface.draw(t, s.bank, this.pattern)
+      this.surface.draw(t, rt.reduced ? 0 : s.bank, this.pattern)
     } catch {
-      this.cancel()
-      rt.registry.remove('gpu')
-      rt.notice('Field cancelled. Flight continues.')
-      return
+      this.surface.dispose()
+      try {
+        this.surface = new Loom(rt.quality.grid, true)
+        this.surface.draw(t, rt.reduced ? 0 : s.bank, this.pattern)
+        this.object!.material.map = this.surface.materialMap
+        this.object!.material.needsUpdate = true
+        rt.notice('Field context lost. Showing a CPU ripple instead.')
+      } catch {
+        this.cancel()
+        rt.registry.remove('gpu')
+        rt.notice('Field cancelled. Flight continues.')
+      }
     }
-    screen.position.set(s.x + Math.sin(s.heading) * 785, s.y + 46, s.z - Math.cos(s.heading) * 785)
-    screen.scale.setScalar(364)
-    screen.rotation.y = -s.heading
   }
   cancel() {
     this.surface?.dispose()
@@ -258,5 +337,8 @@ export class Playground {
     this.surface = undefined
     this.object = undefined
     this.view = undefined
+    this.prior = ''
+    this.step = -1
+    this.style = -1
   }
 }

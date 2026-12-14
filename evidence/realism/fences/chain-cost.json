@@ -1,0 +1,4989 @@
+{
+  "raw": "e10bf7af917429ffb760711dd082ba67cbe506bbb3ea62da39cacf17b185d15f",
+  "label": "chain",
+  "rows": [
+    {
+      "quality": "economy",
+      "n": 48,
+      "warm": 14,
+      "stateHash": "3edd55d1d45dc531c90f446b55d795d8aa43ff854b7b2c3dd785b47d48a9148c",
+      "entries": [
+        {
+          "tag": "control",
+          "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+          "clock": "2026-12-14T02:17:04.078Z",
+          "summary": {
+            "cpu": [
+              3.7,
+              7.5,
+              8.1,
+              8.1
+            ],
+            "fence": [
+              56.6,
+              66.4,
+              147.4,
+              147.4
+            ],
+            "total": [
+              61.6,
+              73.9,
+              152.5,
+              152.5
+            ],
+            "raf": [
+              66.7,
+              100,
+              166.7,
+              166.7
+            ],
+            "draws": [
+              134,
+              137,
+              138,
+              138
+            ],
+            "tri": [
+              35901,
+              35953,
+              35965,
+              35965
+            ],
+            "bytes": [
+              18656,
+              18816,
+              18816,
+              18816
+            ],
+            "uploads": [
+              139,
+              140,
+              140,
+              140
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "ratios": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "tag": "ice",
+          "commit": "5b5a1c813a488d5beade87643af15693afa924dc",
+          "clock": "2026-12-14T02:17:24.910Z",
+          "summary": {
+            "cpu": [
+              4.4,
+              6.6,
+              11.8,
+              11.8
+            ],
+            "fence": [
+              143.4,
+              198.9,
+              214.5,
+              214.5
+            ],
+            "total": [
+              147.6,
+              203.8,
+              218.6,
+              218.6
+            ],
+            "raf": [
+              166.6,
+              216.6,
+              250,
+              250
+            ],
+            "draws": [
+              131,
+              133,
+              133,
+              133
+            ],
+            "tri": [
+              101515,
+              102675,
+              102675,
+              102675
+            ],
+            "bytes": [
+              70736,
+              70736,
+              72176,
+              72176
+            ],
+            "uploads": [
+              217,
+              217,
+              220,
+              220
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            2.396,
+            2.758,
+            1.433,
+            1.433
+          ]
+        },
+        {
+          "tag": "heat",
+          "commit": "7604eb497e2c6d5ebd21111eac94234b72a7c60c",
+          "clock": "2026-12-14T02:17:44.184Z",
+          "summary": {
+            "cpu": [
+              3.8,
+              6.1,
+              13.2,
+              13.2
+            ],
+            "fence": [
+              98.6,
+              125.7,
+              181.7,
+              181.7
+            ],
+            "total": [
+              102.4,
+              135.1,
+              184.8,
+              184.8
+            ],
+            "raf": [
+              116.6,
+              133.4,
+              150,
+              150
+            ],
+            "draws": [
+              131,
+              133,
+              133,
+              133
+            ],
+            "tri": [
+              46188,
+              47348,
+              47348,
+              47348
+            ],
+            "bytes": [
+              50240,
+              50240,
+              50240,
+              50240
+            ],
+            "uploads": [
+              171,
+              171,
+              171,
+              171
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            1.662,
+            1.828,
+            1.212,
+            1.212
+          ],
+          "splits": [
+            {
+              "mode": "full",
+              "imageHash": "56f6e00ad4f102481a8ecf65f63d8fc6e02c1034af66a1aef87a7482fc7b1c2c",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12651
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                3.1,
+                6.7,
+                6.7,
+                6.7
+              ],
+              "total": [
+                107,
+                135.1,
+                135.1,
+                135.1
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "freeze",
+              "imageHash": "56f6e00ad4f102481a8ecf65f63d8fc6e02c1034af66a1aef87a7482fc7b1c2c",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12651
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.4,
+                6.2,
+                6.2,
+                6.2
+              ],
+              "total": [
+                99.8,
+                116.2,
+                116.2,
+                116.2
+              ],
+              "calls": [
+                99,
+                99,
+                99,
+                99
+              ],
+              "tri": [
+                42954,
+                42954,
+                42954,
+                42954
+              ]
+            },
+            {
+              "mode": "shadow",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.1,
+                2.7,
+                2.7,
+                2.7
+              ],
+              "total": [
+                100.7,
+                119.1,
+                119.1,
+                119.1
+              ],
+              "calls": [
+                99,
+                99,
+                99,
+                99
+              ],
+              "tri": [
+                42954,
+                42954,
+                42954,
+                42954
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "56f6e00ad4f102481a8ecf65f63d8fc6e02c1034af66a1aef87a7482fc7b1c2c",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12651
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.4,
+                3.6,
+                3.6,
+                3.6
+              ],
+              "total": [
+                102.7,
+                121.3,
+                121.3,
+                121.3
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "rock",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.4,
+                2.8,
+                2.8,
+                2.8
+              ],
+              "total": [
+                93.4,
+                173.9,
+                173.9,
+                173.9
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "sea",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.4,
+                2.7,
+                2.7,
+                2.7
+              ],
+              "total": [
+                92.5,
+                112,
+                112,
+                112
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "surfaces",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.1,
+                9,
+                9,
+                9
+              ],
+              "total": [
+                78.8,
+                129.4,
+                129.4,
+                129.4
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "atmosphere",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.8,
+                3.2,
+                3.2,
+                3.2
+              ],
+              "total": [
+                111.9,
+                133.8,
+                133.8,
+                133.8
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "bulksky",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.7,
+                10.1,
+                10.1,
+                10.1
+              ],
+              "total": [
+                103.7,
+                147.3,
+                147.3,
+                147.3
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "56f6e00ad4f102481a8ecf65f63d8fc6e02c1034af66a1aef87a7482fc7b1c2c",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12651
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.8,
+                4.2,
+                4.2,
+                4.2
+              ],
+              "total": [
+                128.6,
+                207.8,
+                207.8,
+                207.8
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "ferry",
+          "commit": "00fc623e31c5ab25e1d1121fa8edc6f2abdbe474",
+          "clock": "2026-12-14T02:18:01.412Z",
+          "summary": {
+            "cpu": [
+              3.9,
+              5.7,
+              7.8,
+              7.8
+            ],
+            "fence": [
+              90,
+              115.2,
+              147,
+              147
+            ],
+            "total": [
+              94.8,
+              120.9,
+              150.4,
+              150.4
+            ],
+            "raf": [
+              100,
+              133.4,
+              166.7,
+              166.7
+            ],
+            "draws": [
+              131,
+              133,
+              133,
+              133
+            ],
+            "tri": [
+              46188,
+              47348,
+              47348,
+              47348
+            ],
+            "bytes": [
+              48208,
+              48208,
+              48208,
+              48208
+            ],
+            "uploads": [
+              171,
+              171,
+              171,
+              171
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            1.539,
+            1.636,
+            0.986,
+            0.986
+          ],
+          "splits": [
+            {
+              "mode": "full",
+              "imageHash": "2866a8fbbddb41a9aba7393418a055b8251597312d7f68b49b3e7b23a7435b8b",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12419
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                5.5,
+                26.7,
+                26.7,
+                26.7
+              ],
+              "total": [
+                108.2,
+                273.1,
+                273.1,
+                273.1
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "freeze",
+              "imageHash": "2866a8fbbddb41a9aba7393418a055b8251597312d7f68b49b3e7b23a7435b8b",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12419
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                1.8,
+                2.9,
+                2.9,
+                2.9
+              ],
+              "total": [
+                93.2,
+                126,
+                126,
+                126
+              ],
+              "calls": [
+                99,
+                99,
+                99,
+                99
+              ],
+              "tri": [
+                42954,
+                42954,
+                42954,
+                42954
+              ]
+            },
+            {
+              "mode": "shadow",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                1.7,
+                2.2,
+                2.2,
+                2.2
+              ],
+              "total": [
+                112.3,
+                252.6,
+                252.6,
+                252.6
+              ],
+              "calls": [
+                99,
+                99,
+                99,
+                99
+              ],
+              "tri": [
+                42954,
+                42954,
+                42954,
+                42954
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "2866a8fbbddb41a9aba7393418a055b8251597312d7f68b49b3e7b23a7435b8b",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12419
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.9,
+                9.6,
+                9.6,
+                9.6
+              ],
+              "total": [
+                100.7,
+                106.8,
+                106.8,
+                106.8
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "rock",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.5,
+                3.6,
+                3.6,
+                3.6
+              ],
+              "total": [
+                84.6,
+                125.6,
+                125.6,
+                125.6
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "sea",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.5,
+                4.2,
+                4.2,
+                4.2
+              ],
+              "total": [
+                100.5,
+                137.4,
+                137.4,
+                137.4
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "surfaces",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.2,
+                3.8,
+                3.8,
+                3.8
+              ],
+              "total": [
+                85.2,
+                137.2,
+                137.2,
+                137.2
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "atmosphere",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                1.9,
+                2.3,
+                2.3,
+                2.3
+              ],
+              "total": [
+                93.2,
+                115,
+                115,
+                115
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "bulksky",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.3,
+                3.4,
+                3.4,
+                3.4
+              ],
+              "total": [
+                90.5,
+                176,
+                176,
+                176
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "2866a8fbbddb41a9aba7393418a055b8251597312d7f68b49b3e7b23a7435b8b",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12419
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.6,
+                4.5,
+                4.5,
+                4.5
+              ],
+              "total": [
+                102.1,
+                128.1,
+                128.1,
+                128.1
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "summit",
+          "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+          "clock": "2026-12-14T02:24:49.045Z",
+          "summary": {
+            "cpu": [
+              3.9,
+              7.6,
+              22.1,
+              22.1
+            ],
+            "fence": [
+              95.2,
+              137.5,
+              152.6,
+              152.6
+            ],
+            "total": [
+              99.9,
+              141.7,
+              157.3,
+              157.3
+            ],
+            "raf": [
+              116.6,
+              150.1,
+              183.3,
+              183.3
+            ],
+            "draws": [
+              131,
+              133,
+              133,
+              133
+            ],
+            "tri": [
+              46188,
+              47348,
+              47348,
+              47348
+            ],
+            "bytes": [
+              49920,
+              49920,
+              49920,
+              49920
+            ],
+            "uploads": [
+              171,
+              171,
+              171,
+              171
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            1.622,
+            1.917,
+            1.031,
+            1.031
+          ],
+          "splits": [
+            {
+              "mode": "full",
+              "imageHash": "d5d5a0be2b1be759b5513a071e62bcc9c39a8441263fe3011d3d9160993b3d15",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12417
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.8,
+                4.9,
+                4.9,
+                4.9
+              ],
+              "total": [
+                98.3,
+                135.6,
+                135.6,
+                135.6
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "freeze",
+              "imageHash": "d5d5a0be2b1be759b5513a071e62bcc9c39a8441263fe3011d3d9160993b3d15",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12417
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                1.8,
+                2.5,
+                2.5,
+                2.5
+              ],
+              "total": [
+                91.8,
+                133.6,
+                133.6,
+                133.6
+              ],
+              "calls": [
+                99,
+                99,
+                99,
+                99
+              ],
+              "tri": [
+                42954,
+                42954,
+                42954,
+                42954
+              ]
+            },
+            {
+              "mode": "shadow",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.1,
+                11.8,
+                11.8,
+                11.8
+              ],
+              "total": [
+                88.7,
+                98.6,
+                98.6,
+                98.6
+              ],
+              "calls": [
+                99,
+                99,
+                99,
+                99
+              ],
+              "tri": [
+                42954,
+                42954,
+                42954,
+                42954
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "d5d5a0be2b1be759b5513a071e62bcc9c39a8441263fe3011d3d9160993b3d15",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12417
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2,
+                2.3,
+                2.3,
+                2.3
+              ],
+              "total": [
+                94,
+                108.7,
+                108.7,
+                108.7
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "rock",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.5,
+                6.8,
+                6.8,
+                6.8
+              ],
+              "total": [
+                105,
+                422.5,
+                422.5,
+                422.5
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "sea",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.5,
+                3.2,
+                3.2,
+                3.2
+              ],
+              "total": [
+                92,
+                144.3,
+                144.3,
+                144.3
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "surfaces",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.1,
+                2.6,
+                2.6,
+                2.6
+              ],
+              "total": [
+                79.3,
+                98.5,
+                98.5,
+                98.5
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "atmosphere",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                1.9,
+                2.3,
+                2.3,
+                2.3
+              ],
+              "total": [
+                92.2,
+                104.9,
+                104.9,
+                104.9
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "bulksky",
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2.5,
+                3.6,
+                3.6,
+                3.6
+              ],
+              "total": [
+                94.9,
+                141.6,
+                141.6,
+                141.6
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "d5d5a0be2b1be759b5513a071e62bcc9c39a8441263fe3011d3d9160993b3d15",
+              "frame": {
+                "width": 532,
+                "height": 336,
+                "opaqueStride4": 12417
+              },
+              "n": 9,
+              "output": {
+                "width": 532,
+                "height": 336,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5720064
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2860032
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 715008
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1430016
+                  }
+                ]
+              },
+              "cpu": [
+                2,
+                3,
+                3,
+                3
+              ],
+              "total": [
+                93.1,
+                104.1,
+                104.1,
+                104.1
+              ],
+              "calls": [
+                143,
+                143,
+                143,
+                143
+              ],
+              "tri": [
+                51190,
+                51190,
+                51190,
+                51190
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "quality": "balanced",
+      "n": 48,
+      "warm": 14,
+      "stateHash": "3edd55d1d45dc531c90f446b55d795d8aa43ff854b7b2c3dd785b47d48a9148c",
+      "entries": [
+        {
+          "tag": "control",
+          "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+          "clock": "2026-12-14T02:18:17.342Z",
+          "summary": {
+            "cpu": [
+              4.4,
+              7.6,
+              13.6,
+              13.6
+            ],
+            "fence": [
+              150.3,
+              204.4,
+              272.6,
+              272.6
+            ],
+            "total": [
+              154.7,
+              209.1,
+              278.4,
+              278.4
+            ],
+            "raf": [
+              166.7,
+              233.2,
+              283.3,
+              283.3
+            ],
+            "draws": [
+              140,
+              143,
+              144,
+              144
+            ],
+            "tri": [
+              93893,
+              93945,
+              93957,
+              93957
+            ],
+            "bytes": [
+              19616,
+              19776,
+              19776,
+              19776
+            ],
+            "uploads": [
+              145,
+              146,
+              146,
+              146
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          "ratios": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "tag": "ice",
+          "commit": "5b5a1c813a488d5beade87643af15693afa924dc",
+          "clock": "2026-12-14T02:18:52.162Z",
+          "summary": {
+            "cpu": [
+              5.1,
+              8.8,
+              23.8,
+              23.8
+            ],
+            "fence": [
+              337.7,
+              420.2,
+              447.2,
+              447.2
+            ],
+            "total": [
+              342.5,
+              424,
+              453.4,
+              453.4
+            ],
+            "raf": [
+              350,
+              433.3,
+              516.7,
+              516.7
+            ],
+            "draws": [
+              133,
+              135,
+              135,
+              135
+            ],
+            "tri": [
+              145067,
+              146227,
+              146227,
+              146227
+            ],
+            "bytes": [
+              75552,
+              75552,
+              76992,
+              76992
+            ],
+            "uploads": [
+              217,
+              217,
+              220,
+              220
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            2.214,
+            2.028,
+            1.629,
+            1.629
+          ]
+        },
+        {
+          "tag": "heat",
+          "commit": "7604eb497e2c6d5ebd21111eac94234b72a7c60c",
+          "clock": "2026-12-14T02:19:23.328Z",
+          "summary": {
+            "cpu": [
+              4.4,
+              12,
+              13.6,
+              13.6
+            ],
+            "fence": [
+              271.6,
+              375.3,
+              407.4,
+              407.4
+            ],
+            "total": [
+              277.1,
+              379.4,
+              413.3,
+              413.3
+            ],
+            "raf": [
+              283.4,
+              383.4,
+              433.4,
+              433.4
+            ],
+            "draws": [
+              133,
+              135,
+              135,
+              135
+            ],
+            "tri": [
+              114943,
+              116103,
+              116103,
+              116103
+            ],
+            "bytes": [
+              55040,
+              55040,
+              55040,
+              55040
+            ],
+            "uploads": [
+              171,
+              171,
+              171,
+              171
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            1.791,
+            1.814,
+            1.485,
+            1.485
+          ],
+          "splits": [
+            {
+              "mode": "full",
+              "imageHash": "dfd86a9765e9f8d2f393f50bc01171495caf008cf03b717fd25578fed5a02cd3",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18727
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                4.4,
+                5.6,
+                5.6,
+                5.6
+              ],
+              "total": [
+                272.7,
+                354.4,
+                354.4,
+                354.4
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "freeze",
+              "imageHash": "dfd86a9765e9f8d2f393f50bc01171495caf008cf03b717fd25578fed5a02cd3",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18727
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.4,
+                7,
+                7,
+                7
+              ],
+              "total": [
+                239.9,
+                262.9,
+                262.9,
+                262.9
+              ],
+              "calls": [
+                104,
+                104,
+                104,
+                104
+              ],
+              "tri": [
+                100531,
+                100531,
+                100531,
+                100531
+              ]
+            },
+            {
+              "mode": "shadow",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.7,
+                11.6,
+                11.6,
+                11.6
+              ],
+              "total": [
+                255.5,
+                325.4,
+                325.4,
+                325.4
+              ],
+              "calls": [
+                104,
+                104,
+                104,
+                104
+              ],
+              "tri": [
+                100531,
+                100531,
+                100531,
+                100531
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "dfd86a9765e9f8d2f393f50bc01171495caf008cf03b717fd25578fed5a02cd3",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18727
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3.5,
+                5.6,
+                5.6,
+                5.6
+              ],
+              "total": [
+                267.1,
+                342.5,
+                342.5,
+                342.5
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "rock",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.9,
+                6.7,
+                6.7,
+                6.7
+              ],
+              "total": [
+                237.8,
+                329.5,
+                329.5,
+                329.5
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "sea",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                4,
+                11.7,
+                11.7,
+                11.7
+              ],
+              "total": [
+                318.2,
+                549.2,
+                549.2,
+                549.2
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "surfaces",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3,
+                6.1,
+                6.1,
+                6.1
+              ],
+              "total": [
+                204.5,
+                228.3,
+                228.3,
+                228.3
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "atmosphere",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.8,
+                3.1,
+                3.1,
+                3.1
+              ],
+              "total": [
+                269.9,
+                311,
+                311,
+                311
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "bulksky",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3,
+                4.1,
+                4.1,
+                4.1
+              ],
+              "total": [
+                249.4,
+                261.3,
+                261.3,
+                261.3
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "dfd86a9765e9f8d2f393f50bc01171495caf008cf03b717fd25578fed5a02cd3",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18727
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3.1,
+                15.5,
+                15.5,
+                15.5
+              ],
+              "total": [
+                282.5,
+                645.7,
+                645.7,
+                645.7
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "ferry",
+          "commit": "00fc623e31c5ab25e1d1121fa8edc6f2abdbe474",
+          "clock": "2026-12-14T02:19:51.839Z",
+          "summary": {
+            "cpu": [
+              4.2,
+              5.9,
+              11.2,
+              11.2
+            ],
+            "fence": [
+              238.4,
+              352,
+              357.3,
+              357.3
+            ],
+            "total": [
+              242.9,
+              355.8,
+              362.2,
+              362.2
+            ],
+            "raf": [
+              266.6,
+              366.7,
+              383.3,
+              383.3
+            ],
+            "draws": [
+              133,
+              135,
+              135,
+              135
+            ],
+            "tri": [
+              114943,
+              116103,
+              116103,
+              116103
+            ],
+            "bytes": [
+              53008,
+              53008,
+              53008,
+              53008
+            ],
+            "uploads": [
+              171,
+              171,
+              171,
+              171
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            1.57,
+            1.702,
+            1.301,
+            1.301
+          ],
+          "splits": [
+            {
+              "mode": "full",
+              "imageHash": "4b48d15574a7ec99d8e0842052d23f22f0f8cccdba17047a84f06c4f37509b17",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18740
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3.3,
+                11.7,
+                11.7,
+                11.7
+              ],
+              "total": [
+                237,
+                272.7,
+                272.7,
+                272.7
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "freeze",
+              "imageHash": "4b48d15574a7ec99d8e0842052d23f22f0f8cccdba17047a84f06c4f37509b17",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18740
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.2,
+                3.3,
+                3.3,
+                3.3
+              ],
+              "total": [
+                216.1,
+                230.3,
+                230.3,
+                230.3
+              ],
+              "calls": [
+                104,
+                104,
+                104,
+                104
+              ],
+              "tri": [
+                100531,
+                100531,
+                100531,
+                100531
+              ]
+            },
+            {
+              "mode": "shadow",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.4,
+                6.4,
+                6.4,
+                6.4
+              ],
+              "total": [
+                213.6,
+                237,
+                237,
+                237
+              ],
+              "calls": [
+                104,
+                104,
+                104,
+                104
+              ],
+              "tri": [
+                100531,
+                100531,
+                100531,
+                100531
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "4b48d15574a7ec99d8e0842052d23f22f0f8cccdba17047a84f06c4f37509b17",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18740
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3.2,
+                4.2,
+                4.2,
+                4.2
+              ],
+              "total": [
+                242.3,
+                265.6,
+                265.6,
+                265.6
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "rock",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.6,
+                6.4,
+                6.4,
+                6.4
+              ],
+              "total": [
+                216,
+                229.1,
+                229.1,
+                229.1
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "sea",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.7,
+                4.2,
+                4.2,
+                4.2
+              ],
+              "total": [
+                239.3,
+                263.7,
+                263.7,
+                263.7
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "surfaces",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.7,
+                4.6,
+                4.6,
+                4.6
+              ],
+              "total": [
+                223.7,
+                262.8,
+                262.8,
+                262.8
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "atmosphere",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3.1,
+                8.7,
+                8.7,
+                8.7
+              ],
+              "total": [
+                241.7,
+                266.5,
+                266.5,
+                266.5
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "bulksky",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.7,
+                3.2,
+                3.2,
+                3.2
+              ],
+              "total": [
+                215.1,
+                316.2,
+                316.2,
+                316.2
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "4b48d15574a7ec99d8e0842052d23f22f0f8cccdba17047a84f06c4f37509b17",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18740
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.6,
+                3.7,
+                3.7,
+                3.7
+              ],
+              "total": [
+                253.8,
+                275.5,
+                275.5,
+                275.5
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "summit",
+          "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+          "clock": "2026-12-14T02:25:23.872Z",
+          "summary": {
+            "cpu": [
+              4.3,
+              5.9,
+              26.5,
+              26.5
+            ],
+            "fence": [
+              270.7,
+              491,
+              524.9,
+              524.9
+            ],
+            "total": [
+              275,
+              494.7,
+              530.6,
+              530.6
+            ],
+            "raf": [
+              299.9,
+              499.9,
+              533.4,
+              533.4
+            ],
+            "draws": [
+              133,
+              135,
+              135,
+              135
+            ],
+            "tri": [
+              114943,
+              116103,
+              116103,
+              116103
+            ],
+            "bytes": [
+              54720,
+              54720,
+              54720,
+              54720
+            ],
+            "uploads": [
+              171,
+              171,
+              171,
+              171
+            ],
+            "submits": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "passes": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "ratios": [
+            1.778,
+            2.366,
+            1.906,
+            1.906
+          ],
+          "splits": [
+            {
+              "mode": "full",
+              "imageHash": "db1a63e9d215c9c098294e962485972c8689f3be0c6076d680a60b70b134df6b",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18734
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                3,
+                30.1,
+                30.1,
+                30.1
+              ],
+              "total": [
+                228.5,
+                282,
+                282,
+                282
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "freeze",
+              "imageHash": "db1a63e9d215c9c098294e962485972c8689f3be0c6076d680a60b70b134df6b",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18734
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                1.9,
+                3.7,
+                3.7,
+                3.7
+              ],
+              "total": [
+                223.9,
+                272.5,
+                272.5,
+                272.5
+              ],
+              "calls": [
+                104,
+                104,
+                104,
+                104
+              ],
+              "tri": [
+                100531,
+                100531,
+                100531,
+                100531
+              ]
+            },
+            {
+              "mode": "shadow",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.5,
+                3.8,
+                3.8,
+                3.8
+              ],
+              "total": [
+                221.8,
+                302,
+                302,
+                302
+              ],
+              "calls": [
+                104,
+                104,
+                104,
+                104
+              ],
+              "tri": [
+                100531,
+                100531,
+                100531,
+                100531
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "db1a63e9d215c9c098294e962485972c8689f3be0c6076d680a60b70b134df6b",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18734
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.9,
+                4.8,
+                4.8,
+                4.8
+              ],
+              "total": [
+                258.9,
+                420.2,
+                420.2,
+                420.2
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "rock",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.6,
+                4.4,
+                4.4,
+                4.4
+              ],
+              "total": [
+                207.6,
+                260.3,
+                260.3,
+                260.3
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "sea",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.6,
+                2.9,
+                2.9,
+                2.9
+              ],
+              "total": [
+                218.1,
+                310.4,
+                310.4,
+                310.4
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "surfaces",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.3,
+                3.2,
+                3.2,
+                3.2
+              ],
+              "total": [
+                202.9,
+                219,
+                219,
+                219
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "atmosphere",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.6,
+                2.8,
+                2.8,
+                2.8
+              ],
+              "total": [
+                280.6,
+                470.1,
+                470.1,
+                470.1
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "bulksky",
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.9,
+                3,
+                3,
+                3
+              ],
+              "total": [
+                231.9,
+                256.4,
+                256.4,
+                256.4
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            },
+            {
+              "mode": "full-repeat",
+              "imageHash": "db1a63e9d215c9c098294e962485972c8689f3be0c6076d680a60b70b134df6b",
+              "frame": {
+                "width": 760,
+                "height": 480,
+                "opaqueStride4": 18734
+              },
+              "n": 9,
+              "output": {
+                "width": 760,
+                "height": 480,
+                "samples": 4,
+                "type": 1016,
+                "targets": [
+                  {
+                    "owner": "linear draw",
+                    "bpp": 8,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 11673600
+                  },
+                  {
+                    "owner": "depth upper bound",
+                    "bpp": 4,
+                    "samples": 4,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 5836800
+                  },
+                  {
+                    "owner": "SDR canvas",
+                    "bpp": 4,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 1459200
+                  },
+                  {
+                    "owner": "resolved linear",
+                    "bpp": 8,
+                    "samples": 1,
+                    "layers": 1,
+                    "levels": 1,
+                    "bytes": 2918400
+                  }
+                ]
+              },
+              "cpu": [
+                2.9,
+                3.5,
+                3.5,
+                3.5
+              ],
+              "total": [
+                236.5,
+                318.5,
+                318.5,
+                318.5
+              ],
+              "calls": [
+                148,
+                148,
+                148,
+                148
+              ],
+              "tri": [
+                119215,
+                119215,
+                119215,
+                119215
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "protocol": "Pilot, not acceptance. One WebGL2 cycle per revision; same flight, canvas, DPR, profile and camera. Times are ms, shown as p50, p95, p99, maximum. The second test isolates a fixed pose, not that cycle. Full-repeat gives a noise check. Freeze skips depth work but samples the same stationary map; shadow also removes shadow receival. Surfaces substitutes one basic material on land and sea. Atmosphere disables aerial fog. Bulksky substitutes a flat skydome. Variants can interact. Never sum estimated savings."
+}

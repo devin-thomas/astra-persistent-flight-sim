@@ -1,6 +1,11 @@
+import { chase, gate } from './guide.ts'
+import { cockpit as buildSeat } from './cockpit.ts'
+import { neighbourhood } from './buildings.ts'
+import { bodyDatum, stroke } from './optics.ts'
+import { tyreContact } from './pavement.ts'
 import * as T from 'three/webgpu'
 import { type Graphics, release } from './render.ts'
-import { aircraftModel, mesh, box } from './model.ts'
+import { aircraftModel } from './model.ts'
 import { air } from './air.ts'
 import { landscape, airfield, type Density } from './scenery.ts'
 import type { Flight } from '../engine/game.ts'
@@ -21,7 +26,9 @@ export const standard: Density = {
 export type CameraPose = { azimuth: number; elevation: number; distance: number; fov: number }
 export class View {
   scene = new T.Scene()
+  finishes = new Map<T.MeshStandardMaterial, number>()
   camera = new T.PerspectiveCamera(53, innerWidth / innerHeight, 0.18, 32000)
+  contact: ReturnType<typeof tyreContact>
   plane: ReturnType<typeof aircraftModel>
   world = new T.Group()
   field: T.Group
@@ -29,9 +36,10 @@ export class View {
   terrain: ReturnType<typeof landscape>
   mode: CameraMode = 'chase'
   pose: CameraPose = { azimuth: 1.05, elevation: 0.3, distance: 19, fov: 48 }
-  ring = new T.Group()
-  shadow: T.Mesh
-  cockpit = new T.Group()
+  ring = gate()
+  guidance = true
+  stabilized = false
+  seat: ReturnType<typeof buildSeat> | undefined
   g: Graphics
   density: Density
   flight: Flight
@@ -42,36 +50,25 @@ export class View {
     const w = flight.world
     rebase(w.origin, flight.state)
     this.environment = air(w, density)
-    this.scene.fog = this.environment.fog
-    this.field = airfield(w)
-    this.plane = aircraftModel(flight.aircraft)
-    this.terrain = landscape(w, density)
+    this.scene.fogNode = this.environment.rig.haze
+    this.scene.environmentNode = this.environment.rig.probe
+    this.field = airfield(w, density.resolution < 100)
+    this.contact = tyreContact(flight.aircraft.id)
+    this.scene.add(this.contact.group)
+    this.plane = aircraftModel(flight.aircraft, density.resolution < 100)
+    this.plane.body.traverse((o) => {
+      if (!(o instanceof T.Mesh)) return
+      const m = o.material
+      if (
+        m instanceof T.MeshStandardMaterial &&
+        (['skin', 'accent', 'rubber'].includes(m.name) || m.map?.name.startsWith('enamel/'))
+      )
+        this.finishes.set(m, m.roughness)
+    })
+    this.terrain = landscape(w, density, this.environment.rig)
     this.scene.add(this.environment.group, this.world, this.plane.body, this.terrain.group, this.camera)
     this.world.add(this.field, this.ring)
-    for (const radius of [78, 84]) {
-      mesh(
-        this.ring,
-        new T.TorusGeometry(radius, radius === 78 ? 2.1 : 0.65, 6, 52),
-        '#b0ff88',
-        0,
-        0,
-        0,
-        true,
-      )
-    }
-    this.shadow = new T.Mesh(
-      new T.CircleGeometry(1, 24),
-      new T.MeshBasicMaterial({ color: '#0a2836', transparent: true, opacity: 0.31, depthWrite: false }),
-    )
-    this.shadow.rotation.x = -Math.PI / 2
-    this.scene.add(this.shadow)
-    this.camera.add(this.cockpit)
-    for (const side of [-1, 1]) {
-      const strut = box(this.cockpit, '#142332', side * 0.71, 0.01, -0.96, 0.05, 1.25, 0.043)
-      strut.rotation.z = side * 0.29
-    }
-    box(this.cockpit, '#173044', 0, -0.493, -0.88, 2.2, 0.32, 0.1)
-    box(this.cockpit, '#071827', 0, -0.337, -0.88, 2.2, 0.038, 0.14)
+    // Do not allocate or upload cockpit instruments for the guest deck.
     this.resize()
   }
   resize() {
@@ -79,32 +76,76 @@ export class View {
     this.camera.aspect = innerWidth / innerHeight
     this.camera.updateProjectionMatrix()
   }
+  /**
+   * An emergency retreat can skip straight from the longest shadow budget
+   * to the smallest one. Don't carry a 2048² depth + color allocation into
+   * the incoming economy build. No draw can interleave this synchronous
+   * transition. The old view stays owned until its replacement is valid.
+   */
+  replacement(flight: Flight, density: Density) {
+    const key = this.environment.key
+    const retire = density.resolution < 100 && key.castShadow && key.shadow.mapSize.x > 1024
+    if (retire) {
+      key.castShadow = false
+      key.shadow.dispose()
+    }
+    try {
+      return new View(this.g, flight, density)
+    } catch (error) {
+      if (retire) {
+        // RenderTarget.dispose releases backing resources, not the target
+        // object. Three allocates its attachments again on the next render.
+        key.castShadow = true
+        key.shadow.needsUpdate = true
+      }
+      throw error
+    }
+  }
   release() {
     release(this.scene)
   }
   rebuildTerrain() {
-    const next = landscape(this.flight.world, this.density)
-    release(this.terrain.group)
-    this.terrain = next
-    this.scene.add(next.group)
+    const s = this.flight.state
+    this.terrain.shift(s.x, s.z, true)
+    const w = this.flight.world
+    if (w.config.kind === 'earth') {
+      const next = neighbourhood(w, this.density.resolution < 100)
+      const previous = this.field.getObjectByName(next.name)
+      this.field.add(next)
+      if (previous) release(previous)
+    }
   }
-  draw(menu: boolean, elapsed: number, reducedMotion = false, storm = 0) {
+  draw(
+    menu: boolean,
+    elapsed: number,
+    reducedMotion = false,
+    storm = 0,
+    wind = { east: 5.8, north: 2.3 },
+    wet = 0,
+    beforeRender?: () => void,
+  ) {
     const { camera, flight, plane } = this,
       { world: w, state: s } = flight
-    if (rebase(w.origin, s)) this.rebuildTerrain()
-    const p = new T.Vector3(s.x - w.origin.x, s.y + 1.29, s.z - w.origin.z)
+    rebase(w.origin, s)
+    this.terrain.shift(s.x, s.z)
+    const p = new T.Vector3(
+      s.x - w.origin.x,
+      s.y + bodyDatum(flight.aircraft.id, s.pitch, s.bank, s.agl) - stroke(flight.aircraft.id, s),
+      s.z - w.origin.z,
+    )
     this.world.position.set(-w.origin.x, 0, -w.origin.z)
     const time = menu ? (reducedMotion ? 0 : elapsed) : s.tick / HZ
     const bank = menu ? -0.395 + Math.sin(time * 0.38) * 0.061 : s.bank
+    this.contact.update(p.x, p.z, s.y - s.agl, s.heading, s.agl)
     plane.body.position.copy(p)
     plane.body.rotation.set(menu ? 0.035 : s.pitch, -s.heading, -bank, 'YXZ')
-    plane.animate(time, s.controls.throttle, s.agl)
-    this.shadow.visible = s.agl < 92
-    this.shadow.position.set(p.x, w.ground(s.x, s.z) + 0.59, p.z)
-    this.shadow.scale.set(5 + s.agl * 0.06, 3 + s.agl * 0.07, 1)
-    this.terrain.animate(time)
+    plane.animate(time, s.controls.throttle, s.agl, s, w.config.runway.bearing * rad)
     const cockpit = !menu && this.mode === 'cockpit'
-    this.cockpit.visible = cockpit
+    if (cockpit && !this.seat) {
+      this.seat = buildSeat(flight.aircraft)
+      this.camera.add(this.seat.g)
+    }
+    if (this.seat) this.seat.g.visible = cockpit
     plane.body.visible = !cockpit
     const aspect = camera.aspect,
       narrow = aspect < 0.94
@@ -114,7 +155,7 @@ export class View {
       const az = -0.72 + Math.sin(time * 0.16) * 0.063 - s.heading
       const distance =
         (innerHeight < 560 && !narrow ? 1.22 : 1) *
-        (wide ? 1.4 : 1) *
+        (wide ? (narrow ? 1.63 : 1.4) : 1) *
         (narrow ? 13.6 / aspect : 14.8 / Math.min(1, aspect * 0.69))
       camera.fov = 42
       camera.position
@@ -132,8 +173,9 @@ export class View {
       camera.rotateZ(narrow ? -0.04 : -0.051)
     } else if (cockpit) {
       camera.fov = 68
-      camera.position.copy(p)
-      camera.position.y += 0.85
+      const seat = this.seat!
+      seat.draw(s, aspect, reducedMotion ? 0 : time)
+      camera.position.copy(seat.eye).applyQuaternion(plane.body.quaternion).add(p)
       camera.rotation.set(s.pitch - 0.09, -s.heading, -s.bank, 'YXZ')
     } else if (this.mode === 'chase') {
       const dist = (flight.aircraft.id === 'glider' ? 31 : 20.25) * Math.max(1, 0.89 / aspect)
@@ -145,12 +187,13 @@ export class View {
         camera.position.y,
         w.ground(camera.position.x + w.origin.x, camera.position.z + w.origin.z) + 2.4,
       )
+      const { yaw, roll, look } = chase(s, this.stabilized)
       camera.lookAt(
-        p.x + Math.sin(s.heading) * 40,
-        p.y + 40 * Math.tan(clamp(s.path, -0.7, 0.7)) - 2.45,
-        p.z - Math.cos(s.heading) * 40,
+        p.x + Math.sin(yaw) * look,
+        p.y + look * Math.tan(clamp(s.path, -0.7, 0.7)) - 2.45,
+        p.z - Math.cos(yaw) * look,
       )
-      camera.rotateZ(-s.bank * 0.19)
+      camera.rotateZ(roll)
     } else {
       const { distance: d, elevation: e, azimuth: a, fov } = this.pose,
         az = a - s.heading
@@ -162,12 +205,27 @@ export class View {
     }
     camera.updateProjectionMatrix()
     const target = flight.activity.target
-    this.ring.visible = !menu && !!target && flight.activity.id !== 'landing'
+    this.ring.visible =
+      this.guidance && this.mode !== 'director' && !menu && !!target && flight.activity.id !== 'landing'
     if (target) {
       this.ring.position.copy(target)
-      this.ring.rotation.y = -s.heading
+      this.ring.quaternion.copy(camera.quaternion)
+      this.ring.scale.setScalar(flight.activity.id === 'explore' ? 260 / 78 : 1)
     }
-    this.environment.animate(camera, time, storm)
+    this.terrain.vegetationTime.value = reducedMotion ? 0 : time
+    this.field.userData.wet.value = wet
+    for (const [mat, dry] of this.finishes) mat.roughness = dry * (1 - wet * 0.388)
+    this.environment.animate(
+      camera,
+      time,
+      storm,
+      p,
+      s.agl,
+      reducedMotion ? 0 : wind.east,
+      reducedMotion ? 0 : wind.north,
+    )
+    this.terrain.clip(camera)
+    beforeRender?.()
     this.g.renderer.render(this.scene, camera)
   }
 }

@@ -6,7 +6,7 @@ export function qualityForm(rt: Runtime) {
   const b = rt.budget,
     c = b.config
   el('qualityControls').innerHTML = `
- <p>${h(rt.g.features.join(' · '))} · ${b.estimatedMiB} MiB estimated scene buffers · ${b.name}</p>
+ <p>${h(rt.g.features.join(' · '))} · ${(rt.g.renderer.info.memory.total / 1048576).toFixed(1)} MiB tracked by renderer (not free VRAM) · ${b.name}</p>
  ${select('profile', 'Graphics', { auto: 'Automatic', economy: 'Economy', balanced: 'Balanced', enhanced: 'Enhanced', extreme: 'Extreme', uncapped: 'Uncapped lab' }, c.mode)}
  <details ${c.mode === 'uncapped' ? 'open' : ''}><summary>Independent workloads</summary>
  ${range('pixels', 'Resolution multiplier', c.pixels, 0.35, 1.35, 0.05)}

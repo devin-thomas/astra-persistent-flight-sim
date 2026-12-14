@@ -31,6 +31,8 @@ export function settings(rt: Runtime) {
  <div id="qualityControls"></div>
  ${check('reduced', 'Reduce motion', rt.reduced)}
  ${check('touchOn', 'Touch controls', rt.touch)}
+ ${check('guidanceOn', 'Show course markers and offscreen arrows', rt.guidance)}
+ ${check('lockOn', 'Level the chase horizon and look along my track', rt.stabilized)}
  ${check('assistOn', 'Level wings and stabilize pitch', rt.flight.state.controls.assist)}
  <details><summary>Keyboard & mouse</summary><p>Focus a field, then press the key. Use a distinct key per action. Menu shortcuts remain available through the icons.</p>
  <div class="pair">${actions.map((k) => '<label>' + k + '<input readonly class="key" id="key_' + k + '" value="' + h(b.keys[k]) + '"></label>').join('')}</div>
@@ -65,6 +67,8 @@ export function readSettings(rt: Runtime) {
   setPreference(tick('counts'))
   rt.input.bind(Bindings.parse(b))
   rt.touch = tick('touchOn')
+  rt.guidance = tick('guidanceOn')
+  rt.stabilized = tick('lockOn')
   rt.reduced = tick('reduced')
   rt.apply({ type: 'controls', value: { assist: tick('assistOn') } })
 }
@@ -135,7 +139,7 @@ export function mapPanel(rt: Runtime) {
     s = rt.flight.state,
     g = w.geo(s.x, s.z)
   return `<canvas id="map" width="640" height="640" aria-label="Area map"></canvas>
- <p>${h(w.config.runway.name)} · ${w.config.runway.length} m · heading ${w.config.runway.bearing}°<br>${w.config.kind === 'earth' ? g.lat.toFixed(4) + '°, ' + g.lon.toFixed(4) + '°' : 'Local coordinates · ' + Math.round(s.x) + ' E / ' + Math.round(-s.z) + ' N'}</p>
+ <p>${h(w.config.runway.name)} · ${w.config.runway.length} m · heading ${w.config.runway.bearing}°<br>${w.config.kind === 'earth' ? g.lat.toFixed(4) + '°, ' + g.lon.toFixed(4) + '° · Illustrative buildings and roads' : 'Local coordinates · ' + Math.round(s.x) + ' E / ' + Math.round(-s.z) + ' N'}</p>
  ${select('airport', 'Earth · airport', airportNames, 'KSAT')}
  ${button('gotoAirport', 'Fly this approach', 'accent')}
  <div id="atlasMap"></div>`

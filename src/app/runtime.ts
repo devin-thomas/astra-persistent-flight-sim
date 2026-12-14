@@ -1,3 +1,4 @@
+import { dampness } from '../view/weather.ts'
 import { Signals } from './signals.ts'
 import { Tape, Playback, type FlightSession } from '../engine/archive.ts'
 import { Ghost } from '../view/ghost.ts'
@@ -7,14 +8,14 @@ import { Sculpture } from '../experiments/sculpt.ts'
 import { Score } from '../experiments/fields.ts'
 import { Director, track } from '../experiments/director.ts'
 import { Budget } from '../engine/quality.ts'
-import { Stream } from '../providers/terrain.ts'
+import { Stream, flightLevel } from '../providers/terrain.ts'
 import { fixture, observe } from '../providers/sources.ts'
 import type { Mode, Observation } from '../providers/contracts.ts'
 import { graphics, readback, computeProbe, diagnostic, type Graphics } from '../view/render.ts'
 import { View, standard, type CameraMode } from '../view/scene.ts'
 import { Flight, original, type Setup } from '../engine/game.ts'
 import { Input } from '../engine/input.ts'
-import { FixedClock, STEP, type Command } from '../engine/sim.ts'
+import { FixedClock, STEP, HZ, type Command } from '../engine/sim.ts'
 import { clamp } from '../engine/random.ts'
 
 export class Runtime {
@@ -31,8 +32,12 @@ export class Runtime {
         this.view.mode = 'director'
       }
       return () => {
+        if (config.id === 'living') this.showersAt = null
         if (config.id === 'dream') this.score.stop()
-        if (config.id === 'gpu') this.playground.cancel()
+        if (config.id === 'gpu') {
+          this.playground.cancel()
+          this.playground.panel = 0
+        }
         if (config.id === 'director') {
           this.view.mode = 'chase'
           if (this.director.recorder) void this.director.end().catch(() => {})
@@ -55,6 +60,13 @@ export class Runtime {
   fetching = false
   loading = new AbortController()
   dirtyTerrain = false
+  // Visual-only preset. Not an observation, not included in shared sessions.
+  showersAt: number | null = null
+  visualWind() {
+    if (!this.registry.activeIn('living')) return { east: 5.8, north: 2.3 }
+    return this.playback?.data.inputs[this.playback.i]?.wind ?? this.registry.wind(this.data.payload.weather)
+  }
+
   flight = new Flight(original, this.stream.sample)
   tape = new Tape(this.flight, this.stream)
   playback?: Playback
@@ -69,6 +81,7 @@ export class Runtime {
   }
   onData: () => void = () => {}
   setMode(mode: Mode) {
+    this.showersAt = null
     this.mode = mode
     this.stream.choose(mode, this.flight.setup.world.center)
     if (!this.playback) this.tape.recordTerrain(this.flight.state.tick, this.stream)
@@ -114,6 +127,8 @@ export class Runtime {
   clock = new FixedClock()
   menu = true
   modal = false
+  guidance = true
+  stabilized = false
   reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   touch = matchMedia('(pointer: coarse)').matches
   budget = new Budget(this.touch || innerWidth < 700)
@@ -167,6 +182,9 @@ export class Runtime {
     this.quality = this.budget.levels
     this.input.clear()
     try {
+      this.ghost?.root.removeFromParent()
+      this.playground.cancel()
+      this.sculpture.clear()
       this.view?.release()
       void this.g?.dispose().catch(() => {})
       await this.init(true)
@@ -184,9 +202,11 @@ export class Runtime {
     nextStream.choose(this.mode, config.world.center)
     const next = new Flight(config, nextStream.sample)
     next.progress = this.flight.progress
-    const v = new View(this.g, next, this.quality)
+    const v = this.view.replacement(next, this.quality)
     this.ghost?.dispose()
     this.ghost = undefined
+    this.playground.cancel()
+    this.sculpture.clear()
     this.view.release()
     this.flight.release()
     this.input.clear()
@@ -199,8 +219,10 @@ export class Runtime {
       this.dirtyTerrain = true
       if (!this.playback) this.tape.recordTerrain(this.flight.state.tick, this.stream)
     }
+    this.showersAt = null
     this.flight = next
     this.view = v
+    this.sculpture.focus = ''
     this.playback = undefined
     this.tape = new Tape(next, this.stream)
     this.director.start = 0
@@ -208,9 +230,12 @@ export class Runtime {
     this.onLoad()
   }
   rebuild() {
-    const next = new View(this.g, this.flight, this.quality)
+    const next = this.view.replacement(this.flight, this.quality)
     next.mode = this.view.mode
     next.pose = this.view.pose
+    this.ghost?.root.removeFromParent()
+    this.playground.cancel()
+    this.sculpture.clear()
     this.view.release()
     this.view = next
   }
@@ -226,6 +251,7 @@ export class Runtime {
     this.flight.apply(c)
     if (c.type === 'reset' || c.type === 'recover') {
       this.input.clear()
+      this.showersAt = null
       this.automated = false
       this.clock.remainder = 0
       this.playback = undefined
@@ -260,7 +286,7 @@ export class Runtime {
     const t = (performance.now() - this.started) / 1000
     if (this.flight.setup.world.kind === 'earth') {
       const { x, z, y } = this.flight.state
-      this.stream.request(this.flight.world.geo(x, z), y > 2500 ? 10 : this.quality.range > 10000 ? 12 : 11)
+      this.stream.request(this.flight.world.geo(x, z), flightLevel(y))
       if (this.dirtyTerrain) {
         this.view.rebuildTerrain()
         if (!this.playback) this.tape.recordTerrain(this.flight.state.tick, this.stream)
@@ -273,11 +299,28 @@ export class Runtime {
         this.director.sequence,
         (s.tick - this.director.start) * STEP * this.registry.parameter('director'),
       )
+    this.view.guidance = this.guidance
+    this.view.stabilized = this.stabilized
     this.ghost?.update(this.view, s.tick)
     this.sculpture.paint(this)
     this.playground.render(this)
     this.score.respond(s, this.registry, this.menu || s.paused || this.modal || document.hidden)
-    this.view.draw(this.menu, t, this.reduced, this.registry.darkness(this.data.payload.weather))
+    const wet = dampness(this.playback ? null : this.showersAt, s.tick, HZ)
+    const cover = Math.max(this.registry.darkness(this.data.payload.weather), wet * 0.763)
+    this.view.draw(
+      this.menu,
+      t,
+      this.reduced,
+      cover,
+      this.visualWind(),
+      wet,
+      this.sculpture.place || this.playground.surface
+        ? () => {
+            this.sculpture.place?.(this.sculpture.focus)
+            this.playground.fit()
+          }
+        : undefined,
+    )
     this.lastRender = t
   }
   async probe() {

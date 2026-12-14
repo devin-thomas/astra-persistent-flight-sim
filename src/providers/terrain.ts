@@ -4,6 +4,11 @@ import { geodetic, type Geo } from '../engine/world.ts'
 import type { Mode } from './contracts.ts'
 import { grid } from './grid.ts'
 
+// The tile set is a simulation input, not a graphics setting. Retain the
+// original Balanced request policy across every backend/profile. Old recorded
+// tapes with z12 samples still resolve at their original priority and tick.
+export const flightLevel = (altitude: number) => (altitude > 2500 ? 10 : 11)
+
 /** z=10..12 only, never an OSM map tile. */
 export function tilePoint(p: Geo, z: number) {
   const n = 2 ** z
@@ -146,6 +151,16 @@ export class Stream {
       void this.load(key, this.signal.signal)
     }
   }
+  // Reject an old decode even when its transport ignores cancellation. Never
+  // remove a pending ID owned by the next world with an identical centre.
+  commit(tile: Tile, signal: AbortSignal) {
+    if (signal.aborted || signal !== this.signal.signal || this.frozen || this.mode !== 'live') return false
+    this.tiles.set(tile.id, tile)
+    while (this.tiles.size > 12) this.tiles.delete(this.tiles.keys().next().value!)
+    this.fault = false
+    this.onChange()
+    return true
+  }
   async load(id: string, signal: AbortSignal) {
     try {
       const response = await fetch('/api/flight?op=data&source=terrain&tile=' + id, {
@@ -153,11 +168,7 @@ export class Stream {
       })
       if (!response.ok) throw new Error('No tile')
       const tile = await decode(response, id)
-      if (signal.aborted) return
-      this.tiles.set(id, tile)
-      while (this.tiles.size > 12) this.tiles.delete(this.tiles.keys().next().value!)
-      this.fault = false
-      this.onChange()
+      this.commit(tile, signal)
     } catch {
       if (!signal.aborted) {
         this.fault = true

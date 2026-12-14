@@ -1,7 +1,9 @@
+import { offscreen } from '../view/guide.ts'
+import { readings } from '../engine/readout.ts'
 import { button, el } from './html.ts'
 import type { Runtime } from './runtime.ts'
 import { drawMap } from './map.ts'
-import { rad, turn } from '../engine/random.ts'
+import { rad } from '../engine/random.ts'
 import { distance } from '../engine/activity.ts'
 const print = (id: string, text: string) => {
   if (el(id).textContent !== text) el(id).textContent = text
@@ -11,22 +13,35 @@ export function updateHUD(rt: Runtime) {
   const { flight: f, frame } = rt,
     s = f.state
   if (rt.menu) return
-  print('heading', String(Math.round(s.heading / rad + 360) % 360).padStart(3, '0') + '°')
-  print('height', number(s.agl * 3.28084))
-  print('speed', number(s.speed * 1.943844))
-  print('power', number(s.controls.throttle * 100))
-  print('climb', number(s.velocity.y * 196.85))
+  const r = readings(s)
+  print('heading', String(r.heading).padStart(3, '0') + '°')
+  print('height', String(r.feet))
+  print('speed', String(r.knots))
+  print('power', String(r.power))
+  print('climb', String(r.climb))
   const throttle = el<HTMLInputElement>('throttle')
   if (!throttle.matches(':active')) throttle.value = number(s.controls.throttle * 100)
   if (!rt.touch && (rt.manual || frame % 7 === 0)) drawMap(el<HTMLCanvasElement>('radar'), f)
   const goal = f.activity.target,
     arrow = el('ringCue')
-  arrow.hidden = !goal
-  if (goal) {
-    const direction = turn(Math.atan2(goal.x - s.x, s.z - goal.z) - s.heading)
-    arrow.style.transform = 'translateX(-50%) rotate(' + direction + 'rad)'
+  const cue =
+    goal && rt.guidance && rt.view && rt.view.mode !== 'director'
+      ? offscreen(rt.view.camera, f.world.origin, goal)
+      : null
+  arrow.hidden = !cue
+  if (cue) {
+    arrow.style.left = cue.left + '%'
+    arrow.style.top = cue.top + '%'
+    arrow.style.transform = 'translate(-50%,-50%) rotate(' + cue.rotation + 'rad)'
   }
-  print('goal', f.activity.title + (goal ? ' · ' + number(distance(s, goal)) + ' m' : ''))
+  const heading = goal ? (Math.round(Math.atan2(goal.x - s.x, s.z - goal.z) / rad) + 360) % 360 : 0
+  const bearing = rt.guidance ? ' · ' + String(heading).padStart(3, '0') + '°' : ''
+  print(
+    'goal',
+    (rt.ghost ? (rt.ghost.marker.visible ? 'Replay · ' : 'Route · ') : '') +
+      f.activity.title +
+      (goal ? bearing + ' · ' + number(distance(s, goal)) + ' m' : ''),
+  )
   print(
     'status',
     s.stalled

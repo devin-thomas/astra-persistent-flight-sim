@@ -1,0 +1,1155 @@
+{
+  "pilot": true,
+  "pending": [
+    "webgl2-apron-normals",
+    "webgl2-apron-native",
+    "webgl2-apron-mrt",
+    "webgl2-apron-reference",
+    "webgl2-apron-adapt",
+    "webgl2-apron-bloom",
+    "webgl2-apron-dof",
+    "webgl2-coast-native",
+    "webgl2-coast-mrt",
+    "webgl2-coast-reference",
+    "webgl2-sweep-velocity",
+    "webgl2-sweep-native",
+    "webgl2-sweep-mrt",
+    "webgl2-sweep-reference",
+    "webgl2-sweep-traa",
+    "webgl2-sweep-taau",
+    "webgl2-sweep-motion",
+    "webgl2-apron-gtao-w192",
+    "webgl2-apron-ssgi-w192",
+    "webgl2-apron-ssr-hit-w192",
+    "webgl2-apron-validity-w192",
+    "webgl2-apron-normals-w192",
+    "webgl2-coast-ssr-hit-w192",
+    "webgl2-coast-validity-w192",
+    "webgpu-apron-spatial",
+    "webgpu-apron-glass-control",
+    "webgpu-apron-glass-post",
+    "webgpu-apron-cascade-control",
+    "webgpu-apron-csm2",
+    "webgpu-apron-csm3",
+    "webgpu-apron-gtao",
+    "webgpu-apron-gtao-hi",
+    "webgpu-apron-ssgi",
+    "webgpu-apron-ssr",
+    "webgpu-apron-planar",
+    "webgpu-apron-ssr-hit",
+    "webgpu-apron-ssr-only",
+    "webgpu-apron-validity",
+    "webgpu-apron-normals",
+    "webgpu-apron-native",
+    "webgpu-apron-mrt",
+    "webgpu-apron-reference",
+    "webgpu-apron-adapt",
+    "webgpu-apron-bloom",
+    "webgpu-apron-dof",
+    "webgpu-coast-spatial",
+    "webgpu-coast-ssr",
+    "webgpu-coast-planar",
+    "webgpu-coast-ssr-hit",
+    "webgpu-coast-ssr-only",
+    "webgpu-coast-validity",
+    "webgpu-coast-native",
+    "webgpu-coast-mrt",
+    "webgpu-coast-reference",
+    "webgpu-sweep-opaque-msaa",
+    "webgpu-sweep-velocity",
+    "webgpu-sweep-native",
+    "webgpu-sweep-mrt",
+    "webgpu-sweep-reference",
+    "webgpu-sweep-traa",
+    "webgpu-sweep-taau",
+    "webgpu-sweep-motion",
+    "webgpu-apron-gtao-w192",
+    "webgpu-apron-ssgi-w192",
+    "webgpu-apron-ssr-hit-w192",
+    "webgpu-apron-validity-w192",
+    "webgpu-apron-normals-w192",
+    "webgpu-coast-ssr-hit-w192",
+    "webgpu-coast-validity-w192"
+  ],
+  "previous": [
+    {
+      "name": "webgl2-apron-csm2",
+      "frames": 8,
+      "samples": 2,
+      "firstColours": 3469,
+      "ok": true,
+      "failure": null,
+      "memory": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 2097152,
+        "planar": 0,
+        "known": 2097152
+      },
+      "restarts": null,
+      "p95": 980.0999999996275
+    },
+    {
+      "name": "webgl2-apron-gtao",
+      "frames": 3,
+      "samples": 2,
+      "firstColours": 31,
+      "ok": false,
+      "failure": "Uniform or near-uniform result",
+      "memory": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "restarts": null,
+      "p95": 660.5999999996275
+    },
+    {
+      "name": "webgl2-apron-ssr",
+      "frames": 3,
+      "samples": 2,
+      "firstColours": 1564,
+      "ok": false,
+      "failure": "Expected values to be strictly deep-equal: + actual - expected ",
+      "memory": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "restarts": null,
+      "p95": 701.0999999996275
+    },
+    {
+      "name": "webgl2-coast-ssr",
+      "frames": 3,
+      "samples": 2,
+      "firstColours": 2434,
+      "ok": false,
+      "failure": "Expected values to be strictly deep-equal: + actual - expected ",
+      "memory": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "restarts": null,
+      "p95": 492.90000000037253
+    },
+    {
+      "name": "webgl2-apron-ssgi",
+      "frames": 0,
+      "samples": 2,
+      "firstColours": null,
+      "ok": false,
+      "failure": "page.evaluate: TypeError: w.getTextureNode is not a function     at O ((local)     at window.launch ((local)",
+      "memory": null,
+      "restarts": null,
+      "p95": null
+    },
+    {
+      "name": "webgl2-sweep-traa",
+      "frames": 5,
+      "samples": 2,
+      "firstColours": 4788,
+      "ok": true,
+      "failure": null,
+      "memory": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "restarts": null,
+      "p95": 247.10000000149012
+    },
+    {
+      "name": "webgl2-sweep-taau",
+      "frames": 5,
+      "samples": 2,
+      "firstColours": 5044,
+      "ok": true,
+      "failure": null,
+      "memory": {
+        "colours": 497664,
+        "depth": 82944,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 580608
+      },
+      "restarts": null,
+      "p95": 487.5
+    },
+    {
+      "name": "webgl2-apron-planar",
+      "frames": 3,
+      "samples": 2,
+      "firstColours": 4625,
+      "ok": false,
+      "failure": "Invalid reflected near plane",
+      "memory": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 139968,
+        "known": 139968
+      },
+      "restarts": null,
+      "p95": 1626.300000000745
+    },
+    {
+      "name": "webgl2-coast-planar",
+      "frames": 3,
+      "samples": 2,
+      "firstColours": 5557,
+      "ok": true,
+      "failure": null,
+      "memory": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 139968,
+        "known": 139968
+      },
+      "restarts": null,
+      "p95": 1069.699999999255
+    },
+    {
+      "name": "webgl2-sweep-motion",
+      "frames": 5,
+      "samples": 2,
+      "firstColours": 4938,
+      "ok": true,
+      "failure": null,
+      "memory": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "restarts": null,
+      "p95": 459.2000000011176
+    },
+    {
+      "name": "webgl2-apron-bloom",
+      "frames": 3,
+      "samples": 2,
+      "firstColours": 4424,
+      "ok": true,
+      "failure": null,
+      "memory": {
+        "colours": 373248,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 559872
+      },
+      "restarts": null,
+      "p95": 387.90000000037253
+    },
+    {
+      "name": "webgl2-apron-dof",
+      "frames": 3,
+      "samples": 2,
+      "firstColours": 1,
+      "ok": false,
+      "failure": "Uniform or near-uniform result",
+      "memory": {
+        "colours": 373248,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 559872
+      },
+      "restarts": null,
+      "p95": 545
+    }
+  ],
+  "source": "a39309aac4afd53d272a8417fb7776e4a5ee6d48",
+  "tree": "4d63a4a639e5b9e178c6fcc82b007c3fa841b3fa",
+  "archive": "7218d87550a8223086f68bd84ad80f0526bb9e751cc479a8364bd865589b3419",
+  "studies": 21,
+  "unavailable": [
+    "webgl2-apron-ssgi",
+    "webgl2-coast-ssr-only"
+  ],
+  "samples": 168,
+  "images": 215,
+  "statement": "Synthetic isolated test only. Render jobs overlapped. Per-mode eight software samples after two primes are descriptive, not paired acceptance. No supported physical timer claim. Aperture and glare are display proxies, not sensor measurements.",
+  "report": [
+    {
+      "name": "webgl2-apron-spatial",
+      "ok": true,
+      "failure": null,
+      "frames": 3,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 0
+      },
+      "calls": 137,
+      "passes": 3,
+      "triangles": 111310,
+      "p50": 866,
+      "p95": 1071,
+      "engine": "160.0.8195.19",
+      "darkest": 0.37949313772562443,
+      "brightest": 0.37978543567944584,
+      "coldColours": 4625,
+      "minimumColours": 4622,
+      "nearWhite": 0,
+      "nearBlack": 0.0004286694101508916,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      }
+    },
+    {
+      "name": "webgl2-apron-glass-control",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 0
+      },
+      "calls": 134,
+      "passes": 4,
+      "triangles": 103093,
+      "p50": 261.90000000037253,
+      "p95": 402.40000000037253,
+      "engine": "160.0.8195.19",
+      "darkest": 0.3782505538072806,
+      "brightest": 0.44032825753451105,
+      "coldColours": 4430,
+      "minimumColours": 3642,
+      "nearWhite": 0.0003429355281207133,
+      "nearBlack": 0.001328875171467764,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      }
+    },
+    {
+      "name": "webgl2-apron-glass-post",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 373248,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 559872
+      },
+      "calls": 134,
+      "passes": 4,
+      "triangles": 103093,
+      "p50": 267.40000000037253,
+      "p95": 552.7000000011176,
+      "engine": "160.0.8195.19",
+      "darkest": 0.3782506196542642,
+      "brightest": 0.4403284077705314,
+      "coldColours": 4430,
+      "minimumColours": 3642,
+      "nearWhite": 0.0003429355281207133,
+      "nearBlack": 0.001328875171467764,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      }
+    },
+    {
+      "name": "webgl2-apron-cascade-control",
+      "ok": true,
+      "failure": null,
+      "frames": 22,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 1638400,
+        "planar": 0,
+        "known": 1638400
+      },
+      "calls": 150,
+      "passes": 3,
+      "triangles": 126250,
+      "p50": 690.6000000014901,
+      "p95": 1380.7999999988824,
+      "engine": "160.0.8195.19",
+      "darkest": 0.28491457375131274,
+      "brightest": 0.3299335829533935,
+      "coldColours": 3436,
+      "minimumColours": 3154,
+      "nearWhite": 0,
+      "nearBlack": 0,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "split": {
+        "reversalMismatches": 0,
+        "texels": [
+          0.052734375
+        ],
+        "normalBias": [
+          0.027421875000000002
+        ],
+        "crossings": [],
+        "groundCentre": [
+          0.09759404768088713
+        ]
+      }
+    },
+    {
+      "name": "webgl2-apron-csm2",
+      "ok": true,
+      "failure": null,
+      "frames": 8,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 2097152,
+        "planar": 0,
+        "known": 2097152
+      },
+      "calls": 199,
+      "passes": 4,
+      "triangles": 148522,
+      "p50": 1310.5,
+      "p95": 2872.4000000003725,
+      "engine": "160.0.8195.19",
+      "darkest": 0.2840645036344448,
+      "brightest": 0.32886820496783187,
+      "coldColours": 3479,
+      "minimumColours": 3479,
+      "nearWhite": 0,
+      "nearBlack": 0,
+      "paired": {
+        "n": 8,
+        "p50": 0.2720193187014175,
+        "p95": 0.4753372199359854,
+        "worst": 0.4753372199359854
+      },
+      "split": {
+        "reversalMismatches": 0,
+        "texels": [
+          0.25922317045985194,
+          0.990159484667118
+        ],
+        "normalBias": [
+          0.06,
+          0.06
+        ],
+        "crossings": [
+          {
+            "crossing": 82.55997011940335,
+            "walk": [
+              {
+                "depth": 82.40997011940334,
+                "left": 0.5533649308254631,
+                "right": 0.17180247600388465
+              },
+              {
+                "depth": 82.55997011940333,
+                "left": 0.5533649308254591,
+                "right": 0.1718024760038723
+              },
+              {
+                "depth": 82.70997011940335,
+                "left": 0.5533649308255065,
+                "right": 0.17180247600386347
+              },
+              {
+                "depth": 82.70997011940335,
+                "left": 0.5533649308255065,
+                "right": 0.17180247600386347
+              },
+              {
+                "depth": 82.55997011940333,
+                "left": 0.5533649308254591,
+                "right": 0.1718024760038723
+              },
+              {
+                "depth": 82.40997011940334,
+                "left": 0.5533649308254631,
+                "right": 0.17180247600388465
+              }
+            ]
+          }
+        ],
+        "groundCentre": [
+          0.5533649308249768,
+          0.17180247600348467
+        ]
+      }
+    },
+    {
+      "name": "webgl2-apron-csm3",
+      "ok": true,
+      "failure": null,
+      "frames": 14,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 3145728,
+        "planar": 0,
+        "known": 3145728
+      },
+      "calls": 248,
+      "passes": 5,
+      "triangles": 170794,
+      "p50": 1385.0999999996275,
+      "p95": 1823.8999999985099,
+      "engine": "160.0.8195.19",
+      "darkest": 0.2841370998413099,
+      "brightest": 0.32034646166181013,
+      "coldColours": 3481,
+      "minimumColours": 3224,
+      "nearWhite": 0,
+      "nearBlack": 0,
+      "paired": {
+        "n": 14,
+        "p50": 0.22024319844535895,
+        "p95": 0.37595021719250116,
+        "worst": 0.37595021719250116
+      },
+      "split": {
+        "reversalMismatches": 0,
+        "texels": [
+          0.16841042749389412,
+          0.37087566517183446,
+          0.990159484667118
+        ],
+        "normalBias": [
+          0.06,
+          0.06,
+          0.06
+        ],
+        "crossings": [
+          {
+            "crossing": 53.64456401887886,
+            "walk": [
+              {
+                "depth": 53.49456401887886,
+                "left": 0.35387113927143454,
+                "right": 0.7573832410047479
+              },
+              {
+                "depth": 53.64456401887887,
+                "left": 0.35387113927146296,
+                "right": 0.7573832410047191
+              },
+              {
+                "depth": 53.79456401887887,
+                "left": 0.3538711392714026,
+                "right": 0.7573832410047511
+              },
+              {
+                "depth": 53.79456401887887,
+                "left": 0.3538711392714026,
+                "right": 0.7573832410047511
+              },
+              {
+                "depth": 53.64456401887887,
+                "left": 0.35387113927146296,
+                "right": 0.7573832410047191
+              },
+              {
+                "depth": 53.49456401887886,
+                "left": 0.35387113927143454,
+                "right": 0.7573832410047479
+              }
+            ]
+          },
+          {
+            "crossing": 118.09976790051833,
+            "walk": [
+              {
+                "depth": 117.94976790051832,
+                "left": 0.7573832410053221,
+                "right": 0.17180247600403778
+              },
+              {
+                "depth": 118.09976790051834,
+                "left": 0.7573832410047734,
+                "right": 0.17180247600402718
+              },
+              {
+                "depth": 118.24976790051835,
+                "left": 0.757383241005351,
+                "right": 0.17180247600403778
+              },
+              {
+                "depth": 118.24976790051835,
+                "left": 0.757383241005351,
+                "right": 0.17180247600403778
+              },
+              {
+                "depth": 118.09976790051834,
+                "left": 0.7573832410047734,
+                "right": 0.17180247600402718
+              },
+              {
+                "depth": 117.94976790051832,
+                "left": 0.7573832410053221,
+                "right": 0.17180247600403778
+              }
+            ]
+          }
+        ],
+        "groundCentre": [
+          0.35387113927341035,
+          0.7573832410044666,
+          0.1718024760034616
+        ]
+      }
+    },
+    {
+      "name": "webgl2-apron-gtao",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 125,
+      "passes": 5,
+      "triangles": 98536,
+      "p50": 375,
+      "p95": 531.9000000003725,
+      "engine": "160.0.8195.19",
+      "darkest": 0.9880642466177013,
+      "brightest": 0.992341022485846,
+      "coldColours": 77,
+      "minimumColours": 72,
+      "nearWhite": 0.7823431069958847,
+      "nearBlack": 0,
+      "paired": {
+        "n": 12,
+        "p50": 8.285901063100138,
+        "p95": 8.350072873799725,
+        "worst": 8.350072873799725
+      },
+      "occluded": {
+        "n": 12,
+        "p50": 0.1012517146776406,
+        "p95": 0.10350222908093279,
+        "worst": 0.10350222908093279
+      }
+    },
+    {
+      "name": "webgl2-apron-gtao-hi",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 125,
+      "passes": 5,
+      "triangles": 98536,
+      "p50": 357.5,
+      "p95": 457.90000000037253,
+      "engine": "160.0.8195.19",
+      "darkest": 0.9602467959061519,
+      "brightest": 0.9713173095026023,
+      "coldColours": 174,
+      "minimumColours": 116,
+      "nearWhite": 0.6483839163237312,
+      "nearBlack": 0.00008573388203017832,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "occluded": {
+        "n": 12,
+        "p50": 0.3584533607681756,
+        "p95": 0.35892489711934156,
+        "worst": 0.35892489711934156
+      }
+    },
+    {
+      "name": "webgl2-apron-ssgi",
+      "ok": false,
+      "failure": "Uniform or near-uniform result",
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 125,
+      "passes": 5,
+      "triangles": 98536,
+      "p50": 265.6000000014901,
+      "p95": 432.30000000074506,
+      "engine": "160.0.8195.19",
+      "darkest": 0.00004070131996557214,
+      "brightest": 0.00020313903682186646,
+      "coldColours": 48,
+      "minimumColours": 21,
+      "nearWhite": 0,
+      "nearBlack": 0.9980924211248285,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "nonzero": {
+        "n": 12,
+        "p50": 0.0625,
+        "p95": 0.06380744170096021,
+        "worst": 0.06380744170096021
+      }
+    },
+    {
+      "name": "webgl2-apron-ssr",
+      "ok": true,
+      "failure": null,
+      "frames": 3,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 133,
+      "passes": 9,
+      "triangles": 106760,
+      "p50": 471.59999999962747,
+      "p95": 587.0999999996275,
+      "engine": "160.0.8195.19",
+      "darkest": 0.25995855269443235,
+      "brightest": 0.26084543258630666,
+      "coldColours": 3455,
+      "minimumColours": 3455,
+      "nearWhite": 0,
+      "nearBlack": 0.1946159122085048,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      }
+    },
+    {
+      "name": "webgl2-apron-planar",
+      "ok": true,
+      "failure": null,
+      "frames": 3,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 139968,
+        "known": 139968
+      },
+      "calls": 253,
+      "passes": 6,
+      "triangles": 202958,
+      "p50": 688.7999999988824,
+      "p95": 1006.7000000011176,
+      "engine": "160.0.8195.19",
+      "darkest": 0.37949313772562443,
+      "brightest": 0.37978543567944584,
+      "coldColours": 4625,
+      "minimumColours": 4622,
+      "nearWhite": 0,
+      "nearBlack": 0.0004286694101508916,
+      "paired": {
+        "n": 3,
+        "p50": 0,
+        "p95": 0,
+        "worst": 0
+      },
+      "clip": {
+        "checked": 13,
+        "invalid": 0,
+        "minSlope": 0.18020252284598348
+      }
+    },
+    {
+      "name": "webgl2-apron-ssr-hit",
+      "ok": true,
+      "failure": null,
+      "frames": 3,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 133,
+      "passes": 9,
+      "triangles": 106760,
+      "p50": 398.69999999925494,
+      "p95": 523.7000000011176,
+      "engine": "160.0.8195.19",
+      "darkest": 0.5092232592324031,
+      "brightest": 0.5110928212331274,
+      "coldColours": 1610,
+      "minimumColours": 1610,
+      "nearWhite": 0,
+      "nearBlack": 0.16443758573388204,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "hit": {
+        "raw": 0.5899348422496571,
+        "valid": 0.7732767489711934,
+        "weighted": 0.12752914951989025,
+        "above12": 0.05585562414266118
+      }
+    },
+    {
+      "name": "webgl2-apron-ssr-only",
+      "ok": true,
+      "failure": null,
+      "frames": 3,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 133,
+      "passes": 9,
+      "triangles": 106760,
+      "p50": 404.90000000037253,
+      "p95": 545.5,
+      "engine": "160.0.8195.19",
+      "darkest": 0.0003620607231232686,
+      "brightest": 0.0003682200637456644,
+      "coldColours": 107,
+      "minimumColours": 104,
+      "nearWhite": 0,
+      "nearBlack": 0.9701003086419753,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "nonzero": {
+        "n": 3,
+        "p50": 0.047968106995884774,
+        "p95": 0.04831104252400549,
+        "worst": 0.04831104252400549
+      }
+    },
+    {
+      "name": "webgl2-apron-validity",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 124,
+      "passes": 4,
+      "triangles": 98535,
+      "p50": 387.40000000037253,
+      "p95": 1523.0999999996275,
+      "engine": "160.0.8195.19",
+      "darkest": 0.4791015238441342,
+      "brightest": 0.6996458359558049,
+      "coldColours": 33,
+      "minimumColours": 33,
+      "nearWhite": 0.5431670096021948,
+      "nearBlack": 0.4206747256515775,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "depth": {
+        "validRaw": 0.8148791152263375,
+        "borderFaded": 0.7796639231824417,
+        "normal": 0.8148791152263375
+      }
+    },
+    {
+      "name": "webgl2-coast-spatial",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 0
+      },
+      "calls": 126,
+      "passes": 3,
+      "triangles": 105530,
+      "p50": 952.5999999996275,
+      "p95": 1384,
+      "engine": "160.0.8195.19",
+      "darkest": 0.4191721319999293,
+      "brightest": 0.5191796698741378,
+      "coldColours": 5411,
+      "minimumColours": 4742,
+      "nearWhite": 0,
+      "nearBlack": 0.00002143347050754458,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      }
+    },
+    {
+      "name": "webgl2-coast-ssr",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 125,
+      "passes": 9,
+      "triangles": 102164,
+      "p50": 374.09999999962747,
+      "p95": 539.2000000011176,
+      "engine": "160.0.8195.19",
+      "darkest": 0.36881194360391617,
+      "brightest": 0.40824070437949067,
+      "coldColours": 5080,
+      "minimumColours": 4649,
+      "nearWhite": 0,
+      "nearBlack": 0.17463991769547324,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      }
+    },
+    {
+      "name": "webgl2-coast-planar",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 139968,
+        "known": 139968
+      },
+      "calls": 193,
+      "passes": 6,
+      "triangles": 168099,
+      "p50": 1153.0999999996275,
+      "p95": 1596.5,
+      "engine": "160.0.8195.19",
+      "darkest": 0.42183799850050624,
+      "brightest": 0.5248117118702897,
+      "coldColours": 5418,
+      "minimumColours": 5248,
+      "nearWhite": 0,
+      "nearBlack": 0.00002143347050754458,
+      "paired": {
+        "n": 12,
+        "p50": 1.0999156950160036,
+        "p95": 2.821909293552812,
+        "worst": 2.821909293552812
+      },
+      "clip": {
+        "checked": 22,
+        "invalid": 0,
+        "minSlope": 0.4967574405659634
+      }
+    },
+    {
+      "name": "webgl2-coast-ssr-hit",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 125,
+      "passes": 9,
+      "triangles": 102164,
+      "p50": 390.6000000014901,
+      "p95": 706.8000000007451,
+      "engine": "160.0.8195.19",
+      "darkest": 0.4714105224723032,
+      "brightest": 0.53907973365325,
+      "coldColours": 358,
+      "minimumColours": 121,
+      "nearWhite": 0.00002143347050754458,
+      "nearBlack": 0.21746399176954734,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "hit": {
+        "raw": 0.10633144718792867,
+        "valid": 0.8984482167352538,
+        "weighted": 0.04254543895747599,
+        "above12": 0.0191829561042524
+      }
+    },
+    {
+      "name": "webgl2-coast-ssr-only",
+      "ok": false,
+      "failure": "Uniform or near-uniform result",
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 125,
+      "passes": 9,
+      "triangles": 102164,
+      "p50": 453.59999999962747,
+      "p95": 836.7000000011176,
+      "engine": "160.0.8195.19",
+      "darkest": 3.071122138841817e-7,
+      "brightest": 0.000004841829392936868,
+      "coldColours": 4,
+      "minimumColours": 2,
+      "nearWhite": 0,
+      "nearBlack": 1,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "nonzero": {
+        "n": 12,
+        "p50": 0.00038580246913580245,
+        "p95": 0.0017146776406035665,
+        "worst": 0.0017146776406035665
+      }
+    },
+    {
+      "name": "webgl2-coast-validity",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 1119744,
+        "depth": 186624,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 1306368
+      },
+      "calls": 119,
+      "passes": 3,
+      "triangles": 102158,
+      "p50": 284.7999999988824,
+      "p95": 429.2999999988824,
+      "engine": "160.0.8195.19",
+      "darkest": 0.7041826131687474,
+      "brightest": 0.7984614605018492,
+      "coldColours": 33,
+      "minimumColours": 33,
+      "nearWhite": 0.5989797668038409,
+      "nearBlack": 0.17463991769547324,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      },
+      "depth": {
+        "validRaw": 0.9376929012345679,
+        "borderFaded": 0.8984482167352538,
+        "normal": 0.9376929012345679
+      }
+    },
+    {
+      "name": "webgl2-sweep-opaque-msaa",
+      "ok": true,
+      "failure": null,
+      "frames": 12,
+      "known": {
+        "colours": 0,
+        "depth": 0,
+        "shadowDepth": 0,
+        "planar": 0,
+        "known": 0
+      },
+      "calls": 123,
+      "passes": 3,
+      "triangles": 100494,
+      "p50": 637.4000000003725,
+      "p95": 1200.800000000745,
+      "engine": "160.0.8195.19",
+      "darkest": 0.3629438257315854,
+      "brightest": 0.40885441848891624,
+      "coldColours": 4947,
+      "minimumColours": 4871,
+      "nearWhite": 0,
+      "nearBlack": 0.17622599451303156,
+      "paired": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "worst": null
+      }
+    }
+  ]
+}

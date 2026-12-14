@@ -1,0 +1,32 @@
+{
+  "backend": "webgl2",
+  "profile": "balanced",
+  "tick": 120,
+  "size": [
+    760,
+    480
+  ],
+  "grid": [
+    20,
+    12
+  ],
+  "toleranceExclusive": 12,
+  "originalGolden": "73ab6244551dd526274053911db5be74bf0ea0a0620d28032a0d07bbdb4bed9a",
+  "rows": [
+    {
+      "id": "summit",
+      "anonymous": "A",
+      "sha256": "c5152a227b62eea59992e5456fc11015cd2a9c7375a07a7ccea8ace6c6f8721d",
+      "meanVsOriginal": 43.13055555555555,
+      "source": "a39309aac4afd53d272a8417fb7776e4a5ee6d48"
+    },
+    {
+      "id": "before",
+      "anonymous": "B",
+      "sha256": "06126b15f7030193da1a06a76589f300a9d4f02983ba908f536b5d497454cda5",
+      "meanVsOriginal": 0,
+      "source": "b336c3c29a5201a614a36c88eec559d709f44657"
+    }
+  ],
+  "candidateGolden": "52c956011aa2f18fea738578f843398d94c223323f99b269d81975353f8a96b5"
+}

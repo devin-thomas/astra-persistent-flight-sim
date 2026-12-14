@@ -1,0 +1,249 @@
+{
+  "complete": false,
+  "cells": 4,
+  "pairs": 960,
+  "fixture": "camera and controls at 120 Hz simulation, one output every two ticks; no retiming or seek draws",
+  "extras": 0,
+  "receipts": [
+    {
+      "id": "tour-prop",
+      "api": "webgl2",
+      "quality": "balanced",
+      "browser": "160.0.8195.19",
+      "version": 1,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "from": 0,
+      "count": 240,
+      "hz": 60,
+      "shotHash": "cadc1d27f66a805699ee7258b8fa0b1fbfc90557d872e165f7140ef304da6551",
+      "frames": 240,
+      "control": "b336c3c29a5201a614a36c88eec559d709f44657",
+      "candidate": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+      "raster": [
+        1280,
+        720
+      ],
+      "stateStream": "7f06528f90edcc4b49f2d593c8e7213964e68b3a11277eb9009e14e6d18d18e2",
+      "old": {
+        "mp4": "3d2bfd53bf250d993c3e8a2550fc78d59a4549d49af5d33df99cd3ab81dcd733",
+        "rgb": "SHA256=ba30aad855ef51b02687d2ab8d34fbd990139aaa79442b016d09746d74fb4f93",
+        "pngStream": "06b81e3bc6233b7c5989ecdb476fbc250b5287e73f76975cd25d0468c2fe377c",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      },
+      "new": {
+        "mp4": "afc36d3f05c5b108384f2bcdbaed700309b781c1bc7765d4a11ed5827613b940",
+        "rgb": "SHA256=11963849c6e7fe15ad61891ac728f16b8340d362c7dc650082a5e5d0336214f7",
+        "pngStream": "45e971e9a8b17f1e860e5ec39ddc28590bf07b8c2991c2862857d727187bebd0",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      }
+    },
+    {
+      "id": "tour-glider",
+      "api": "webgl2",
+      "quality": "balanced",
+      "browser": "160.0.8195.19",
+      "version": 1,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "from": 0,
+      "count": 240,
+      "hz": 60,
+      "shotHash": "97b37d096896eecf7c7b72a05be4969839913e393da5e69add1776d564418214",
+      "frames": 240,
+      "control": "b336c3c29a5201a614a36c88eec559d709f44657",
+      "candidate": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+      "raster": [
+        1280,
+        720
+      ],
+      "stateStream": "94f9c8cbaf4244eb8e053a2f073f8181552d45e4b1d3638fadfc5d919df75ebf",
+      "old": {
+        "mp4": "7e8a77166df33bf6fca558cb1c040cc698f546b3ff1e73c86725951d1bae0d2f",
+        "rgb": "SHA256=51254899773836c69ffc6bd4239d3f5487467785a30070e8b9a114eb2bb5137b",
+        "pngStream": "67b08d0eb3f1327712242f83d5f8070a28b7833ebc192832f3ec388e0a75a4a1",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      },
+      "new": {
+        "mp4": "b1aa1e019af7d9feaac55a39b49ba34c22c6b046dd60ec129430a1a0334569ab",
+        "rgb": "SHA256=448dd6e4541a2d89b91efe5fedcc4c06f71d24e5b553a8e5b95a1e52bb1308cd",
+        "pngStream": "6fa138b7cce38092d4d141856c824edc8373f85c40be2a6285c65275146077d5",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      }
+    },
+    {
+      "id": "tour-jet",
+      "api": "webgl2",
+      "quality": "balanced",
+      "browser": "160.0.8195.19",
+      "version": 1,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "from": 0,
+      "count": 240,
+      "hz": 60,
+      "shotHash": "15f592ea490e500bed0e3a96ab59da23c718917f90e72d6737252ffddb9df5ca",
+      "frames": 240,
+      "control": "b336c3c29a5201a614a36c88eec559d709f44657",
+      "candidate": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+      "raster": [
+        1280,
+        720
+      ],
+      "stateStream": "c13f3425f7bd635667e554f14ad480a7ac07ede786cc823eed7fbfa658f4001a",
+      "old": {
+        "mp4": "a2821cb522c645e47952d000c21dad36d15e306dd34cc8940d332960bf08c67b",
+        "rgb": "SHA256=c4aeace8fe80e08ce01b1aea02200cd79b41f4fd327d1646c03334e719d55e12",
+        "pngStream": "f6b61e826ffdac2a401f70285095b5521002ec93edfe93d2594e29c1087167e1",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      },
+      "new": {
+        "mp4": "d7c6163f23e48b77eb2b168d984c773741b9b799600a40107f91c405ded0212a",
+        "rgb": "SHA256=384fe42cb9687c828e9fea5ab1f98e883c074f758b424a543e9fbd48a7e78cd0",
+        "pngStream": "008950c9837e1456cbc21fe32080b3cfb4af84338d4fb9281b152621a477add6",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      }
+    },
+    {
+      "id": "tour-halo",
+      "api": "webgl2",
+      "quality": "balanced",
+      "browser": "160.0.8195.19",
+      "version": 1,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "from": 0,
+      "count": 240,
+      "hz": 60,
+      "shotHash": "dd2a5fc3f7485bb16d2948b55cd904b43e3685326c163b478852b1a603440ca1",
+      "frames": 240,
+      "control": "b336c3c29a5201a614a36c88eec559d709f44657",
+      "candidate": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+      "raster": [
+        1280,
+        720
+      ],
+      "stateStream": "55fa7682abb64fd42c4cd767fb8bc8fe0f9c98c08521117b77f188ed46c380b4",
+      "old": {
+        "mp4": "289b398c731cb90bc91ecf6d3b831e0dce59449c841539d40c8ca7ea0dcdf10f",
+        "rgb": "SHA256=10e12b26f0858c9374838be2e6874be070397ae1c6617d9dc84395fba798d05b",
+        "pngStream": "6351ce07f53e9a59928010e83d1d3f024029bfdea821fe07466d5d773885d568",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      },
+      "new": {
+        "mp4": "3482605a02e1d934ad78071f04e7fb465c78a4c7d0f2d93ef121a5dd5e405b29",
+        "rgb": "SHA256=2c94e03574dceec1987f08c677db9085eb844e991fad1ffa981ff225744d808c",
+        "pngStream": "d169a31abefd9b83592e1af5da03acb77665f037ed2e86fcc0d48e3b7a74b659",
+        "unique": 240,
+        "keptPng": [
+          0,
+          1,
+          119,
+          120,
+          121,
+          239
+        ],
+        "stream": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "60/1",
+          "nb_read_frames": "240"
+        }
+      }
+    }
+  ]
+}

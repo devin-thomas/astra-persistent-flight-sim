@@ -1,0 +1,390 @@
+{
+  "protocol": "Eligibility studies only. CPU fixtures and software GPU probes under concurrent renders. Wall times are diagnostic and cannot decide performance, audio perception, physical VRAM or compatibility.",
+  "archive": "45a770353256d2d6119af5b1d9bf12ca27a3a3ddfb23205957f15762c924b431",
+  "browser": "160.0.8195.19",
+  "lighting": [
+    {
+      "name": "bay-0",
+      "sky": 0.13553485271558552,
+      "authored": 0.048634037859261584,
+      "sh": 0.003756515262844257,
+      "guardedSH": 0.004282587274324729,
+      "bytes": 20736,
+      "wallPeak": 0.0018541841579898521,
+      "beatsAuthored": true
+    },
+    {
+      "name": "wing-0",
+      "sky": 0.013317542478138766,
+      "authored": 0.04506655524184175,
+      "sh": 0.04688805222914112,
+      "guardedSH": 0.0017156385008646924,
+      "bytes": 20736,
+      "wallPeak": 0.0005130589694486339,
+      "beatsAuthored": true
+    },
+    {
+      "name": "bay-1",
+      "sky": 0.2469754176622182,
+      "authored": 0.04219414800075971,
+      "sh": 0.003381313706617128,
+      "guardedSH": 0.003990210774986485,
+      "bytes": 20736,
+      "wallPeak": 0.000403755151353595,
+      "beatsAuthored": true
+    },
+    {
+      "name": "wing-1",
+      "sky": 0.017210726834446063,
+      "authored": 0.02123593983222061,
+      "sh": 0.0289167884043259,
+      "guardedSH": 0.0007486266059829672,
+      "bytes": 20736,
+      "wallPeak": 0.0003412223232335046,
+      "beatsAuthored": true
+    }
+  ],
+  "reflection": {
+    "anchor": [
+      -1.93,
+      1.47,
+      -2.53
+    ],
+    "origin": [
+      -3.35,
+      0.76,
+      -3.16
+    ],
+    "rays": 256,
+    "uncorrected": 0.030003702261959638,
+    "box": 0.014840147251962586
+  },
+  "mist": {
+    "poses": 13,
+    "planeBytes": 32640,
+    "maxSamples": 24,
+    "pixels": 106080,
+    "earlyTermination": 17072,
+    "shaded": 61964,
+    "eligibleHistory": [
+      "translate",
+      "bank"
+    ],
+    "firstPaint": {
+      "reason": "enter",
+      "view": {
+        "offset": 40,
+        "x": 585,
+        "z": 2353,
+        "roll": 0,
+        "frame": 1,
+        "time": 0.016666666666666666
+      },
+      "eligible": false,
+      "info": {
+        "pixels": 8160,
+        "blocked": 279,
+        "terminated": 822,
+        "skipped": 0,
+        "shaded": 7807,
+        "sampleSum": 188407,
+        "meanSteps": 23.089093137254903,
+        "maximum": 24,
+        "p95Steps": 24,
+        "cpuMs": 38.93059600000015
+      },
+      "transmissionHash": "6d119bc6e37d69cbe7eb0ae6c68767a06a2561703e51d2692fd439a71e65ce95",
+      "reference": 1805182,
+      "coarse2": {
+        "mean": 0.26202263250436786,
+        "p95": 0.9944089273922145,
+        "maximum": 0.9997908113582525
+      },
+      "deterministic": {
+        "mean": 0.018228358996297104,
+        "p95": 0.0866582989692688,
+        "maximum": 0.5046198666095734
+      },
+      "jitter": {
+        "mean": 0.02378280016725922,
+        "p95": 0.1032707691192627,
+        "maximum": 0.4829710125923157
+      },
+      "limitedHistory": {
+        "mean": 0.018228358996297104,
+        "p95": 0.0866582989692688,
+        "maximum": 0.5046198666095734
+      },
+      "pixels": "6216f685ba8519476f792878f13663026ebbb6ef66d35907e62df55710fb8ed7"
+    },
+    "highestP95": 0.08945006132125854,
+    "cpuP95": 80.16773000000012
+  },
+  "contact": {
+    "event": {
+      "tick": 4651,
+      "sink": 3.0142704894446593,
+      "bank": 0
+    },
+    "firstCompression": {
+      "tick": 4652,
+      "stroke": 0.009467168807971025
+    },
+    "peak": {
+      "tick": 4658,
+      "stroke": 0.1375743966977306
+    },
+    "triggerSample": 12000,
+    "firstNonzero": 12001,
+    "rate": 48000,
+    "peaks": {
+      "muted": 0,
+      "impact": 0.0737895742058754,
+      "outside": 0.09290432184934616,
+      "cabin": 0.02716982550919056,
+      "hidden": 0.09290432184934616
+    },
+    "checks": [
+      "denied",
+      "mute",
+      "hidden",
+      "seek",
+      "pause",
+      "takeover",
+      "disconnect"
+    ]
+  },
+  "forest": [
+    {
+      "api": "webgl2",
+      "info": {
+        "backend": "webgl2",
+        "cells": 271,
+        "count": 9110,
+        "idCount": 9110,
+        "pass": "cell rejection + indexed-ID upload",
+        "width": 512,
+        "height": 18
+      },
+      "visible": 15403,
+      "extra": 0,
+      "retired": {
+        "failed": [],
+        "staticUpload": 0,
+        "deviceBytes": 73304
+      },
+      "stats": {
+        "cpu": [
+          0.3999999985098839,
+          0.7000000011175871
+        ],
+        "total": [
+          233.19999999925494,
+          434.80000000074506
+        ],
+        "upload": [
+          7184,
+          10624
+        ]
+      }
+    },
+    {
+      "api": "webgpu",
+      "info": {
+        "backend": "webgpu",
+        "cells": 271,
+        "count": 9110,
+        "idCount": 9110,
+        "pass": "compaction + indirect",
+        "width": 512,
+        "height": 18
+      },
+      "visible": 15403,
+      "extra": 0,
+      "retired": {
+        "deviceBytes": 256056,
+        "failed": [],
+        "reason": "destroyed",
+        "staticUpload": 145760
+      },
+      "stats": {
+        "cpu": [
+          0.10000000149011612,
+          0.40000000037252903
+        ],
+        "total": [
+          237.5,
+          570.8999999985099
+        ],
+        "upload": [
+          128,
+          128
+        ]
+      }
+    }
+  ],
+  "trim": [
+    {
+      "api": "webgl2",
+      "bc": true,
+      "mipPayload": {
+        "rgba": {
+          "container": 87776,
+          "format": 37,
+          "levels": [
+            65536,
+            16384,
+            4096,
+            1024,
+            256,
+            64,
+            16,
+            4
+          ],
+          "texturePayload": 87380
+        },
+        "bc1": {
+          "container": 11288,
+          "format": 133,
+          "levels": [
+            8192,
+            2048,
+            512,
+            128,
+            32,
+            8,
+            8,
+            8
+          ],
+          "texturePayload": 10936
+        },
+        "png": 709
+      },
+      "costs": {
+        "rgba": {
+          "transfer": 87776,
+          "bytes": 87380,
+          "plusBase": 88404,
+          "together": 175784,
+          "mae": [
+            0,
+            0,
+            0
+          ],
+          "levels": 8,
+          "generated": false,
+          "readbackMs": 40.19999999925494
+        },
+        "png": {
+          "transfer": 709,
+          "bytes": 87380,
+          "plusBase": 88404,
+          "together": 175784,
+          "mae": [
+            0.88427734375,
+            0.16414388020833334,
+            0.8684743245442709
+          ],
+          "levels": 0,
+          "generated": true,
+          "readbackMs": 50.90000000037253
+        },
+        "bc1": {
+          "transfer": 11288,
+          "bytes": 10936,
+          "plusBase": 11960,
+          "together": 99340,
+          "mae": [
+            2.963709513346354,
+            0.3678538004557292,
+            2.9725138346354165
+          ],
+          "levels": 8,
+          "generated": false,
+          "readbackMs": 68
+        }
+      }
+    },
+    {
+      "api": "webgpu",
+      "bc": true,
+      "mipPayload": {
+        "rgba": {
+          "container": 87776,
+          "format": 37,
+          "levels": [
+            65536,
+            16384,
+            4096,
+            1024,
+            256,
+            64,
+            16,
+            4
+          ],
+          "texturePayload": 87380
+        },
+        "bc1": {
+          "container": 11288,
+          "format": 133,
+          "levels": [
+            8192,
+            2048,
+            512,
+            128,
+            32,
+            8,
+            8,
+            8
+          ],
+          "texturePayload": 10936
+        },
+        "png": 709
+      },
+      "costs": {
+        "rgba": {
+          "transfer": 87776,
+          "bytes": 87380,
+          "plusBase": 88404,
+          "together": 175784,
+          "mae": [
+            0,
+            0,
+            0
+          ],
+          "levels": 8,
+          "generated": false,
+          "readbackMs": 246.90000000037253
+        },
+        "png": {
+          "transfer": 709,
+          "bytes": 87380,
+          "plusBase": 88404,
+          "together": 175784,
+          "mae": [
+            0.88427734375,
+            0.1641082763671875,
+            0.8684743245442709
+          ],
+          "levels": 0,
+          "generated": true,
+          "readbackMs": 151.5
+        },
+        "bc1": {
+          "transfer": 11288,
+          "bytes": 10936,
+          "plusBase": 11960,
+          "together": 99340,
+          "mae": [
+            2.963709513346354,
+            0.3678741455078125,
+            2.9725240071614585
+          ],
+          "levels": 8,
+          "generated": false,
+          "readbackMs": 60.09999999962747
+        }
+      }
+    }
+  ]
+}
