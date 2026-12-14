@@ -3,7 +3,7 @@
 import { run, out } from '../runner.mjs'
 import { open, digest } from './harness.mjs'
 import { shots, inspections, viewport, version } from './shots.mjs'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 const arg = (key, other) =>
@@ -48,6 +48,17 @@ await run(async (browser, origin) => {
   for (const [id, shot, from, count] of movies) {
     const path = directory + '/' + id
     mkdirSync(path, { recursive: true })
+    if (process.argv.includes('--resume') && existsSync(path + '/motion.json')) {
+      const prior = JSON.parse(readFileSync(path + '/motion.json'))
+      assert.equal(prior.commit, execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim())
+      assert.deepEqual(prior.shot, shot)
+      assert.equal(prior.count, count)
+      assert.equal(prior.videoHash, digest(readFileSync(path + '/motion.mp4')))
+      if (prior.master) assert.equal(prior.master.hash, digest(readFileSync(path + '/master.mkv')))
+      console.log('verified earlier cut', id)
+      continue
+    }
+
     const report = {
       id,
       tag,
@@ -157,6 +168,8 @@ await run(async (browser, origin) => {
       '60',
       '-i',
       path + '/%04d.png',
+      '-vf',
+      'pad=ceil(iw/2)*2:ceil(ih/2)*2',
       '-frames:v',
       String(count),
       '-c:v',
@@ -189,6 +202,70 @@ await run(async (browser, origin) => {
     ).streams[0]
     assert.equal(+stream.nb_read_frames, count)
     assert.equal(stream.r_frame_rate, '60/1')
+    assert.equal(stream.width, Math.ceil(report.frames[0].width / 2) * 2)
+    assert.equal(stream.height, Math.ceil(report.frames[0].height / 2) * 2)
+    // Space-bounded long tours: retain every original RGB value, including
+    // odd-sized rasters. The 4:2:0 proof above is NEVER the grading master.
+    if (process.argv.includes('--vault')) {
+      const master = path + '/master.mkv'
+      const source = ['-framerate', '60', '-i', path + '/%04d.png', '-frames:v', String(count)]
+      execFileSync('ffmpeg', [
+        '-v',
+        'error',
+        '-y',
+        '-threads',
+        '3',
+        ...source,
+        '-pix_fmt',
+        'rgb24',
+        '-c:v',
+        'libx264rgb',
+        '-crf',
+        '0',
+        '-threads',
+        '3',
+        '-preset',
+        'veryfast',
+        master,
+      ])
+      const hash = (args) =>
+        execFileSync(
+          'ffmpeg',
+          [
+            '-v',
+            'error',
+            '-threads',
+            '2',
+            ...args,
+            '-pix_fmt',
+            'rgb24',
+            '-hash',
+            'sha256',
+            '-f',
+            'hash',
+            '-',
+          ],
+          { encoding: 'utf8' },
+        ).trim()
+      const raw = hash(source)
+      assert.equal(hash(['-i', master]), raw)
+      const keep = new Set([
+        0,
+        1,
+        Math.floor(count / 2) - 1,
+        Math.floor(count / 2),
+        Math.floor(count / 2) + 1,
+        count - 1,
+      ])
+      report.master = {
+        format: 'lossless RGB / libx264rgb CRF 0',
+        raw,
+        hash: digest(readFileSync(master)),
+        pngIndices: [...keep],
+      }
+      for (let n = 0; n < count; n++)
+        if (!keep.has(n)) unlinkSync(path + '/' + String(n).padStart(4, '0') + '.png')
+    }
     report.decoded = stream
     report.videoHash = digest(readFileSync(dest))
     writeFileSync(path + '/motion.json', JSON.stringify(report, null, 2) + '\n')

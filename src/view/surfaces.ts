@@ -18,6 +18,7 @@ import {
   vec2,
   vec3,
 } from 'three/tsl'
+import { cityEdge } from './district.ts'
 import type { LightRig } from './sky.ts'
 import type { World } from '../engine/world.ts'
 
@@ -100,7 +101,7 @@ export function channel(rig: LightRig, w: World, economy: boolean) {
     )
   return { mat, view }
 }
-export function strata(rig: LightRig, w: World, economy: boolean) {
+export function strata(rig: LightRig, w: World, economy: boolean, atlas?: T.Texture) {
   const ground = new T.MeshLambertNodeMaterial()
   ground.name = 'terrain'
   const dream = w.config.kind === 'dream',
@@ -157,7 +158,14 @@ export function strata(rig: LightRig, w: World, economy: boolean) {
   const drain = smoothstep(0.08, 0.65, mask.b).oneMinus()
   const damp = smoothstep(0.21, 4.67, margin.sub(drain.mul(1.74))).oneMinus()
   const strand = mix(cliff.mul(0.32), mix(cliff, soil, 0.28), damp.oneMinus())
-  const field = earth ? vegetated : mix(strand, shelves, smoothstep(2, 15, margin))
+  // Coarse urban infill shares its 192 m address grid with the street
+  // setback in the cover generator and the building clusters.
+  const local = p.div(cityEdge).add(0.5)
+  const plotted = atlas ? texture(atlas, local) : null
+  const mottled = near.a.mul(0.54).add(0.73)
+  const field = plotted
+    ? mix(vegetated, plotted.rgb.mul(mottled), plotted.a.mul(smoothstep(0.23, 1.6, absoluteY)))
+    : mix(strand, shelves, smoothstep(2, 15, margin))
   const contact = mask.b.mul(0.45).add(0.63)
   const dry = field.mul(near.a.mul(0.52).add(0.66)).mul(contact)
   const dust = economy ? dry : dry.mul(texture(rig.field, p.div(9)).b.mul(0.41).add(0.79))

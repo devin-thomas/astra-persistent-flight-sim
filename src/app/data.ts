@@ -46,7 +46,10 @@ export function dataPanel(rt: Runtime) {
     label(o, 'atlas') +
     label(o, 'quakes') +
     '<p>Airfields: OurAirports, public domain, December 13, 2026. Runway surroundings and structures are stylized. ' +
-    (w.config.kind === 'earth' ? h(rt.stream.status(s.x, s.z)) : 'Synthetic landscape') +
+    (w.config.kind === 'earth'
+      ? h(rt.stream.status(s.x, s.z)) +
+        ' · Buildings, roads and game landmarks are illustrative, not surveyed.'
+      : 'Synthetic landscape') +
     '.</p>' +
     '<details><summary>Sources & terrain attribution</summary><p><a href="/licenses.txt" target="_blank" rel="noopener noreferrer">Runtime license notices</a></p><p>Elevation: Mapzen Terrarium via AWS Open Data. ' +
     h(terrainRights) +

@@ -1,5 +1,15 @@
 import * as T from 'three/webgpu'
-import { positionGeometry, positionLocal, sin, vec3, uniform } from 'three/tsl'
+import {
+  positionGeometry,
+  positionLocal,
+  sin,
+  vec3,
+  uniform,
+  cameraPosition,
+  modelWorldMatrix,
+  smoothstep,
+  vec4,
+} from 'three/tsl'
 import { random } from '../engine/random.ts'
 import { runwayFrame, type World } from '../engine/world.ts'
 import { CELL, forestCell, siteSeed, type Site } from './cells.ts'
@@ -108,6 +118,43 @@ function brush() {
   )
   return g
 }
+// A cedar has a woody core, not a paper cutout. Keep the trunk and
+// a handful of uneven bough masses for nearby seed trees. The outer
+// foliage still resolves into a mip-filtered crown at altitude.
+function wood(oak: boolean) {
+  const positions: number[] = [],
+    colours: number[] = []
+  const ring = (lo: number, hi: number, r: number, twist: number, tint: string) => {
+    const c = new T.Color(tint)
+    const n = 5
+    const p = (k: number, above: boolean) => {
+      const a = (k * Math.PI * 2) / n + twist
+      const f = above ? r * (lo < 0 ? 0.65 : 0.16) : r * (0.83 + 0.21 * Math.sin(k * 7.54 + twist))
+      positions.push(
+        f * Math.cos(a),
+        above ? hi : lo + (lo < 0 ? 0 : 0.04 * Math.sin(a * 7.02)),
+        f * Math.sin(a),
+      )
+      colours.push(...c.toArray())
+    }
+    for (let k = 0; k < n; k++) {
+      p(k, false)
+      p(k, true)
+      p(k + 1, false)
+      p(k + 1, false)
+      p(k, true)
+      p(k + 1, true)
+    }
+  }
+  ring(-0.018, 0.62, oak ? 0.055 : 0.074, 0.13, '#726052')
+  ring(0.29, 0.71, oak ? 0.525 : 0.45, 1.17, '#6f7b65')
+  ring(0.51, 0.89, oak ? 0.61 : 0.36, 2.36, '#8c9b7a')
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
+  g.setAttribute('color', new T.Float32BufferAttribute(colours, 3))
+  g.computeVertexNormals()
+  return g
+}
 export function treeMaterials(w: World) {
   const oak = w.config.kind === 'earth'
   const time = uniform(0)
@@ -123,7 +170,21 @@ export function treeMaterials(w: World) {
   mat.positionNode = positionLocal.add(
     vec3(sin(phase).mul(0.32).mul(tip), 0, sin(phase.mul(1.38)).mul(0.2).mul(tip)),
   )
-  return { mat, time, brush: brush() }
+  const timber = new T.MeshLambertNodeMaterial({ vertexColors: true })
+  const world = modelWorldMatrix.mul(vec4(positionLocal, 1)).xyz
+  const d = world.sub(cameraPosition).length()
+  // Collapse only the hidden wood, never the outer crown or its roots.
+  timber.positionNode = positionLocal.sub(
+    vec3(
+      0,
+      positionGeometry.y
+        .add(0.1)
+        .mul(smoothstep(195, 325, d))
+        .mul(34),
+      0,
+    ),
+  )
+  return { mat, time, brush: brush(), trunk: wood(oak), timber }
 }
 export function grove(
   w: World,
@@ -161,12 +222,12 @@ export function grove(
     )
       return true
     if (oak) {
-      const road = (c: number) => Math.abs(c - 177 * Math.round(c / 177)) < 11
+      const road = (c: number) => Math.abs(c - 96 - 192 * Math.round((c - 96) / 192)) < 11
       if (road(a) || road(b)) return true
       if (
         Math.hypot(a, b) < 3310 &&
-        Math.abs(a - 177 * Math.round(a / 177)) < 53 &&
-        Math.abs(b - 177 * Math.round(b / 177)) < 57
+        Math.abs(a - 192 * Math.round(a / 192)) < 77 &&
+        Math.abs(b - 192 * Math.round(b / 192)) < 74
       )
         return true
     }
@@ -233,6 +294,22 @@ export function grove(
     mesh.computeBoundingSphere()
     if (mesh.boundingSphere) mesh.boundingSphere.radius += 0.6
     group.add(mesh)
+  }
+  if (centres.length) {
+    const stems = new T.InstancedMesh(kit.trunk, kit.timber, centres.length)
+    stems.name = 'near branch mass'
+    stems.userData.sharedCrown = true
+    for (const [k, t] of centres.entries()) {
+      o.position.set(t.x - x, t.y - 0.37, t.z - z)
+      o.rotation.y = t.angle
+      o.scale.set(t.r * 1.55, t.h + 0.37, t.r * 1.55)
+      o.updateMatrix()
+      stems.setMatrixAt(k, o.matrix)
+      stems.setColorAt(k, c.copy(deep).lerp(light, t.shade).multiplyScalar(1.33))
+    }
+    stems.receiveShadow = true
+    stems.computeBoundingSphere()
+    group.add(stems)
   }
   batch(centres, 'anchored crowns', true)
   batch(trees, 'branch clusters', false)

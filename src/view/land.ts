@@ -1,3 +1,4 @@
+import { districtAtlas } from './district.ts'
 import * as T from 'three/webgpu'
 import { noise, runwayFrame, type World } from '../engine/world.ts'
 import { clamp, smooth } from '../engine/random.ts'
@@ -204,16 +205,27 @@ export function landscape(w: World, q: Density, rig: LightRig) {
   const group = new T.Group()
   group.name = 'absolute terrain'
   const economy = q.resolution < 100
-  const soil = strata(rig, w, economy)
+  const district = w.config.kind === 'earth' ? districtAtlas(w, economy) : null
+  const soil = strata(rig, w, economy, district?.atlas)
   const sea = channel(rig, w, economy)
   const tiles = new Map<string, T.Group>()
   let centreX = NaN,
     centreZ = NaN
   const kit = treeMaterials(w)
   // Keep ownership even over an entirely treeless area.
-  group.userData.ownedResources = [kit.brush, kit.mat]
+  group.userData.ownedResources = [kit.brush, kit.mat, kit.trunk, kit.timber, soil, sea.mat]
   group.userData.ownedTextures = kit.mat.map ? [kit.mat.map] : []
+  if (district) group.userData.ownedTextures.push(district.atlas)
+  const stems = new Map<T.Group, T.Object3D>()
+  function woodVisibility(x: number, z: number) {
+    for (const [tile, trunks] of stems) {
+      const left = tile.position.x,
+        top = tile.position.z
+      trunks.visible = x > left - 350 && x < left + 2270 && z > top - 350 && z < top + 2270
+    }
+  }
   function shift(x: number, z: number, refresh = false) {
+    woodVisibility(x, z)
     group.position.set(-w.origin.x, 0, -w.origin.z)
     if (!refresh && 1920 * Math.round(x / 1920) === centreX && 1920 * Math.round(z / 1920) === centreZ) return
     const next = patches(x, z, q)
@@ -233,14 +245,19 @@ export function landscape(w: World, q: Density, rig: LightRig) {
     }
     for (const [key, old] of tiles)
       if (refresh || !required.has(key)) {
+        stems.delete(old)
         retire(old)
         tiles.delete(key)
       }
     for (const [key, chunk] of created) {
       tiles.set(key, chunk)
+      const trunks = chunk.getObjectByName('near branch mass')
+      if (trunks) stems.set(chunk, trunks)
       group.add(chunk)
     }
 
+    woodVisibility(x, z)
+    if (refresh) district?.update()
     centreX = next.centreX
     centreZ = next.centreZ
   }

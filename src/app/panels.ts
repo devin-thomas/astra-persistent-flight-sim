@@ -135,7 +135,7 @@ export function mapPanel(rt: Runtime) {
     s = rt.flight.state,
     g = w.geo(s.x, s.z)
   return `<canvas id="map" width="640" height="640" aria-label="Area map"></canvas>
- <p>${h(w.config.runway.name)} · ${w.config.runway.length} m · heading ${w.config.runway.bearing}°<br>${w.config.kind === 'earth' ? g.lat.toFixed(4) + '°, ' + g.lon.toFixed(4) + '°' : 'Local coordinates · ' + Math.round(s.x) + ' E / ' + Math.round(-s.z) + ' N'}</p>
+ <p>${h(w.config.runway.name)} · ${w.config.runway.length} m · heading ${w.config.runway.bearing}°<br>${w.config.kind === 'earth' ? g.lat.toFixed(4) + '°, ' + g.lon.toFixed(4) + '° · Illustrative buildings and roads' : 'Local coordinates · ' + Math.round(s.x) + ' E / ' + Math.round(-s.z) + ' N'}</p>
  ${select('airport', 'Earth · airport', airportNames, 'KSAT')}
  ${button('gotoAirport', 'Fly this approach', 'accent')}
  <div id="atlasMap"></div>`

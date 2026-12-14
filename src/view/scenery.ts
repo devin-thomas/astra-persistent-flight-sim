@@ -1,8 +1,8 @@
 import { tarmac } from './pavement.ts'
 import * as T from 'three/webgpu'
-import { box, ball, mesh, rod } from './model.ts'
-import { random, clamp, lerp, smooth, rad } from '../engine/random.ts'
-import { noise, runwayFrame, type World } from '../engine/world.ts'
+import { apron, neighbourhood } from './buildings.ts'
+import { rad } from '../engine/random.ts'
+import { type World } from '../engine/world.ts'
 export type Density = {
   resolution: number
   trees: number
@@ -23,52 +23,7 @@ export function airfield(w: World, low = false) {
   const { path, wet } = tarmac(w.config, low)
   runway.add(path)
   group.userData.wet = wet
-  const white = '#f9f5eb'
-  for (const sign of [-1, 1]) {
-    const x = sign * (r.width * 0.5 + 1.55)
-    const count = Math.max(8, Math.ceil(r.length / 60))
-    for (let j = 0; j <= count; j++) {
-      const z = (j / count - 0.5) * r.length
-      box(runway, '#555656', x, 0.126, z, 0.286, 0.27, 0.286)
-      box(runway, j === 0 || j === count ? '#acd4c2' : '#eee5d0', x, 0.325, z, 0.29, 0.118, 0.306, true)
-    }
-  }
-  for (let i = 0; i < 4; i++) {
-    box(runway, '#f3ecce', -62, 5, 150 + i * 54, 28, 10, 37)
-    box(runway, '#284759', -62, 11, 150 + i * 54, 30, 2, 39)
-  }
-  box(runway, '#d2dece', -68, 14, -7, 9, 28, 9)
-  box(runway, '#1b4162', -68, 31, -7, 16, 6, 16)
-  box(runway, white, -68, 34.5, -7, 18, 1, 18)
-  const rand = random(w.config.seed)
-  for (const p of w.landmarks) {
-    if (p.kind === 'beacon') {
-      const l = new T.Group()
-      l.position.set(p.x, p.y, p.z)
-      group.add(l)
-      mesh(l, new T.CylinderGeometry(5, 10, 63, 12), white, 0, 26, 0)
-      for (const y of [16, 34, 53])
-        mesh(l, new T.CylinderGeometry(9 - y * 0.064, 9.5 - y * 0.064, 7, 12), '#c72f55', 0, y, 0)
-      ball(l, '#fffec1', 0, 61, 0, 5, 5, 5)
-      mesh(l, new T.ConeGeometry(8, 7, 12), '#1a4455', 0, 67, 0)
-    } else if (p.kind === 'village' && w.config.kind !== 'earth') {
-      for (let j = 0; j < 38; j++) {
-        const x = p.x + rand() * 180 - 90,
-          z = p.z + rand() * 425 - 200,
-          y = w.ground(x, z)
-        if (y < 3) continue
-        const h = 7 + rand() * 21
-        box(group, white, x, y + h * 0.5 - 2, z, 16, h + 4, 19)
-        box(group, j % 3 ? '#325c6a' : '#ba4464', x, y + h, z, 17, 2, 20)
-      }
-    } else if (p.kind === 'spire' && w.config.kind !== 'earth') {
-      for (let i = 0; i < 2; i++) {
-        const x = p.x + i * 130,
-          y = w.ground(x, p.z)
-        rod(group, '#a2e6dd', [x, y - 10, p.z], [x, y + 180, p.z], 6)
-        mesh(group, new T.OctahedronGeometry(34), '#da4560', x, y + 183, p.z)
-      }
-    }
-  }
+  apron(runway, w, low)
+  group.add(neighbourhood(w, low))
   return group
 }

@@ -1,3 +1,4 @@
+import { neighbourhood } from './buildings.ts'
 import { bodyDatum } from './optics.ts'
 import { tyreContact } from './pavement.ts'
 import * as T from 'three/webgpu'
@@ -84,6 +85,13 @@ export class View {
   rebuildTerrain() {
     const s = this.flight.state
     this.terrain.shift(s.x, s.z, true)
+    const w = this.flight.world
+    if (w.config.kind === 'earth') {
+      const next = neighbourhood(w, this.density.resolution < 100)
+      const previous = this.field.getObjectByName(next.name)
+      this.field.add(next)
+      if (previous) release(previous)
+    }
   }
   draw(menu: boolean, elapsed: number, reducedMotion = false, storm = 0) {
     const { camera, flight, plane } = this,
