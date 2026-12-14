@@ -1,0 +1,2417 @@
+{
+  "tag": "recheck",
+  "raw": "39b5017fd79904141c0fb7b200bc2694d390804cb87bce8b42acfa4fcab4bf55",
+  "protocol": "S02 from tick 2 through tick 600. DPR 1. Same build of the software browser, size, camera, profile, inputs and two simulation ticks per draw. A pair uses two cold contexts. Alternate which process starts first. The guard uses the median of individual paired candidate/control ratios, separately for p50 and p95. No readback during these intervals.",
+  "units": "Nearest rank p50/p95/p99/worst; ms for cpu (issue and JS), fence (after issue), total (wall), raf (callback spacing, not display timing). Draw and upload counts are instrumented. Triangles count submitted triangle-list equivalents. Bytes are API buffer-write estimates; GL passes are runs of draw calls to one framebuffer. WebGPU submits and render passes come from the API. Timer runs are independent; overlapping spans must not be summed.",
+  "hardware": "Not measured",
+  "rows": [
+    {
+      "id": "webgl2-economy",
+      "size": {
+        "width": 760,
+        "height": 480
+      },
+      "width": 532,
+      "height": 336,
+      "setupHash": "cadc1d27f66a805699ee7258b8fa0b1fbfc90557d872e165f7140ef304da6551",
+      "stateHash": "98d20dfddffc54785c2834a680f143b911042a1ea3a30c4f17af5e727b1785b6",
+      "bound": 1.25,
+      "medianRatios": [
+        1.464,
+        1.544,
+        1.559,
+        1.559
+      ],
+      "ranges": [
+        [
+          1.375,
+          1.511
+        ],
+        [
+          1.08,
+          1.58
+        ],
+        [
+          1.193,
+          1.779
+        ],
+        [
+          0.994,
+          2.118
+        ]
+      ],
+      "pass": false,
+      "timers": [
+        {
+          "scope": "EXT_disjoint_timer_query_webgl2 around two ticks, including all GL passes; discard disjoint intervals",
+          "capability": {
+            "extension": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 59.330494,
+              "p95": 133.130855,
+              "zeros": 0
+            }
+          ]
+        },
+        {
+          "scope": "EXT_disjoint_timer_query_webgl2 around two ticks, including all GL passes; discard disjoint intervals",
+          "capability": {
+            "extension": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 87.438988,
+              "p95": 191.024045,
+              "zeros": 0
+            }
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:29:10.344Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 1147.296,
+            "setupMs": 2028.413,
+            "firstBatchMs": 74.1,
+            "warmupTotalMs": [
+              66.6,
+              102.2,
+              150.5,
+              150.5
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.3,
+                8.2,
+                16.2,
+                48.4
+              ],
+              "fence": [
+                69.2,
+                131,
+                215.7,
+                334.3
+              ],
+              "total": [
+                73,
+                144.6,
+                220.2,
+                339.5
+              ],
+              "raf": [
+                83.3,
+                150,
+                250,
+                350
+              ],
+              "draws": [
+                270,
+                275,
+                276,
+                276
+              ],
+              "tri": [
+                38587,
+                38669,
+                38671,
+                38671
+              ],
+              "uploads": [
+                141,
+                143,
+                158,
+                197
+              ],
+              "bytes": [
+                18976,
+                19264,
+                21152,
+                564316
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "65aa4447b817e9d47e862b6808b8de2c9f8b2bbf20f1d9848ac3da8a97721b46",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:29:56.925Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 2920.07,
+            "setupMs": 506.424,
+            "firstBatchMs": 121.8,
+            "warmupTotalMs": [
+              99.6,
+              220.3,
+              374.1,
+              374.1
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                3.9,
+                6.3,
+                23.4,
+                32
+              ],
+              "fence": [
+                95.9,
+                151.8,
+                258.5,
+                334.4
+              ],
+              "total": [
+                100.4,
+                156.2,
+                262.6,
+                337.3
+              ],
+              "raf": [
+                116.6,
+                166.7,
+                266.7,
+                350
+              ],
+              "draws": [
+                148,
+                152,
+                154,
+                154
+              ],
+              "tri": [
+                53031,
+                56721,
+                57229,
+                57313
+              ],
+              "uploads": [
+                171,
+                173,
+                184,
+                216
+              ],
+              "bytes": [
+                49920,
+                50528,
+                54496,
+                63520
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "a1d11513f9fa11cbf030e660e3273534cbdf32b65f696fa8ade0e4d75d4a931c",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.3753424657534248,
+            1.0802213001383125,
+            1.1925522252497731,
+            0.993519882179676
+          ]
+        },
+        {
+          "first": "candidate",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:31:15.380Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 1987.444,
+            "setupMs": 204.247,
+            "firstBatchMs": 195.4,
+            "warmupTotalMs": [
+              63.5,
+              139.7,
+              195.4,
+              195.4
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.3,
+                12.9,
+                35.4,
+                55.6
+              ],
+              "fence": [
+                63,
+                97,
+                141.2,
+                166.2
+              ],
+              "total": [
+                67.5,
+                118.1,
+                153.4,
+                175.9
+              ],
+              "raf": [
+                83.3,
+                133.3,
+                166.5,
+                183.4
+              ],
+              "draws": [
+                270,
+                275,
+                276,
+                276
+              ],
+              "tri": [
+                38587,
+                38669,
+                38671,
+                38671
+              ],
+              "uploads": [
+                141,
+                143,
+                158,
+                197
+              ],
+              "bytes": [
+                18976,
+                19264,
+                21152,
+                564316
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "2eb9dcb1a2cc0e7fff4ccaae757e1b17e492a388606c831b0f6c51a3dc98996a",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:30:43.869Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 3260.246,
+            "setupMs": 449.633,
+            "firstBatchMs": 146.1,
+            "warmupTotalMs": [
+              99.5,
+              146.1,
+              162.6,
+              162.6
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.3,
+                7.3,
+                14.5,
+                23.5
+              ],
+              "fence": [
+                97.3,
+                178.2,
+                269.1,
+                366.5
+              ],
+              "total": [
+                102,
+                182.3,
+                272.9,
+                372.5
+              ],
+              "raf": [
+                116.7,
+                199.9,
+                283.3,
+                400
+              ],
+              "draws": [
+                148,
+                152,
+                154,
+                154
+              ],
+              "tri": [
+                53031,
+                56721,
+                57229,
+                57313
+              ],
+              "uploads": [
+                171,
+                173,
+                184,
+                216
+              ],
+              "bytes": [
+                49920,
+                50528,
+                54496,
+                63520
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "fe80c7b8c65d42530132e1ce63ed2f4720d0924554b956ba4ba23bc7a7f536bc",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.511111111111111,
+            1.543607112616427,
+            1.7790091264667534,
+            2.1176805002842523
+          ]
+        },
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:31:43.874Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 999.924,
+            "setupMs": 1743.793,
+            "firstBatchMs": 63.6,
+            "warmupTotalMs": [
+              63.3,
+              73.1,
+              138.3,
+              138.3
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.1,
+                6.5,
+                13,
+                56.1
+              ],
+              "fence": [
+                63.9,
+                81.3,
+                111.3,
+                136.9
+              ],
+              "total": [
+                67.9,
+                87.8,
+                130.3,
+                167.4
+              ],
+              "raf": [
+                83.3,
+                100,
+                149.9,
+                183.4
+              ],
+              "draws": [
+                270,
+                275,
+                276,
+                276
+              ],
+              "tri": [
+                38587,
+                38669,
+                38671,
+                38671
+              ],
+              "uploads": [
+                141,
+                143,
+                158,
+                197
+              ],
+              "bytes": [
+                18976,
+                19264,
+                21152,
+                564316
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "4201e34aeee75d05339a9b9dbf1b6d64984a241300c5364d500f8caf8ad2697b",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:32:28.541Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 3152.791,
+            "setupMs": 473.172,
+            "firstBatchMs": 103.9,
+            "warmupTotalMs": [
+              99.4,
+              110.8,
+              187.5,
+              187.5
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4,
+                8,
+                49.5,
+                73.2
+              ],
+              "fence": [
+                95.1,
+                133.3,
+                187.8,
+                219.1
+              ],
+              "total": [
+                99.4,
+                138.7,
+                203.1,
+                261
+              ],
+              "raf": [
+                116.6,
+                150,
+                233.4,
+                266.7
+              ],
+              "draws": [
+                148,
+                152,
+                154,
+                154
+              ],
+              "tri": [
+                53031,
+                56721,
+                57229,
+                57313
+              ],
+              "uploads": [
+                171,
+                173,
+                184,
+                216
+              ],
+              "bytes": [
+                49920,
+                50528,
+                54496,
+                63520
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "22ccf7952fd3e56e144d8596e3ad5aa743dee53e85827db13f97783db0ebd31d",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.4639175257731958,
+            1.5797266514806378,
+            1.558710667689946,
+            1.5591397849462365
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webgl2-balanced",
+      "size": {
+        "width": 760,
+        "height": 480
+      },
+      "width": 760,
+      "height": 480,
+      "setupHash": "cadc1d27f66a805699ee7258b8fa0b1fbfc90557d872e165f7140ef304da6551",
+      "stateHash": "98d20dfddffc54785c2834a680f143b911042a1ea3a30c4f17af5e727b1785b6",
+      "bound": 1.35,
+      "medianRatios": [
+        1.379,
+        1.377,
+        1.394,
+        1.141
+      ],
+      "ranges": [
+        [
+          1.23,
+          1.399
+        ],
+        [
+          0.931,
+          1.668
+        ],
+        [
+          1.017,
+          1.474
+        ],
+        [
+          0.682,
+          2.219
+        ]
+      ],
+      "pass": false,
+      "timers": [
+        {
+          "scope": "EXT_disjoint_timer_query_webgl2 around two ticks, including all GL passes; discard disjoint intervals",
+          "capability": {
+            "extension": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 148.016937,
+              "p95": 286.338777,
+              "zeros": 0
+            }
+          ]
+        },
+        {
+          "scope": "EXT_disjoint_timer_query_webgl2 around two ticks, including all GL passes; discard disjoint intervals",
+          "capability": {
+            "extension": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 228.781489,
+              "p95": 314.82913,
+              "zeros": 0
+            }
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:33:29.829Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 1003.505,
+            "setupMs": 1871.237,
+            "firstBatchMs": 156.8,
+            "warmupTotalMs": [
+              153.8,
+              177,
+              229.8,
+              229.8
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                5,
+                7.3,
+                20.9,
+                91.4
+              ],
+              "fence": [
+                175.7,
+                212,
+                265.9,
+                285.7
+              ],
+              "total": [
+                181.5,
+                224.2,
+                281.6,
+                291.8
+              ],
+              "raf": [
+                199.9,
+                233.4,
+                299.9,
+                300.1
+              ],
+              "draws": [
+                273,
+                279,
+                281,
+                281
+              ],
+              "tri": [
+                96573,
+                96657,
+                96661,
+                96661
+              ],
+              "uploads": [
+                145,
+                148,
+                164,
+                203
+              ],
+              "bytes": [
+                19616,
+                20064,
+                22112,
+                1569676
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "174c0826f9a4e5db4e8477171260575e2c6b47a3336f5f17baba02b0b29b0466",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:34:55.840Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 3098.738,
+            "setupMs": 677.614,
+            "firstBatchMs": 256.7,
+            "warmupTotalMs": [
+              245.8,
+              293.8,
+              326.7,
+              326.7
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.4,
+                7.1,
+                27.9,
+                46.5
+              ],
+              "fence": [
+                218.3,
+                303.9,
+                403.5,
+                642
+              ],
+              "total": [
+                223.2,
+                308.7,
+                415.1,
+                647.4
+              ],
+              "raf": [
+                233.3,
+                316.6,
+                416.6,
+                650.1
+              ],
+              "draws": [
+                148,
+                154,
+                154,
+                154
+              ],
+              "tri": [
+                115550,
+                124390,
+                124813,
+                124813
+              ],
+              "uploads": [
+                171,
+                173,
+                186,
+                221
+              ],
+              "bytes": [
+                54720,
+                55488,
+                70864,
+                92564
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                3,
+                3,
+                4,
+                4
+              ]
+            },
+            "framesSha256": "c2d03efeb52da92267b4cbf748c0721930eb315c95c2e62e147e097248455172",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.2297520661157024,
+            1.3768956289027654,
+            1.4740767045454546,
+            2.2186429061000683
+          ]
+        },
+        {
+          "first": "candidate",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:37:35.215Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 954.467,
+            "setupMs": 1977.818,
+            "firstBatchMs": 153.3,
+            "warmupTotalMs": [
+              155.3,
+              235.6,
+              549.8,
+              549.8
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                5.1,
+                18.1,
+                43.4,
+                58.1
+              ],
+              "fence": [
+                159.7,
+                289.8,
+                417.7,
+                651.5
+              ],
+              "total": [
+                165.9,
+                295,
+                423.1,
+                662.4
+              ],
+              "raf": [
+                183.3,
+                316.6,
+                433.3,
+                666.6
+              ],
+              "draws": [
+                273,
+                279,
+                281,
+                281
+              ],
+              "tri": [
+                96573,
+                96657,
+                96661,
+                96661
+              ],
+              "uploads": [
+                145,
+                148,
+                164,
+                203
+              ],
+              "bytes": [
+                19616,
+                20064,
+                22112,
+                1569676
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "bfd6de314f9e12c4f0ca3eb02afbc9c3ff9bbc629a28a187b1257729ff3c2b8e",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:36:31.547Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 3732.132,
+            "setupMs": 648.41,
+            "firstBatchMs": 263.5,
+            "warmupTotalMs": [
+              266,
+              357.3,
+              504.1,
+              504.1
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.3,
+                11.5,
+                35.1,
+                86.4
+              ],
+              "fence": [
+                224.3,
+                481.5,
+                580.5,
+                751.6
+              ],
+              "total": [
+                228.8,
+                492.1,
+                589.7,
+                755.8
+              ],
+              "raf": [
+                233.4,
+                500,
+                616.7,
+                766.6
+              ],
+              "draws": [
+                148,
+                154,
+                154,
+                154
+              ],
+              "tri": [
+                115550,
+                124390,
+                124813,
+                124813
+              ],
+              "uploads": [
+                171,
+                173,
+                186,
+                221
+              ],
+              "bytes": [
+                54720,
+                55488,
+                70864,
+                92564
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                3,
+                3,
+                4,
+                4
+              ]
+            },
+            "framesSha256": "233d41240ec15e10f3105c753c469f1ec9fd82c0b06347bf7d16c4b627631b5e",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.3791440626883664,
+            1.668135593220339,
+            1.393760340345072,
+            1.141002415458937
+          ]
+        },
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:38:39.922Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 2640.226,
+            "setupMs": 311.232,
+            "firstBatchMs": 156,
+            "warmupTotalMs": [
+              155.8,
+              197.8,
+              240.6,
+              240.6
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.9,
+                10.8,
+                36.6,
+                83
+              ],
+              "fence": [
+                158.4,
+                328.1,
+                411,
+                665
+              ],
+              "total": [
+                163.2,
+                337.1,
+                417.6,
+                670.5
+              ],
+              "raf": [
+                166.8,
+                350,
+                433.4,
+                683.3
+              ],
+              "draws": [
+                273,
+                279,
+                281,
+                281
+              ],
+              "tri": [
+                96573,
+                96657,
+                96661,
+                96661
+              ],
+              "uploads": [
+                145,
+                148,
+                164,
+                203
+              ],
+              "bytes": [
+                19616,
+                20064,
+                22112,
+                1569676
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "d64d88240620d543fc0c5a6b6d0f3f5b06b23b2517cfd1819d6209d763dc15a9",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:40:07.614Z",
+            "browser": "160.0.8195.19",
+            "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "openMs": 3454.592,
+            "setupMs": 709.562,
+            "firstBatchMs": 290.3,
+            "warmupTotalMs": [
+              248,
+              284.2,
+              405.7,
+              405.7
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.5,
+                8.6,
+                18.7,
+                27.6
+              ],
+              "fence": [
+                223.6,
+                309.8,
+                419.4,
+                452.5
+              ],
+              "total": [
+                228.3,
+                313.9,
+                424.7,
+                457.2
+              ],
+              "raf": [
+                233.4,
+                333.3,
+                433.3,
+                466.6
+              ],
+              "draws": [
+                148,
+                154,
+                154,
+                154
+              ],
+              "tri": [
+                115550,
+                124390,
+                124813,
+                124813
+              ],
+              "uploads": [
+                171,
+                173,
+                186,
+                221
+              ],
+              "bytes": [
+                54720,
+                55488,
+                70864,
+                92564
+              ],
+              "submits": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "passes": [
+                3,
+                3,
+                4,
+                4
+              ]
+            },
+            "framesSha256": "235ce1acde0c912663a177a12901e9d16e47c585a57a186156d85b7672ebc5fc",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.3988970588235297,
+            0.9311776920795015,
+            1.0170019157088122,
+            0.6818791946308724
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webgpu-economy",
+      "size": {
+        "width": 760,
+        "height": 480
+      },
+      "width": 532,
+      "height": 336,
+      "setupHash": "cadc1d27f66a805699ee7258b8fa0b1fbfc90557d872e165f7140ef304da6551",
+      "stateHash": "98d20dfddffc54785c2834a680f143b911042a1ea3a30c4f17af5e727b1785b6",
+      "bound": 1.25,
+      "medianRatios": [
+        1.485,
+        1.728,
+        2.284,
+        1.662
+      ],
+      "ranges": [
+        [
+          1.438,
+          1.505
+        ],
+        [
+          1.397,
+          2.224
+        ],
+        [
+          1.569,
+          2.455
+        ],
+        [
+          1.611,
+          3.135
+        ]
+      ],
+      "pass": false,
+      "timers": [
+        {
+          "scope": "individually timed render passes only; no summed overlapping intervals; microsecond precision may quantize short passes",
+          "capability": {
+            "adapterHasTimer": true,
+            "enabled": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 77.529177,
+              "p95": 147.33148,
+              "zeros": 0
+            },
+            {
+              "index": 1,
+              "median": 2.305445,
+              "p95": 7.878843,
+              "zeros": 0
+            }
+          ]
+        },
+        {
+          "scope": "individually timed render passes only; no summed overlapping intervals; microsecond precision may quantize short passes",
+          "capability": {
+            "adapterHasTimer": true,
+            "enabled": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 87.006148,
+              "p95": 222.930021,
+              "zeros": 0
+            },
+            {
+              "index": 1,
+              "median": 3.961213,
+              "p95": 11.302123,
+              "zeros": 0
+            },
+            {
+              "index": 2,
+              "median": 2.343622,
+              "p95": 9.979245,
+              "zeros": 0
+            }
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:40:36.011Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 3265.447,
+            "setupMs": 326.171,
+            "firstBatchMs": 78.7,
+            "warmupTotalMs": [
+              61.3,
+              78.7,
+              106.7,
+              106.7
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.1,
+                9.8,
+                33.6,
+                83.8
+              ],
+              "fence": [
+                64.1,
+                110.7,
+                166.7,
+                181.2
+              ],
+              "total": [
+                68.7,
+                124.4,
+                172.8,
+                186.3
+              ],
+              "raf": [
+                66.7,
+                133.3,
+                183.3,
+                183.3
+              ],
+              "draws": [
+                270,
+                275,
+                276,
+                276
+              ],
+              "tri": [
+                38587,
+                38669,
+                38671,
+                38671
+              ],
+              "uploads": [
+                141,
+                143,
+                158,
+                177
+              ],
+              "bytes": [
+                17024,
+                17296,
+                19168,
+                20944
+              ],
+              "submits": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "63c02b0143133277dc93874e0c1209606ce38525a1bc5da9045fde0c4591b401",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:41:22.308Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 8169.626,
+            "setupMs": 2090.123,
+            "firstBatchMs": 110.1,
+            "warmupTotalMs": [
+              95.9,
+              140.9,
+              164.4,
+              164.4
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.1,
+                8.5,
+                20.2,
+                39.1
+              ],
+              "fence": [
+                97,
+                164.3,
+                264.1,
+                300.1
+              ],
+              "total": [
+                102,
+                173.8,
+                271.2,
+                309.6
+              ],
+              "raf": [
+                100,
+                166.7,
+                300,
+                316.7
+              ],
+              "draws": [
+                148,
+                152,
+                154,
+                154
+              ],
+              "tri": [
+                53031,
+                56721,
+                57229,
+                57313
+              ],
+              "uploads": [
+                171,
+                173,
+                178,
+                207
+              ],
+              "bytes": [
+                48256,
+                48816,
+                50272,
+                58464
+              ],
+              "submits": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "37914f5df574733707a07749d0eb89fb4eefad543deb177a6f828a7ee5640497",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.48471615720524,
+            1.3971061093247588,
+            1.5694444444444442,
+            1.6618357487922706
+          ]
+        },
+        {
+          "first": "candidate",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:42:34.403Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 3364.707,
+            "setupMs": 279.238,
+            "firstBatchMs": 86.6,
+            "warmupTotalMs": [
+              67,
+              196.6,
+              215.8,
+              215.8
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                3.4,
+                6.6,
+                13.9,
+                42.5
+              ],
+              "fence": [
+                62.8,
+                80.8,
+                112.4,
+                134
+              ],
+              "total": [
+                66.4,
+                87.5,
+                116.5,
+                138.2
+              ],
+              "raf": [
+                66.7,
+                100,
+                116.7,
+                150
+              ],
+              "draws": [
+                270,
+                275,
+                276,
+                276
+              ],
+              "tri": [
+                38587,
+                38669,
+                38671,
+                38671
+              ],
+              "uploads": [
+                141,
+                143,
+                158,
+                177
+              ],
+              "bytes": [
+                17024,
+                17296,
+                19168,
+                20944
+              ],
+              "submits": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "f70292d1e1d9a93e621ac362aeb1c5ce45b58fbf6c3839799c6f5d94d34215fd",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:42:06.864Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 6813.709,
+            "setupMs": 2094.587,
+            "firstBatchMs": 111.1,
+            "warmupTotalMs": [
+              95.4,
+              122.3,
+              182,
+              182
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.4,
+                9.5,
+                18.7,
+                42
+              ],
+              "fence": [
+                95,
+                190.7,
+                281.8,
+                428.1
+              ],
+              "total": [
+                99.9,
+                194.6,
+                286,
+                433.3
+              ],
+              "raf": [
+                100,
+                200,
+                283.3,
+                433.4
+              ],
+              "draws": [
+                148,
+                152,
+                154,
+                154
+              ],
+              "tri": [
+                53031,
+                56721,
+                57229,
+                57313
+              ],
+              "uploads": [
+                171,
+                173,
+                178,
+                207
+              ],
+              "bytes": [
+                48256,
+                48816,
+                50272,
+                58464
+              ],
+              "submits": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "f0a6b21eb3501b55346fb75b6b40b27995e043ce58c1637da06afec9a18894d7",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.5045180722891567,
+            2.2239999999999998,
+            2.4549356223175964,
+            3.1353111432706227
+          ]
+        },
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:43:00.007Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 2753.002,
+            "setupMs": 313.231,
+            "firstBatchMs": 67.6,
+            "warmupTotalMs": [
+              61.3,
+              69.9,
+              77.1,
+              77.1
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                3.6,
+                6.4,
+                9.2,
+                45.6
+              ],
+              "fence": [
+                64.9,
+                78.6,
+                97,
+                171.6
+              ],
+              "total": [
+                68.5,
+                85.7,
+                102.6,
+                181.3
+              ],
+              "raf": [
+                66.7,
+                83.5,
+                116.7,
+                183.2
+              ],
+              "draws": [
+                270,
+                275,
+                276,
+                276
+              ],
+              "tri": [
+                38587,
+                38669,
+                38671,
+                38671
+              ],
+              "uploads": [
+                141,
+                143,
+                158,
+                177
+              ],
+              "bytes": [
+                17024,
+                17296,
+                19168,
+                20944
+              ],
+              "submits": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "8e0a0bda10975eb2376a9cd3c9b3ad202a84b902401287cf21566a1f8b1468b4",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:43:43.816Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 7257.173,
+            "setupMs": 2074.877,
+            "firstBatchMs": 97.4,
+            "warmupTotalMs": [
+              96.9,
+              181.3,
+              205,
+              205
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.3,
+                7.9,
+                16.7,
+                21
+              ],
+              "fence": [
+                93.3,
+                141.8,
+                230.5,
+                287.1
+              ],
+              "total": [
+                98.5,
+                148.1,
+                234.3,
+                292
+              ],
+              "raf": [
+                100,
+                150.1,
+                233.3,
+                299.9
+              ],
+              "draws": [
+                148,
+                152,
+                154,
+                154
+              ],
+              "tri": [
+                53031,
+                56721,
+                57229,
+                57313
+              ],
+              "uploads": [
+                171,
+                173,
+                178,
+                207
+              ],
+              "bytes": [
+                48256,
+                48816,
+                50272,
+                58464
+              ],
+              "submits": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "3e024befe4ceec053dbe3e143a1965b08ca3a497b6875b1e83912a694cda6403",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.437956204379562,
+            1.7281213535589264,
+            2.283625730994152,
+            1.6105901820187534
+          ]
+        }
+      ]
+    },
+    {
+      "id": "webgpu-balanced",
+      "size": {
+        "width": 760,
+        "height": 480
+      },
+      "width": 760,
+      "height": 480,
+      "setupHash": "cadc1d27f66a805699ee7258b8fa0b1fbfc90557d872e165f7140ef304da6551",
+      "stateHash": "98d20dfddffc54785c2834a680f143b911042a1ea3a30c4f17af5e727b1785b6",
+      "bound": 1.35,
+      "medianRatios": [
+        1.389,
+        1.526,
+        1.322,
+        1.393
+      ],
+      "ranges": [
+        [
+          1.383,
+          1.445
+        ],
+        [
+          1.267,
+          1.708
+        ],
+        [
+          1.286,
+          1.423
+        ],
+        [
+          1.273,
+          1.426
+        ]
+      ],
+      "pass": false,
+      "timers": [
+        {
+          "scope": "individually timed render passes only; no summed overlapping intervals; microsecond precision may quantize short passes",
+          "capability": {
+            "adapterHasTimer": true,
+            "enabled": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 222.796268,
+              "p95": 348.514335,
+              "zeros": 0
+            },
+            {
+              "index": 1,
+              "median": 5.607927,
+              "p95": 19.487558,
+              "zeros": 0
+            }
+          ]
+        },
+        {
+          "scope": "individually timed render passes only; no summed overlapping intervals; microsecond precision may quantize short passes",
+          "capability": {
+            "adapterHasTimer": true,
+            "enabled": true
+          },
+          "admitted": 48,
+          "rejected": 0,
+          "msByPass": [
+            {
+              "index": 0,
+              "median": 402.840693,
+              "p95": 840.245742,
+              "zeros": 0
+            },
+            {
+              "index": 1,
+              "median": 9.954867,
+              "p95": 25.09319,
+              "zeros": 0
+            },
+            {
+              "index": 2,
+              "median": 6.307376,
+              "p95": 21.805594,
+              "zeros": 0
+            }
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:44:37.022Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 2800.277,
+            "setupMs": 285.682,
+            "firstBatchMs": 144.3,
+            "warmupTotalMs": [
+              147.6,
+              170.3,
+              232.7,
+              232.7
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                5,
+                7,
+                8.6,
+                67.4
+              ],
+              "fence": [
+                148,
+                181.8,
+                255.1,
+                395.6
+              ],
+              "total": [
+                153.1,
+                190.9,
+                259.8,
+                399.1
+              ],
+              "raf": [
+                150,
+                199.9,
+                266.6,
+                400
+              ],
+              "draws": [
+                273,
+                279,
+                281,
+                281
+              ],
+              "tri": [
+                96573,
+                96657,
+                96661,
+                96661
+              ],
+              "uploads": [
+                145,
+                148,
+                164,
+                183
+              ],
+              "bytes": [
+                17664,
+                18096,
+                20128,
+                21904
+              ],
+              "submits": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "3aaa0569a9c5131ad89c7c358a013799e7e5d6c51db92432ea85019cdc071523",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:45:59.808Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 7628.523,
+            "setupMs": 2262.633,
+            "firstBatchMs": 233.2,
+            "warmupTotalMs": [
+              238.4,
+              284.9,
+              323.5,
+              323.5
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.8,
+                7.8,
+                12,
+                22.7
+              ],
+              "fence": [
+                215.7,
+                286.7,
+                329.5,
+                565.4
+              ],
+              "total": [
+                221.2,
+                291.3,
+                334.2,
+                569.1
+              ],
+              "raf": [
+                216.7,
+                299.9,
+                350,
+                566.7
+              ],
+              "draws": [
+                148,
+                154,
+                154,
+                154
+              ],
+              "tri": [
+                115550,
+                124390,
+                124813,
+                124813
+              ],
+              "uploads": [
+                171,
+                173,
+                178,
+                212
+              ],
+              "bytes": [
+                53056,
+                53632,
+                55296,
+                65072
+              ],
+              "submits": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "d2ac8df2e1f572ec7d04d152e3a453a69c30cba5837d9580395942ab31e11a47",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.4448073154800785,
+            1.5259298061812467,
+            1.2863741339491916,
+            1.4259584064144324
+          ]
+        },
+        {
+          "first": "candidate",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:48:25.703Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 3025.999,
+            "setupMs": 366.264,
+            "firstBatchMs": 539.6,
+            "warmupTotalMs": [
+              149.8,
+              170.7,
+              539.6,
+              539.6
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                5.3,
+                7.8,
+                15.1,
+                52.8
+              ],
+              "fence": [
+                152.1,
+                237,
+                348.9,
+                571.3
+              ],
+              "total": [
+                157.5,
+                242.9,
+                378.1,
+                577.8
+              ],
+              "raf": [
+                166.6,
+                250.1,
+                383.2,
+                583.4
+              ],
+              "draws": [
+                273,
+                279,
+                281,
+                281
+              ],
+              "tri": [
+                96573,
+                96657,
+                96661,
+                96661
+              ],
+              "uploads": [
+                145,
+                148,
+                164,
+                183
+              ],
+              "bytes": [
+                17664,
+                18096,
+                20128,
+                21904
+              ],
+              "submits": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "89ae72caf0c41c07e32afa7ef5f9d3d566dfde8e1edff5271d4d6c682039a21e",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:47:28.080Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 7595.988,
+            "setupMs": 2389.56,
+            "firstBatchMs": 255.5,
+            "warmupTotalMs": [
+              245.6,
+              275.7,
+              299.6,
+              299.6
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                5.1,
+                7.6,
+                11.7,
+                14.6
+              ],
+              "fence": [
+                214.5,
+                410.3,
+                524.7,
+                798.8
+              ],
+              "total": [
+                218.7,
+                414.8,
+                537.9,
+                805
+              ],
+              "raf": [
+                216.7,
+                416.7,
+                549.9,
+                800
+              ],
+              "draws": [
+                148,
+                154,
+                154,
+                154
+              ],
+              "tri": [
+                115550,
+                124390,
+                124813,
+                124813
+              ],
+              "uploads": [
+                171,
+                173,
+                178,
+                212
+              ],
+              "bytes": [
+                53056,
+                53632,
+                55296,
+                65072
+              ],
+              "submits": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "c790ef4e53921c3748e645fe810eae5f58d11cea3cab45e621e34d4539397c2f",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.3885714285714286,
+            1.7076986414162207,
+            1.4226395133562548,
+            1.3932156455520943
+          ]
+        },
+        {
+          "first": "before",
+          "before": {
+            "commit": "b336c3c29a5201a614a36c88eec559d709f44657",
+            "utc": "2026-12-14T02:49:22.511Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 2738.291,
+            "setupMs": 425.9,
+            "firstBatchMs": 142.8,
+            "warmupTotalMs": [
+              149.5,
+              184.1,
+              238.9,
+              238.9
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                5.2,
+                9.1,
+                22.2,
+                55.3
+              ],
+              "fence": [
+                150.6,
+                255.6,
+                365,
+                496.7
+              ],
+              "total": [
+                156.5,
+                260.2,
+                370.1,
+                501.5
+              ],
+              "raf": [
+                166.6,
+                266.6,
+                383.4,
+                500
+              ],
+              "draws": [
+                273,
+                279,
+                281,
+                281
+              ],
+              "tri": [
+                96573,
+                96657,
+                96661,
+                96661
+              ],
+              "uploads": [
+                145,
+                148,
+                164,
+                183
+              ],
+              "bytes": [
+                17664,
+                18096,
+                20128,
+                21904
+              ],
+              "submits": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "passes": [
+                2,
+                2,
+                2,
+                2
+              ]
+            },
+            "framesSha256": "1caa57625778c816ed605d09b278a9458d097430dc7566160c4385baf916aa6c",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "candidate": {
+            "commit": "06115b3b4077ad90423e6aed31e50a080c3f9ec7",
+            "utc": "2026-12-14T02:50:49.840Z",
+            "browser": "160.0.8195.19",
+            "adapter": "google swiftshader",
+            "openMs": 7091.727,
+            "setupMs": 2768.475,
+            "firstBatchMs": 287.8,
+            "warmupTotalMs": [
+              255.3,
+              557.5,
+              602.8,
+              602.8
+            ],
+            "warm": 60,
+            "count": 240,
+            "samples": {
+              "cpu": [
+                4.6,
+                6.7,
+                8.8,
+                12.2
+              ],
+              "fence": [
+                211.2,
+                326.3,
+                484.6,
+                634
+              ],
+              "total": [
+                216.5,
+                329.8,
+                489.2,
+                638.3
+              ],
+              "raf": [
+                216.7,
+                333.4,
+                483.3,
+                633.3
+              ],
+              "draws": [
+                148,
+                154,
+                154,
+                154
+              ],
+              "tri": [
+                115550,
+                124390,
+                124813,
+                124813
+              ],
+              "uploads": [
+                171,
+                173,
+                178,
+                212
+              ],
+              "bytes": [
+                53056,
+                53632,
+                55296,
+                65072
+              ],
+              "submits": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "passes": [
+                3,
+                3,
+                3,
+                3
+              ]
+            },
+            "framesSha256": "e2fafd1dbefa0199126236d7a7811b551dcf58265522c069f3b7931c140644bd",
+            "over1_5x60": 240,
+            "over1_5x120": 240
+          },
+          "ratios": [
+            1.3833865814696487,
+            1.267486548808609,
+            1.3218049175898405,
+            1.2727816550348952
+          ]
+        }
+      ]
+    }
+  ]
+}

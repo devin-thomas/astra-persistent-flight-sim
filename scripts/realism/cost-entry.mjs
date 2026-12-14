@@ -22,6 +22,12 @@ window.launch = async (backend, { aa = 'msaa', quality = 'balanced', basic = fal
   const { scene, camera } = view
   view.draw(false, 0, true)
   const basicMat = new T.MeshBasicMaterial({ color: '#7b898f' })
+  const skymat = new T.MeshBasicMaterial({
+    color: '#bfdbf4',
+    side: T.BackSide,
+    fog: false,
+    depthWrite: false,
+  })
   const cloud = view.environment.group.children.filter((c) => c.isMesh)
   const shadow = view.environment.key
   const spatial = (scene, camera) => {
@@ -69,6 +75,15 @@ window.launch = async (backend, { aa = 'msaa', quality = 'balanced', basic = fal
         o[k] = b
       })
     }
+    // Freeze only the directional depth submission. The same fixed
+    // frame still samples its original depth map, so receiver work stays.
+    // 'shadow' is the separate no-depth/no-sampling control.
+    if (mode === 'freeze') {
+      set(shadow.shadow, 'autoUpdate', false)
+      set(shadow.shadow, 'needsUpdate', false)
+    }
+    if (mode === 'atmosphere') set(scene, 'fogNode', null)
+    if (mode === 'bulksky') set(view.environment.sky, 'material', skymat)
     if (mode === 'shadow') set(shadow, 'castShadow', false)
     if (mode === 'air') for (const x of cloud) set(x, 'visible', false)
     if (mode === 'plane') set(view.plane.body, 'visible', false)
@@ -78,8 +93,8 @@ window.launch = async (backend, { aa = 'msaa', quality = 'balanced', basic = fal
     scene.traverse((o) => {
       if (!o.isMesh) return
       if (mode === 'trees' && o.userData.sharedCrown) set(o, 'visible', false)
-      if (mode === 'sea' && o.name === 'water') set(o, 'material', basicMat)
-      if (mode === 'rock' && o.name === 'ground') set(o, 'material', basicMat)
+      if ((mode === 'sea' || mode === 'surfaces') && o.name === 'water') set(o, 'material', basicMat)
+      if ((mode === 'rock' || mode === 'surfaces') && o.name === 'ground') set(o, 'material', basicMat)
     })
     const rows = []
     for (let i = 0; i < 3 + n; i++) {
@@ -95,11 +110,20 @@ window.launch = async (backend, { aa = 'msaa', quality = 'balanced', basic = fal
           calls: stats.calls,
           tri: stats.triangles,
           passes: stats.passes,
+          bytes: stats.bytes,
+          submits: stats.submits,
         })
     }
     const output = outputCost(g),
       memory = { ...r.info.memory }
-    const image = mode === 'full' ? g.canvas.toDataURL('image/png').split(',')[1] : null
+    // Never inspect an expired default framebuffer. This additional
+    // untimed draw and synchronous read run outside the sample window.
+    let image = null
+    if (mode === 'full' || mode === 'full-repeat' || mode === 'freeze') {
+      render()
+      image = g.canvas.toDataURL('image/png').split(',')[1]
+      await finish()
+    }
     for (const restore of undo) restore()
     return { mode, rows, output, memory, losses, image }
   }
@@ -107,6 +131,7 @@ window.launch = async (backend, { aa = 'msaa', quality = 'balanced', basic = fal
     timings,
     dispose: async () => {
       post?.dispose()
+      skymat.dispose()
       basicMat.dispose()
       view.release()
       flight.release()

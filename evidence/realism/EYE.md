@@ -24,3 +24,12 @@ A second reviewer scored the anonymous frames without settings or label mappings
 - A 60 fps file proves the sampling cadence, not live delivery. Frame intervals, GPU times and display scanout are different quantities.
 - No sky dome, shallow-water tint or weather illustration is live imagery. No new external source is needed to fly.
 - Small differences at the brightest reflections, left wingtip and distant threshold still deserve a check on the intended display. This is a rendering review, not approval to publish.
+
+## Summit: the skyline rejection
+
+The LOW sheet compared A (AIR), B (the original game) and C (a smaller light footprint **and** a cheaper aerial term). Both graphics builds kept the wing sheen, stripe, glass, local tyre shade, painted threshold and Halo’s duct separation. C failed in the far field. A pale wedge cut into the upper right of the coast at tick 242 and into the hill profile at takeoff. The same problem covered a much wider part of the distant shoreline at the threshold.
+
+Restore the distance-dependent scattering color while leaving the smaller depth map in place. On the reshuffled PASS comparison, A (the rejected trial) scored 0/0/0 for the three distant contours; B (Summit) and C (AIR) both scored 2/2/2. The reviewer could not separate B and C reliably at these six positions. This observation does not rule out shadow loss outside the smaller footprint or at different angles.
+
+- Scattering-only patch: [a39309a](https://github.com/devin-thomas/astra-persistent-flight-sim/commit/a39309aac4afd53d272a8417fb7776e4a5ee6d48). Source parent: [rejected trial](https://github.com/devin-thomas/astra-persistent-flight-sim/commit/1d1b9810b8baa600ad3c8c6bfbd51ea746ee3838).
+- Matched crops: WebGL2 Balanced, 1280 × 720. For prop 242, use x/y/w/h 748/0/530/224. For hop 1855, 560/0/710/181. For threshold 0, 620/0/620/224.
