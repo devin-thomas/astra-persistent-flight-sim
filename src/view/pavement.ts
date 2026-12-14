@@ -10,9 +10,9 @@ import type { Archetype } from '../engine/aircraft.ts'
 export function stripeAt(width: number, length: number, x: number, z: number) {
   const edge = width * 0.5 - Math.abs(x)
   const t = length * 0.5 - Math.abs(z)
-  const dash = Math.min(1, width * 0.025)
+  const dash = Math.min(1.52, width * 0.031)
   if (t < 0 || edge < 0) return false
-  if (t > 2 && edge < 1.28 && edge > 0.58) return true
+  if (t > 2 && edge < 1.78 && edge > 0.51) return true
   if (t < 12) return false
   if (t <= 39) {
     const slot = Math.abs(x) / (width * 0.096)
@@ -53,7 +53,7 @@ function surface(config: WorldDefinition, low: boolean) {
       const track = (Math.abs(x) - width * 0.052) / Math.max(1.3, width * 0.055)
       const tyre = brake * Math.exp(-track * track) * (0.37 + wear[i] * 0.88) * 31
       const level =
-        (marked ? 224 : 88) +
+        (marked ? 241 : 84) +
         rng() * 14 -
         7 -
         joint -

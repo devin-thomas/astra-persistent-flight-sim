@@ -113,7 +113,7 @@ export class View {
       const az = -0.72 + Math.sin(time * 0.16) * 0.063 - s.heading
       const distance =
         (innerHeight < 560 && !narrow ? 1.22 : 1) *
-        (wide ? 1.4 : 1) *
+        (wide ? (narrow ? 1.63 : 1.4) : 1) *
         (narrow ? 13.6 / aspect : 14.8 / Math.min(1, aspect * 0.69))
       camera.fov = 42
       camera.position
@@ -166,6 +166,7 @@ export class View {
       this.ring.position.copy(target)
       this.ring.rotation.y = -s.heading
     }
+    this.terrain.vegetationTime.value = reducedMotion ? 0 : time
     this.environment.animate(camera, time, storm, p, s.agl)
     this.g.renderer.render(this.scene, camera)
   }

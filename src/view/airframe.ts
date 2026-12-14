@@ -1,5 +1,5 @@
 import * as T from 'three/webgpu'
-import { dot, normalWorld, positionWorldDirection } from 'three/tsl'
+import { dot, normalWorld, positionWorld, cameraPosition, normalize } from 'three/tsl'
 import type { Aircraft } from '../engine/aircraft.ts'
 import { smooth } from '../engine/random.ts'
 import { piece, brace, arc, block, oval, weld, type XYZ } from './assembly.ts'
@@ -12,7 +12,7 @@ import type { State } from '../engine/sim.ts'
 type Station = [number, number, number, number]
 const metal = '#a6b1b5',
   seal = '#181e25',
-  seat = '#3b4650'
+  seat = '#a78565'
 
 // Axial, radial, vertical, centre height. Sections stay monotone in Z;
 // the tangent spline varies only the radii and waterline.
@@ -116,16 +116,21 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
     [cabin + length, cw * 0.26, 0.02, base * 0.921],
   ]
   const glass = new T.MeshStandardNodeMaterial({
-    color: '#5b8396',
+    color: '#95bdcd',
     roughness: 0.095,
-    metalness: 0.34,
+    metalness: 0.16,
     transparent: true,
     side: T.FrontSide,
     depthWrite: false,
   })
   glass.name = 'curved acrylic'
-  glass.envMapIntensity = 2.12
-  glass.opacityNode = dot(normalWorld, positionWorldDirection).abs().oneMinus().pow(3).mul(0.65).add(0.354)
+  glass.envMapIntensity = 2.62
+  glass.opacityNode = dot(normalWorld, normalize(cameraPosition.sub(positionWorld)))
+    .abs()
+    .oneMinus()
+    .pow(3)
+    .mul(0.731)
+    .add(0.203)
   const canopy = new T.Mesh(shell(glassRings, true), glass)
   canopy.renderOrder = 12
   p.add(canopy)
@@ -139,13 +144,43 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
     [0, base + high * 0.438, cabin + 0.21 * length],
     [cw * 0.89, high * 0.603, 0.143],
   ).rotation.x = 0.148
-  oval(p, seal, 'seal', [0, base + high * 0.777, cabin + length * 0.249], [cw * 0.335, high * 0.128, 0.112])
+  oval(
+    p,
+    '#725847',
+    'cockpit',
+    [0, base + high * 0.777, cabin + length * 0.249],
+    [cw * 0.335, high * 0.128, 0.112],
+  )
+  // Light upholstery and shoulder belts reveal the depth behind the
+  // Fresnel surface. A coaming masks the join to the painted nose.
+  oval(
+    p,
+    '#323d45',
+    'cockpit',
+    [0, base + high * 0.286, cabin - length * 0.488],
+    [cw * 0.72, high * 0.176, length * 0.151],
+  )
   for (const side of [-1, 1]) {
+    brace(
+      p,
+      '#e2d4bd',
+      'cockpit',
+      [side * cw * 0.21, base + high * 0.766, cabin + length * 0.224],
+      [side * cw * 0.369, base + high * 0.374, cabin + length * 0.09],
+      0.026,
+    )
+    block(
+      p,
+      '#9c7855',
+      'cockpit',
+      [side * cw * 0.361, base + high * 0.4, cabin + length * 0.19],
+      [cw * 0.094, high * 0.49, 0.132],
+    )
     const line = glassRings.map(([z, r, , y]): XYZ => [side * r, y + 0.028, z])
     arc(p, seal, 'seal', line, 0.034)
     brace(
       p,
-      '#a59b84',
+      '#ddd3bd',
       'cockpit',
       [side * cw * 0.18, base + high * 0.74, cabin + 0.2 * length],
       [side * cw * 0.305, base + high * 0.2, cabin + 0.085 * length],
@@ -159,7 +194,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft) 
       y + h * Math.sin((Math.PI * i) / 18),
       z,
     ])
-    arc(p, navy, 'seal', arch, k === 4 ? 0.033 : 0.022)
+    arc(p, navy, 'seal', arch, k === 4 ? 0.031 : 0.019)
     if (k === 4)
       arc(
         p,
@@ -260,13 +295,17 @@ function rotor(p: T.Group, a: Aircraft) {
   }
   return (time: number, throttle: number) => {
     const blur = smooth(0.055, 0.48, throttle)
-    fan.rotation.z = time * 47.4
+    // Absolute tick phase avoids jumps after seeking or rebuilding. At
+    // speed the shutter lobe takes over instead of aliased frame-to-frame
+    // blades. Returning to idle restores the actual curved blades.
+    fan.rotation.z = time * 19.273
+    fan.visible = blur < 0.997
     if (map) {
       disk.visible = blur > 0.01
       disk.material.opacity = blur
-      disk.rotation.z = time * 7.3
+      disk.rotation.z = time * 3.83
       for (const b of blades) {
-        b.material.opacity = 1 - blur * 0.93
+        b.material.opacity = 1 - blur
         b.castShadow = blur < 0.4
       }
     }

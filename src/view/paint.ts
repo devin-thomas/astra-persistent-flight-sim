@@ -52,8 +52,18 @@ export function paintSkin(a: Aircraft, small = false) {
     c.moveTo(x, y)
     c.lineTo(x + width, y + height)
     c.strokeStyle = 'rgba(34,41,44,.57)'
-    c.lineWidth = 0.8
+    c.lineWidth = 1.13
     c.stroke()
+    // A narrow paint lip beside the recess, prefiltered with the decal.
+    c.save()
+    c.translate(height ? 1.24 : 0, width ? 1.24 : 0)
+    c.beginPath()
+    c.moveTo(x, y)
+    c.lineTo(x + width, y + height)
+    c.lineWidth = 0.82
+    c.strokeStyle = 'rgba(250,251,250,.57)'
+    c.stroke()
+    c.restore()
     if (!rivets) return
     const n = Math.floor(Math.hypot(width, height) / 7)
     c.fillStyle = 'rgba(21,31,39,.52)'
@@ -215,16 +225,16 @@ export function bladeDisk() {
       g.addColorStop(t, 'rgba(17,20,26,' + a + ')')
     c.fillStyle = g
     c.fillRect(-128, -128, 256, 256)
-    for (let k = 0; k < 3; k++) {
-      c.rotate((Math.PI * 2) / 3)
-      for (let i = 0; i < 34; i++) {
-        c.beginPath()
-        c.moveTo(0, 0)
-        c.arc(0, 0, 125, -i * 0.028, -i * 0.028 + 0.029)
-        c.closePath()
-        c.fillStyle = 'rgba(34,39,43,' + 0.18 * (1 - i / 34) + ')'
-        c.fill()
-      }
+    // Smooth angular shutter weighting. There are no solid wedges laid
+    // over a second set of opaque blades.
+    for (let i = 0; i < 256; i++) {
+      const a = (i * Math.PI * 2) / 256
+      c.beginPath()
+      c.moveTo(0, 0)
+      c.arc(0, 0, 124, a, a + (Math.PI * 2) / 256 + 0.002)
+      c.closePath()
+      c.fillStyle = 'rgba(34,39,43,' + (0.012 + 0.039 * (1 + Math.sin(3 * a))) + ')'
+      c.fill()
     }
   })
 }

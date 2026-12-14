@@ -84,6 +84,7 @@ export async function graphics(recover: (reason: string) => void, forceGL = fals
 export function release(root: T.Object3D) {
   const resources = new Set<{ dispose: () => void }>()
   root.traverse((o) => {
+    for (const t of o.userData.ownedResources ?? []) resources.add(t)
     for (const t of o.userData.ownedTextures ?? []) if (t instanceof T.Texture) resources.add(t)
     if (o instanceof T.DirectionalLight) resources.add(o.shadow)
     if ('geometry' in o && o.geometry instanceof T.BufferGeometry) resources.add(o.geometry)

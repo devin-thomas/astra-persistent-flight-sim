@@ -137,6 +137,7 @@ export function airfoil(
     const texture = vertical ? skin.fin : skin.wing
     const obj = piece(parent, g, texture ? '#ffffff' : a.accent, 'skin')
     obj.material.map = texture
+    obj.material.roughness = glider ? 0.342 : 0.376
     obj.material.side = T.DoubleSide
     if (moving) {
       const hinge = new T.Group()
