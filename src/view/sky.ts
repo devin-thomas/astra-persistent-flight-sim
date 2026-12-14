@@ -1,6 +1,7 @@
 import * as T from 'three/webgpu'
 import {
   Fn,
+  varying,
   add,
   cameraPosition,
   dot,
@@ -19,7 +20,7 @@ import {
   vec3,
 } from 'three/tsl'
 import { skyState } from './optics.ts'
-import { fieldTexture } from './grain.ts'
+import { fieldTexture, coverTexture } from './grain.ts'
 import type { World } from '../engine/world.ts'
 
 // A single lighting rig in the game's east/up/south frame. All directional
@@ -38,7 +39,8 @@ export function lightRig(world: World, economy = false) {
     clock = uniform(0)
   const density = uniform(state.extinction),
     end = uniform(13800)
-  const field = fieldTexture()
+  const field = fieldTexture(),
+    cover = coverTexture()
   const ray = normalize(positionWorld.sub(cameraPosition))
   const airDirection = (d: T.Node<'vec3'>) => {
     const facing = dot(d, sun).max(0)
@@ -77,8 +79,8 @@ export function lightRig(world: World, economy = false) {
     const reach = dh.abs().div(angle.max(0.01)).min(60000)
     const xz = cameraPosition.xz.add(origin).add(ray.xz.mul(reach)).sub(drift)
     const f = cloudField(xz)
-    const opacity = smoothstep(0.474, 0.585, f)
-      .mul(smoothstep(0.004, 0.18, angle))
+    const opacity = smoothstep(0.499, 0.671, f)
+      .mul(smoothstep(0.03, 0.295, angle))
       .mul(reach.div(26500).negate().exp())
     const edge = smoothstep(0.47, 0.62, f)
     const shade = cloudField(xz.add(sun.xz.mul(140)))
@@ -94,8 +96,8 @@ export function lightRig(world: World, economy = false) {
   const high = cloudRay(440),
     low = cloudRay(0)
   const skyBody = skyColour.add(sunColour)
-  const masses = economy ? skyBody : mix(skyBody, high.cloud, high.opacity.mul(0.76))
-  const skyOutput = mix(masses, low.cloud, low.opacity.mul(setting))
+  const masses = economy ? skyBody : mix(skyBody, high.cloud, high.opacity.mul(0.53))
+  const skyOutput = mix(masses, low.cloud, low.opacity.mul(setting).mul(0.76))
   // Analytic roughness-filtered hemisphere probe. The sky-only lobe is
   // deliberately dimmer than the visible source. No second solar hotspot.
   const probe = Fn((builder) => {
@@ -126,7 +128,12 @@ export function lightRig(world: World, economy = false) {
   const optical = distance.mul(density).mul(cameraPosition.y.div(-1760).exp()).mul(ratio)
   const throughput = exp(optical.negate())
   const visibility = throughput.mul(smoothstep(end.mul(0.72), end, distance).oneMinus())
-  const haze = fog(airDirection(ray), visibility.oneMinus())
+  // Interpolate the smooth air integral, not a screen-wide post effect.
+  // The sun itself is a separate, unfiltered background term.
+  const haze = fog(
+    varying(mix(airDirection(ray), skyColour, smoothstep(2200, end, distance))),
+    varying(visibility.oneMinus()),
+  )
   const cloudShade = (p: T.Node<'vec3'>) => {
     const path = cloudBase.sub(p.y).max(0).div(sun.y.max(0.09))
     const here = p.xz.add(origin).add(sun.xz.mul(path)).sub(drift)
@@ -141,6 +148,7 @@ export function lightRig(world: World, economy = false) {
     haze,
     skyOutput,
     field,
+    cover,
     atmosphere,
     keyColor,
     storm,

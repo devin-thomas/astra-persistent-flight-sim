@@ -1,4 +1,5 @@
 import { bodyDatum } from './optics.ts'
+import { tyreContact } from './pavement.ts'
 import * as T from 'three/webgpu'
 import { type Graphics, release } from './render.ts'
 import { aircraftModel, mesh, box } from './model.ts'
@@ -23,6 +24,7 @@ export type CameraPose = { azimuth: number; elevation: number; distance: number;
 export class View {
   scene = new T.Scene()
   camera = new T.PerspectiveCamera(53, innerWidth / innerHeight, 0.18, 32000)
+  contact: ReturnType<typeof tyreContact>
   plane: ReturnType<typeof aircraftModel>
   world = new T.Group()
   field: T.Group
@@ -44,7 +46,9 @@ export class View {
     this.environment = air(w, density)
     this.scene.fogNode = this.environment.rig.haze
     this.scene.environmentNode = this.environment.rig.probe
-    this.field = airfield(w)
+    this.field = airfield(w, density.resolution < 100)
+    this.contact = tyreContact(flight.aircraft.id)
+    this.scene.add(this.contact.group)
     this.plane = aircraftModel(flight.aircraft, density.resolution < 100)
     this.terrain = landscape(w, density, this.environment.rig)
     this.scene.add(this.environment.group, this.world, this.plane.body, this.terrain.group, this.camera)
@@ -94,6 +98,7 @@ export class View {
     this.world.position.set(-w.origin.x, 0, -w.origin.z)
     const time = menu ? (reducedMotion ? 0 : elapsed) : s.tick / HZ
     const bank = menu ? -0.395 + Math.sin(time * 0.38) * 0.061 : s.bank
+    this.contact.update(p.x, p.z, s.y - s.agl, s.heading, s.agl)
     plane.body.position.copy(p)
     plane.body.rotation.set(menu ? 0.035 : s.pitch, -s.heading, -bank, 'YXZ')
     plane.animate(time, s.controls.throttle, s.agl, s)

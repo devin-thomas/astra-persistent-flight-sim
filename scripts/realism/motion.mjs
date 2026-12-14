@@ -1,0 +1,198 @@
+// Same shot manifest, clock, backend check, origin and fixture isolation as
+// capture.mjs. Each film frame advances exactly two ticks. No seek interpolation.
+import { run, out } from '../runner.mjs'
+import { open, digest } from './harness.mjs'
+import { shots, inspections, viewport, version } from './shots.mjs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import assert from 'node:assert/strict'
+const arg = (key, other) =>
+  process.argv.find((x) => x.startsWith('--' + key + '='))?.slice(key.length + 3) ?? other
+const profile = arg('profile', 'balanced'),
+  backend = arg('backend', 'webgl2'),
+  tag = arg('tag', 'working')
+const pair = arg('pair', null),
+  pattern = new RegExp(arg('only', '.*'))
+const directory = out + '/realism/' + tag + '/' + backend + '-' + profile
+const size = { width: +arg('width', viewport.width), height: +arg('height', viewport.height) }
+const list = [...shots, ...inspections]
+const by = (id) => list.find((x) => x.id === id)
+const movies = [
+  ['rotation', by('hop'), 1270, 60],
+  ['gear', by('hop'), 1794, 60],
+  ['landing', by('hop'), 4590, 60],
+  ['contact', by('hop-chase'), 4580, 90],
+  ['seat', by('hop-cockpit'), 1260, 90],
+  ['sweep', by('tour-prop'), 182, 60],
+  ['pan', by('channel'), 0, 240],
+  ['glint', by('channel'), 82, 60],
+  [
+    'west',
+    { ...by('east481'), departure: { start: 'air', x: -441, y: 700, z: 0, heading: Math.PI * -0.5 } },
+    0,
+    132,
+  ],
+  [
+    'east',
+    { ...by('east479'), departure: { start: 'air', x: 441, y: 700, z: 0, heading: Math.PI * 0.5 } },
+    0,
+    132,
+  ],
+  ['cloud', by('cloud'), 0, 90],
+  ['dream', by('tour-halo'), 160, 90],
+  ...shots.filter((x) => x.id.startsWith('tour-')).map((s) => [s.id, s, 0, 240]),
+].filter(([id]) => pattern.test(id))
+assert.ok(movies.length)
+await run(async (browser, origin) => {
+  const { page, load, call, info, close, adapter } = await open(browser, origin, backend, size, profile)
+  for (const [id, shot, from, count] of movies) {
+    const path = directory + '/' + id
+    mkdirSync(path, { recursive: true })
+    const report = {
+      id,
+      tag,
+      commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+      dirty: !!execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim(),
+      utc: new Date().toISOString(),
+      version,
+      from,
+      count,
+      profile,
+      backend,
+      adapter,
+      browser: browser.version(),
+      size,
+      frameRate: 60,
+      ticksPerFrame: 2,
+      shot,
+      setup: await load(shot),
+      frames: [],
+    }
+    const control = pair
+      ? JSON.parse(
+          readFileSync(out + '/realism/' + pair + '/' + backend + '-' + profile + '/' + id + '/motion.json'),
+        )
+      : null
+    if (control)
+      for (const field of [
+        'from',
+        'count',
+        'profile',
+        'backend',
+        'size',
+        'shot',
+        'setup',
+        'version',
+        'browser',
+      ])
+        assert.deepEqual(report[field], control[field])
+    let at = 0
+    async function command(next) {
+      const take = next - at
+      if (!take) return
+      await call({ type: 'advance', ticks: take })
+      at = next
+    }
+    const changes = new Map(
+      shot.hop
+        ? [
+            [2220, 5],
+            [4680, 7],
+          ]
+        : [],
+    )
+    for (const [t, i] of changes)
+      if (t < from) {
+        await command(t)
+        await call(info.examples.hop[i])
+      }
+    await command(from)
+    for (let index = 0; index < count; index++) {
+      if (changes.has(at)) await call(info.examples.hop[changes.get(at)])
+      const { state, png, width, height, mode, actual, elapsed } = await page.evaluate(async () => {
+        const start = performance.now()
+        const a = await window.commandFlight({ type: 'advance', ticks: 2 })
+        const c = document.querySelector('#sky')
+        const png = c.toDataURL('image/png').split(',')[1]
+        return {
+          state: a.state,
+          png,
+          width: c.width,
+          height: c.height,
+          mode: a.mode,
+          actual: a.backend,
+          elapsed: performance.now() - start,
+        }
+      })
+      at += 2
+      assert.equal(state.tick, at)
+      assert.equal(mode, 'recorded')
+      assert.equal(actual, backend)
+      const buf = Buffer.from(png, 'base64')
+      assert.ok(buf.length > 8000, 'empty readback')
+      const frame = {
+        index,
+        tick: at,
+        hash: digest(state),
+        x: state.x,
+        z: state.z,
+        y: state.y,
+        agl: state.agl,
+        width,
+        height,
+      }
+      if (control)
+        for (const [k, v] of Object.entries(frame))
+          assert.deepEqual(v, control.frames[index][k], id + ' ' + index + ' ' + k)
+      report.frames.push({ ...frame, png: digest(buf), renderAndReadMs: elapsed })
+      writeFileSync(path + '/' + String(index).padStart(4, '0') + '.png', buf)
+      if (index % 30 === 0) console.log(id, index, at, width, height)
+    }
+    const dest = path + '/motion.mp4'
+    execFileSync('ffmpeg', [
+      '-v',
+      'error',
+      '-y',
+      '-framerate',
+      '60',
+      '-i',
+      path + '/%04d.png',
+      '-frames:v',
+      String(count),
+      '-c:v',
+      'libx264',
+      '-threads',
+      '3',
+      '-preset',
+      'veryfast',
+      '-pix_fmt',
+      'yuv420p',
+      '-crf',
+      '15',
+      '-movflags',
+      '+faststart',
+      dest,
+    ])
+    const stream = JSON.parse(
+      execFileSync('ffprobe', [
+        '-v',
+        'error',
+        '-select_streams',
+        'v:0',
+        '-count_frames',
+        '-show_entries',
+        'stream=height,width,r_frame_rate,nb_read_frames',
+        '-of',
+        'json',
+        dest,
+      ]),
+    ).streams[0]
+    assert.equal(+stream.nb_read_frames, count)
+    assert.equal(stream.r_frame_rate, '60/1')
+    report.decoded = stream
+    report.videoHash = digest(readFileSync(dest))
+    writeFileSync(path + '/motion.json', JSON.stringify(report, null, 2) + '\n')
+    console.log('complete', id, stream)
+  }
+  await close()
+})

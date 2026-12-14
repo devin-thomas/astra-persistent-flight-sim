@@ -9,7 +9,7 @@ export function air(w: World, density: Density) {
   const economy = density.resolution < 100
   const rig = lightRig(w, economy)
   group.name = 'authored atmosphere'
-  group.userData.ownedTextures = [rig.field]
+  group.userData.ownedTextures = [rig.field, rig.cover]
   const skyMaterial = new T.MeshBasicNodeMaterial({ side: T.BackSide, fog: false, depthWrite: false })
   skyMaterial.colorNode = rig.skyOutput
   const sky = new T.Mesh(new T.SphereGeometry(28500, 32, 20), skyMaterial)
@@ -42,7 +42,7 @@ export function air(w: World, density: Density) {
     north = 2.3,
   ) {
     sky.position.copy(camera.position)
-    rig.update(t, storm, Math.min(15100, Math.max(8100, density.range)), east, north)
+    rig.update(t, storm, Math.min(15100, Math.max(6580, density.range - 1750)), east, north)
     const { sun } = rig.state
     const half = economy ? 18 : 27
     // Snap in light space, including the whole-metre origin offset. A

@@ -1,4 +1,4 @@
-import { pavement } from './optics.ts'
+import { tarmac } from './pavement.ts'
 import * as T from 'three/webgpu'
 import { box, ball, mesh, rod } from './model.ts'
 import { random, clamp, lerp, smooth, rad } from '../engine/random.ts'
@@ -13,25 +13,26 @@ export type Density = {
   scale: number
 }
 export { landscape } from './land.ts'
-export function airfield(w: World) {
+export function airfield(w: World, low = false) {
   const group = new T.Group()
   const { runway: r, elevation: y } = w.config
   const runway = new T.Group()
   group.add(runway)
-  runway.position.y = y + pavement - 0.15
+  runway.position.y = y
   runway.rotation.y = -r.bearing * rad
-  box(runway, '#50545a', 0, 0, 0, r.width, 0.3, r.length).receiveShadow = true
-  const white = '#fffde6'
-  for (const sign of [1, -1]) {
-    const side = sign * (r.width * 0.5 - 1.4)
-    box(runway, white, side, 0.172, 0, 0.75, 0.05, r.length - 6)
-    for (let i = -4; i <= 4; i++)
-      if (i !== 0)
-        box(runway, white, i * r.width * 0.096, 0.18, sign * (r.length * 0.5 - 27), r.width * 0.065, 0.06, 27)
-    for (let j = 0; j < 23; j++)
-      box(runway, '#abffdc', side * 1.09, 1.1, (j / 22 - 0.5) * r.length, 1.43, 1.1, 1.43, true)
+  const { path, wet } = tarmac(w.config, low)
+  runway.add(path)
+  group.userData.wet = wet
+  const white = '#f9f5eb'
+  for (const sign of [-1, 1]) {
+    const x = sign * (r.width * 0.5 + 1.55)
+    const count = Math.max(8, Math.ceil(r.length / 60))
+    for (let j = 0; j <= count; j++) {
+      const z = (j / count - 0.5) * r.length
+      box(runway, '#555656', x, 0.126, z, 0.286, 0.27, 0.286)
+      box(runway, j === 0 || j === count ? '#acd4c2' : '#eee5d0', x, 0.325, z, 0.29, 0.118, 0.306, true)
+    }
   }
-  for (let z = 60; z < r.length - 60; z += 68) box(runway, white, 0, 0.188, z - r.length * 0.5, 1, 0.065, 29)
   for (let i = 0; i < 4; i++) {
     box(runway, '#f3ecce', -62, 5, 150 + i * 54, 28, 10, 37)
     box(runway, '#284759', -62, 11, 150 + i * 54, 30, 2, 39)

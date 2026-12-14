@@ -54,7 +54,19 @@ export function monitor() {
         pending.bytes += src.byteLength
       }
     })
-  wrap(GL, 'clear', () => pending.passes++)
+  let framebuffer, previous, last
+  wrap(GL, 'bindFramebuffer', ([target, value]) => {
+    if (target === GL.FRAMEBUFFER || target === GL.DRAW_FRAMEBUFFER) framebuffer = value
+  })
+  // An observable GL pass here is a run of draws to one framebuffer.
+  // Explicit WebGPU beginRenderPass calls are recorded independently.
+  for (const key of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
+    wrap(GL, key, () => {
+      if (pending !== last || framebuffer !== previous) pending.passes++
+      previous = framebuffer
+      last = pending
+    })
+  }
   if (window.GPURenderPassEncoder) {
     for (const key of ['drawIndexed', 'draw'])
       wrap(GPURenderPassEncoder.prototype, key, (a) => draw(a[0], a[1] ?? 1))

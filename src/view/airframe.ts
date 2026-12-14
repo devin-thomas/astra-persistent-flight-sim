@@ -284,7 +284,7 @@ export function originalCraft(a: Aircraft, small = false) {
     if (side === 1 || a.id === 'jet') airfoil(staticParts, body, a, skin, side, 'fin', joins)
   }
   weld(staticParts)
-  body.add(staticParts)
+  body.add(...staticParts.children)
   const drive = rotor(body, a)
   const wheels = carriage(a.id)
   body.add(wheels.root)
