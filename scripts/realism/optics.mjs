@@ -189,8 +189,15 @@ function blend(rows) {
   }
   return pixels
 }
+const pilot = process.argv.includes('--pilot')
+const label = pilot ? 'optics-pilot' : 'optics'
 function collect() {
-  const rows = [...json('apronAndChannel'), ...json('apronAndChannel-w192')]
+  const rows = pilot
+    ? planned
+        .filter((name) => existsSync(join(source, name + '.json')))
+        .map(json)
+        .filter((q) => q.n === 10 && q.samples === 8)
+    : [...json('apronAndChannel'), ...json('apronAndChannel-w192')]
   const earlier = existsSync(join(source, 'failed-first-probes.json')) ? json('failed-first-probes') : []
   return {
     source: revisions.summit[0],
@@ -198,7 +205,8 @@ function collect() {
     rows,
     earlier,
     pixels: blend(rows),
-    sweep: json('sweep'),
+    pilot,
+    sweep: pilot ? null : json('sweep'),
     interpretation:
       'Synthetic isolated test only. Render jobs overlapped. Per-mode eight software samples after two primes are descriptive, not paired acceptance. No supported physical timer claim. Aperture and glare are display proxies, not sensor measurements.',
   }
@@ -206,10 +214,15 @@ function collect() {
 const raw = input ? JSON.parse(gunzipSync(readFileSync(input))) : collect()
 assert.equal(raw.source, revisions.summit[0])
 assert.equal(raw.tree, revisions.summit[2])
-assert.deepEqual(raw.rows.map(id).sort(), planned.sort())
+assert.equal(raw.pilot, pilot)
+if (pilot) {
+  assert.ok(raw.rows.length > 0 && raw.rows.length < planned.length)
+  assert.equal(new Set(raw.rows.map(id)).size, raw.rows.length)
+  assert.ok(raw.rows.every((q) => planned.includes(id(q))))
+} else assert.deepEqual(raw.rows.map(id).sort(), planned.sort())
 assert.equal(new Set(raw.rows.map((q) => q.browser)).size, 1)
 assert.equal(new Set(planned).size, planned.length)
-assert.equal(raw.sweep.summary.length, 12)
+if (!pilot) assert.equal(raw.sweep.summary.length, 12)
 assert.doesNotMatch(
   JSON.stringify(raw),
   /https?:|localhost|127\.0\.0\.1|\/workspace\/|\/tmp\/|@|authorization|bearer/i,
@@ -375,7 +388,7 @@ for (const q of raw.rows) {
     q.mode === 'traa' ||
     q.mode === 'taau'
   ) {
-    if (q.subject === 'sweep') {
+    if (!pilot && q.subject === 'sweep') {
       assert.ok(q.frames.every((f, j) => f.tick === 242 + 2 * j))
       row.edge = raw.sweep.summary.find((u) => u.api === q.api && u.mode === q.mode)
       assert.ok(row.edge)
@@ -383,6 +396,19 @@ for (const q of raw.rows) {
   }
 }
 const summary = {
+  pilot,
+  pending: planned.filter((n) => !raw.rows.some((q) => id(q) === n)),
+  previous: raw.earlier.map((q) => ({
+    name: id(q),
+    frames: q.frames.length,
+    samples: q.samples,
+    firstColours: q.frames[0]?.plate.colours ?? null,
+    ok: q.ok,
+    failure: q.failure ?? null,
+    memory: q.timing ? storage(q.timing) : null,
+    restarts: q.restartVariants ?? null,
+    p95: q.p95 ?? null,
+  })),
   source: raw.source,
   tree: raw.tree,
   archive: digest(raw),
@@ -395,8 +421,8 @@ const summary = {
 }
 if (!input) {
   mkdirSync(output, { recursive: true })
-  writeFileSync(join(output, 'optics.json.gz'), gzipSync(JSON.stringify(raw), { level: 9 }))
-  writeFileSync(join(output, 'optics.json'), JSON.stringify(summary, null, 2) + '\n')
+  writeFileSync(join(output, label + '.json.gz'), gzipSync(JSON.stringify(raw), { level: 9 }))
+  writeFileSync(join(output, label + '.json'), JSON.stringify(summary, null, 2) + '\n')
 }
 console.log(
   'Isolated optical probes:',
@@ -408,4 +434,5 @@ console.log(
   'samples:',
   summary.samples,
 )
+if (input) assert.deepEqual(summary, JSON.parse(readFileSync(input.replace(/\.gz$/, ''))))
 console.log('Receipt', summary.archive)

@@ -166,6 +166,7 @@ function checkpoint() {
   execFileSync(process.execPath, ['scripts/realism/reference.mjs'], { stdio: 'inherit' })
   execFileSync(process.execPath, ['scripts/realism/readback.mjs', '--check'], { stdio: 'inherit' })
   replay('studies', 'studies.json.gz')
+  replay('optics', 'optics-pilot.json.gz', '--pilot')
   replay('checkpoint', 'checkpoint.json.gz')
   const index = load('checkpoint.json')
   const f = load('films-webgl2-balanced.json')
