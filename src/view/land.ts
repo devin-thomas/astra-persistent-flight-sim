@@ -1,3 +1,5 @@
+import { inlay } from './inlay.ts'
+import { spanBoxes, drawWindow } from './draw-window.ts'
 import { facets } from './outcrop.ts'
 import { districtAtlas } from './district.ts'
 import * as T from 'three/webgpu'
@@ -56,6 +58,7 @@ function makeTile(
   sea: T.Material,
   kit: ReturnType<typeof treeMaterials>,
   q: Density,
+  spans: WeakMap<T.BufferGeometry, T.Box3[]>,
 ) {
   const { edge, steps: n, x, z } = patch
   const step = edge / n
@@ -169,9 +172,30 @@ function makeTile(
       triangle(k, v, k + 1)
       triangle(k + 1, v, v + 1)
     }
+  // Clip only the presentation mesh. New positions interpolate both
+  // surface streams, preserving coherent coast and normal attributes.
+  const append = (a: number, b: number, t: number, lip: boolean) => {
+    const id = bed.length
+    const blend = (stream: number[], lane: number) =>
+      stream[3 * a + lane] * (1 - t) + stream[3 * b + lane] * t
+    const h = lip ? w.config.elevation : blend(terrain, 1)
+    const sx = blend(terrain, 0),
+      sz = blend(terrain, 2)
+    terrain.push(sx, h, sz)
+    water.push(sx, 0, sz)
+    bed.push(h)
+    bottomSlope.push(bottomSlope[a] * (1 - t) + bottomSlope[b] * t)
+    for (let lane = 0; lane < 3; lane++) {
+      normal.push(blend(normal, lane))
+      land.push(blend(land, lane))
+    }
+    return id
+  }
+  const groundIndices = inlay(w.config, patch, terrain, indicesL, append)
+  const waterIndices = w.config.elevation >= 0 ? inlay(w.config, patch, terrain, indicesW, append) : indicesW
   for (const [mat, index, pos, isSea] of [
-    [soil, indicesL, terrain, false],
-    [sea, indicesW, water, true],
+    [soil, groundIndices, terrain, false],
+    [sea, waterIndices, water, true],
   ] as const) {
     if (!index.length) continue
     const geometry = new T.BufferGeometry()
@@ -184,6 +208,7 @@ function makeTile(
       geometry.setAttribute('land', new T.Float32BufferAttribute(land, 3))
     }
     geometry.setIndex(index)
+    spans.set(geometry, spanBoxes(pos, index, x, z))
     // The index is sparse on coasts. Vertices retained for the opposite
     // surface must not expand this surface's frustum bounds.
     const bounds = new T.Box3(),
@@ -231,6 +256,7 @@ export function landscape(w: World, q: Density, rig: LightRig) {
   if (fissures) group.userData.ownedTextures.push(fissures)
   const stems = new Map<T.Group, T.Object3D>()
   const regions = new Map<T.Mesh, T.Box3>()
+  const spans = new WeakMap<T.BufferGeometry, T.Box3[]>()
   const frustum = new T.Frustum(),
     vp = new T.Matrix4(),
     bounds = new T.Box3(),
@@ -252,7 +278,10 @@ export function landscape(w: World, q: Density, rig: LightRig) {
         const x = camera.position.x - origin.x - tile.position.x
         const z = camera.position.z - origin.z - tile.position.z
         node.visible = visible && x >= -350 && x < 2270 && z >= -350 && z < 2270
-      } else node.visible = visible
+      } else {
+        const ranges = spans.get(node.geometry)
+        node.visible = visible && (!ranges || drawWindow(node.geometry, ranges, frustum, origin, bounds))
+      }
     }
   }
   function woodVisibility(x: number, z: number) {
@@ -273,7 +302,7 @@ export function landscape(w: World, q: Density, rig: LightRig) {
     try {
       for (const tile of next.list)
         if (refresh || !tiles.has(tile.key)) {
-          const chunk = makeTile(w, tile, next.centreX, next.centreZ, soil, sea.mat, kit, q)
+          const chunk = makeTile(w, tile, next.centreX, next.centreZ, soil, sea.mat, kit, q, spans)
           created.set(tile.key, chunk)
         }
     } catch (error) {

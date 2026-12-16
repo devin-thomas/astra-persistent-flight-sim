@@ -1,3 +1,4 @@
+import { slabs } from './inlay.ts'
 import * as T from 'three/webgpu'
 import { block, brace, piece, weld, type XYZ } from './assembly.ts'
 import { livery, pavement, type Finish } from './optics.ts'
@@ -44,14 +45,18 @@ export function apron(runway: T.Group, w: World, low: boolean) {
     earth = w.config.kind === 'earth'
   const b = new Buildings()
   const edge = r.width * 0.5
-  const span = Math.min(327, r.length * 0.36)
-  const apronStart = Math.min(54, r.length * 0.12)
-  const cx = -edge - 26,
-    cz = span * 0.5 - apronStart
-  b.add('#888985', 'asphalt', [cx, pavement - 0.105, cz], [51.87, 0.202, span])
+  const { service, terminal, strip, apronStart } = slabs(w.config)
+  const span = service.length
+  b.add('#888985', 'asphalt', [service.x, pavement - 0.105, service.z], [service.width, 0.202, span])
   // Shoulders meet the top course below the edge, never paint or collision.
   for (const s of [-1, 1]) {
-    b.add('#6f716e', 'asphalt', [s * (edge + 1.82), pavement - 0.045, 0], [3.61, 0.08, r.length])
+    const shoulder = strip.width * 0.5 - edge
+    b.add(
+      '#6f716e',
+      'asphalt',
+      [s * (edge + shoulder * 0.5), pavement - 0.045, 0],
+      [shoulder, 0.08, r.length],
+    )
     b.add('#555655', 'asphalt', [s * (edge + 3.43), pavement - 0.043, 0], [0.173, 0.085, r.length])
     const x = s * (edge + 1.56),
       count = Math.max(8, Math.ceil(r.length / 58))
@@ -114,9 +119,9 @@ export function apron(runway: T.Group, w: World, low: boolean) {
   b.add(seal, 'steel', [tx, h + 8, towerZ], [0.28, 7, 0.28])
   b.add('#ff9e91', 'lamp', [tx, h + 11.6, towerZ], [0.39, 0.27, 0.39])
   if (earth) {
-    const x = edge + 34
+    const x = terminal.x
     // Generic apron and finger piers are illustrative, never mapped buildings.
-    b.add('#969691', 'asphalt', [x, pavement - 0.089, -18], [41, 0.17, span * 1.84])
+    b.add('#969691', 'asphalt', [x, pavement - 0.089, terminal.z], [terminal.width, 0.17, terminal.length])
     b.add('#d6d4cf', 'rock', [x + 8, 5, -18], [23, 13, span * 0.72])
     b.add('#728693', 'glass', [x - 4, 8.12, -18], [1.31, 4.38, span * 0.69])
     b.add('#b7c2c4', 'steel', [x + 8, 11.6, -18], [27, 1.06, span * 0.73])

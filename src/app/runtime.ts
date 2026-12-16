@@ -32,7 +32,10 @@ export class Runtime {
         this.view.mode = 'director'
       }
       return () => {
-        if (config.id === 'living') this.showersAt = null
+        if (config.id === 'living') {
+          this.showersAt = null
+          if (this.view) this.view.clearRainStudies()
+        }
         if (config.id === 'dream') this.score.stop()
         if (config.id === 'gpu') {
           this.playground.cancel()
@@ -82,6 +85,7 @@ export class Runtime {
   onData: () => void = () => {}
   setMode(mode: Mode) {
     this.showersAt = null
+    this.view.clearRainStudies()
     this.mode = mode
     this.stream.choose(mode, this.flight.setup.world.center)
     if (!this.playback) this.tape.recordTerrain(this.flight.state.tick, this.stream)
@@ -252,6 +256,7 @@ export class Runtime {
     if (c.type === 'reset' || c.type === 'recover') {
       this.input.clear()
       this.showersAt = null
+      this.view.clearRainStudies()
       this.automated = false
       this.clock.remainder = 0
       this.playback = undefined
@@ -305,6 +310,7 @@ export class Runtime {
     this.sculpture.paint(this)
     this.playground.render(this)
     this.score.respond(s, this.registry, this.menu || s.paused || this.modal || document.hidden)
+    if (this.connected || this.playback || this.menu) this.view.clearRainStudies()
     const wet = dampness(this.playback ? null : this.showersAt, s.tick, HZ)
     const cover = Math.max(this.registry.darkness(this.data.payload.weather), wet * 0.763)
     this.view.draw(

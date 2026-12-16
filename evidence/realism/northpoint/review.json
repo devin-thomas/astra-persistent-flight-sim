@@ -1,0 +1,32 @@
+{
+  "api": "webgl2",
+  "commits": [
+    "30d019449ea470623117a2f4ded04fa9061483a9",
+    "b806368f788cdfcefd84652273d31bae8c72ee51"
+  ],
+  "frames": 360,
+  "ticksPerFrame": 2,
+  "matchedPNGs": 720,
+  "transitions": [
+    {
+      "id": "rotation",
+      "firstChangedFrame": 159,
+      "tick": 1330,
+      "states": "7e59cee94911654a2dfd55cd621d28739ba6fd54fe388f54fefa1d86b7ab3f0f"
+    },
+    {
+      "id": "touchdown",
+      "firstChangedFrame": 62,
+      "tick": 5016,
+      "states": "82c82763d9e5c2896c5c25032d6c9f45a9022debff7e0d3f4879b410115cda9b"
+    }
+  ],
+  "preview": {
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "60/1",
+    "duration": "6.000000",
+    "nb_read_frames": "360",
+    "sha256": "367a3ac9c7d08f9904eae1729abbe0fd9b25f0dfd0e5aa9f17851814eb5fdbde"
+  }
+}

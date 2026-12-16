@@ -35,6 +35,10 @@ export function gallery(rt: Runtime, entry: 'lab' | 'flight' | 'show') {
         (entry === 'show'
           ? button('show:' + id, 'Fly showcase', 'accent')
           : button('toggle:' + id, on ? 'Remove' : 'Add to flight', on ? 'accent' : '')) +
+        (entry === 'show' && id === 'living' && rt.menu && !rt.playback && !rt.connected
+          ? '<p>Northpoint · 59 seconds. Ride along in the Kestrel. Simulated rain, 20% of recorded wind. Steer to take over.</p>' +
+            button('agent:wet', 'Watch wet takeoff and landing')
+          : '') +
         (entry === 'lab' && on ? range('value_' + id, item.parameter, r.parameter(id), 0.1, 2.5, 0.05) : '') +
         (entry !== 'show' && on ? button('studio:' + id, 'Open controls') : '') +
         '</section>'
@@ -92,6 +96,24 @@ function detail(rt: Runtime, id: Experiment) {
             'showers',
             rt.showersAt === null ? 'Preview simulated showers' : 'Clear simulated showers',
           )) +
+      (rt.showersAt === null || rt.playback || rt.connected || rt.menu
+        ? ''
+        : '<p>Orbit low to see the reflection. Start rolling to throw spray from the wheels. These exterior effects reset when you change quality. Reflections add a render pass.</p>' +
+          '<div class="row">' +
+          button(
+            'puddles',
+            ['runway', 'both'].includes(rt.view.rainMode)
+              ? 'Remove runway reflection'
+              : 'Reflect aircraft on runway',
+          ) +
+          button(
+            'beads',
+            ['glass', 'both'].includes(rt.view.rainMode) ? 'Clear canopy beads' : 'Bead water on canopy',
+          ) +
+          (rt.reduced || rt.quality.resolution < 100
+            ? '<p>Wheel spray needs Balanced or higher with Reduce motion off.</p>'
+            : button('spray', rt.view.sprayEnabled ? 'Hide wheel spray' : 'Show wheel spray')) +
+          '</div>') +
       button('sources', 'Choose data mode')
   if (id === 'atlas') html = atlasList(rt)
   if (id === 'dream')
@@ -237,7 +259,32 @@ export async function studioAction(ui: UI, action: string) {
       rt.load({ ...rt.flight.setup, departure: undefined, world: dream })
       ui.fly()
       break
+    case 'spray':
+      if (
+        rt.showersAt !== null &&
+        !rt.playback &&
+        !rt.connected &&
+        !rt.menu &&
+        r.activeIn('living') &&
+        !rt.reduced &&
+        rt.quality.resolution >= 100
+      ) {
+        rt.view.sprayEnabled = !rt.view.sprayEnabled
+        openStudio(ui, 'living')
+      }
+      break
+    case 'puddles':
+    case 'beads': {
+      if (rt.showersAt === null || rt.playback || rt.connected || rt.menu || !r.activeIn('living')) break
+      const wet = rt.view.rainMode
+      const mirror = ['runway', 'both'].includes(wet) !== (op === 'puddles')
+      const drops = ['glass', 'both'].includes(wet) !== (op === 'beads')
+      rt.view.rainMode = mirror ? (drops ? 'both' : 'runway') : drops ? 'glass' : 'off'
+      openStudio(ui, 'living')
+      break
+    }
     case 'showers':
+      rt.view.clearRainStudies()
       if (r.activeIn('living') && !rt.playback)
         rt.showersAt = rt.showersAt === null ? rt.flight.state.tick : null
       openStudio(ui, 'living')

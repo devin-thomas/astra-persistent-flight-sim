@@ -2,7 +2,7 @@ import { run, out } from '../runner.mjs'
 import { open, digest, match } from './harness.mjs'
 import { viewport, version, shots, inspections } from './shots.mjs'
 import { PNG } from 'pngjs'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 
@@ -54,7 +54,37 @@ await run(async (browser, origin) => {
       contexts: 0,
       frames: [],
     }
-    for (let i = 0; i < n; i++) {
+    const cases = (process.argv.includes('--inspections') ? inspections : shots).filter((s) =>
+      filter.test(s.id),
+    )
+    // Restart at a completed browser-context boundary, never in the middle of
+    // an unverified route. Keep the image only after rechecking its identity.
+    if (process.argv.includes('--resume') && existsSync(file)) {
+      const prior = JSON.parse(readFileSync(file, 'utf8'))
+      for (const key of ['commit', 'source', 'version', 'browser', 'profile', 'backend', 'viewport'])
+        assert.deepEqual(prior[key], report[key], key + ' does not match this capture')
+      if (prior.contexts > 0) {
+        const ids = cases.flatMap((s) => (s.ticks ?? [0]).map((x) => s.id + '-' + x))
+        assert.deepEqual(
+          prior.frames.map((f) => f.id),
+          ids,
+        )
+        for (const f of prior.frames) {
+          const filename = folder + '/' + backend + '-' + f.id
+          assert.equal(digest(readFileSync(filename + '.png')), f.sha256)
+          assert.ok(existsSync(filename + '-crop.png'))
+          if (withHUD) assert.ok(existsSync(filename + '-hud.png'))
+          if (reference)
+            match(
+              reference.find((r) => r.id === f.id),
+              f,
+            )
+        }
+        Object.assign(report, prior)
+        console.log('checked prior context', backend, report.contexts, 'of', n)
+      }
+    }
+    for (let i = report.contexts; i < n; i++) {
       const { page, adapter, load, close, call, info } = await open(
         browser,
         origin,
@@ -62,10 +92,9 @@ await run(async (browser, origin) => {
         viewport,
         profile,
       )
+      if (report.adapter) assert.deepEqual(report.adapter, adapter)
       report.adapter = adapter
-      for (const shot of (process.argv.includes('--inspections') ? inspections : shots).filter((s) =>
-        filter.test(s.id),
-      )) {
+      for (const shot of cases) {
         const setup = await load(shot)
         let at = 0
         for (const tick of shot.ticks ?? [0]) {

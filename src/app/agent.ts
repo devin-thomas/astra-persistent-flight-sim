@@ -1,3 +1,4 @@
+import { wetShot, wetWind } from './wet-show.ts'
 import { Envelope, describe, hop, type LocalAction } from '../engine/commands.ts'
 import { neutral } from '../engine/sim.ts'
 import { compose, flyCard } from './postcard.ts'
@@ -47,7 +48,8 @@ export class Pilot {
   listeners = new Set<(event: Event) => void>()
   last = 0
   timer = 0
-  script: 'hop' | 'bank' | null = null
+  script: 'hop' | 'bank' | 'wet' | null = null
+  private shotDistance = 0
   busy = false
   generation = 0
   constructor(ui: UI) {
@@ -92,7 +94,21 @@ export class Pilot {
     rt.previous = 0
     this.emit('takeover', null)
   }
-  begin(kind: 'hop' | 'bank') {
+  private frame(tick: number) {
+    const rt = this.rt
+    if (
+      !this.shotDistance ||
+      rt.view.mode !== 'orbit' ||
+      rt.view.pose.distance !== this.shotDistance ||
+      rt.showersAt === null
+    ) {
+      this.shotDistance = 0
+      return
+    }
+    rt.view.pose = wetShot(tick, innerWidth / innerHeight, rt.reduced)
+    this.shotDistance = rt.view.pose.distance
+  }
+  begin(kind: 'hop' | 'bank' | 'wet') {
     this.stop()
     const rt = this.rt,
       amount = rt.registry.parameter('pilot')
@@ -100,9 +116,17 @@ export class Pilot {
     rt.mode = 'recorded'
     const launch = hop[1]
     if (launch.type !== 'load') return
-    rt.load(kind === 'hop' ? launch.setup : { ...launch.setup, start: 'air', activity: 'free' })
+    rt.load(kind !== 'bank' ? launch.setup : { ...launch.setup, start: 'air', activity: 'free' })
     rt.registry.set('pilot', amount)
-    rt.registry.set('anatomy')
+    if (kind === 'wet') {
+      rt.registry.set('living', wetWind)
+      rt.showersAt = 0
+      rt.view.rainMode = rt.quality.resolution >= 100 ? 'both' : 'glass'
+      rt.view.sprayEnabled = !rt.reduced && rt.quality.resolution >= 100
+      rt.view.mode = 'orbit'
+      rt.view.pose = wetShot(0, innerWidth / innerHeight, rt.reduced)
+      this.shotDistance = rt.view.pose.distance
+    } else rt.registry.set('anatomy')
     this.script = kind
     rt.automated = true
     this.ui.fly()
@@ -115,7 +139,8 @@ export class Pilot {
       this.stop()
       return
     }
-    if (this.script === 'hop') {
+    if (this.script === 'wet') this.frame(s.tick)
+    if (this.script !== 'bank') {
       const next = s.tick === 0 ? hop[3] : s.tick === 2220 ? hop[5] : s.tick === 4680 ? hop[7] : null
       if (next?.type === 'controls') rt.apply(next)
       if (s.tick >= 7080) {

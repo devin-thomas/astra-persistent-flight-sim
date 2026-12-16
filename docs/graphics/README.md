@@ -1,6 +1,6 @@
 # Make the flight look real
 
-**A proposal for the renderer, not a new build.** Keep the accessible handling, original aircraft, vivid worlds and experimental controls. Make the objects carry weight, catch the same light and stay put when the pilot looks away.
+**Design queue.** [Northpoint flight and renderer checks](../../evidence/realism/northpoint/README.md) document the implemented runway and weather work. The remaining proposals are not a feature list. Keep the accessible handling, original aircraft, vivid worlds and experimental controls. Make the objects carry weight, catch the same light and stay put when the pilot looks away.
 
 [Eight new baseline frames](baseline.jpg) · [19 proof setups](PROOF.md) · [345 technique decisions](DECISIONS.md) · [Browser limits and references](TECHNOLOGY.md) · [Original list](game-dev-vocabulary.md) · [44 tickets](#queue)
 

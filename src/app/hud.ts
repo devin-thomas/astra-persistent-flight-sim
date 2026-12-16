@@ -1,3 +1,4 @@
+import { HZ } from '../engine/sim.ts'
 import { offscreen } from '../view/guide.ts'
 import { readings } from '../engine/readout.ts'
 import { button, el } from './html.ts'
@@ -9,7 +10,7 @@ const print = (id: string, text: string) => {
   if (el(id).textContent !== text) el(id).textContent = text
 }
 const number = (n: number) => Math.round(n).toString()
-export function updateHUD(rt: Runtime) {
+export function updateHUD(rt: Runtime, onboard = false) {
   const { flight: f, frame } = rt,
     s = f.state
   if (rt.menu) return
@@ -24,8 +25,9 @@ export function updateHUD(rt: Runtime) {
   if (!rt.touch && (rt.manual || frame % 7 === 0)) drawMap(el<HTMLCanvasElement>('radar'), f)
   const goal = f.activity.target,
     arrow = el('ringCue')
+  el('reticle').hidden = onboard && rt.view.mode === 'orbit'
   const cue =
-    goal && rt.guidance && rt.view && rt.view.mode !== 'director'
+    !onboard && goal && rt.guidance && rt.view && rt.view.mode !== 'director'
       ? offscreen(rt.view.camera, f.world.origin, goal)
       : null
   arrow.hidden = !cue
@@ -38,21 +40,29 @@ export function updateHUD(rt: Runtime) {
   const bearing = rt.guidance ? ' · ' + String(heading).padStart(3, '0') + '°' : ''
   print(
     'goal',
-    (rt.ghost ? (rt.ghost.marker.visible ? 'Replay · ' : 'Route · ') : '') +
-      f.activity.title +
-      (goal ? bearing + ' · ' + number(distance(s, goal)) + ' m' : ''),
+    onboard
+      ? 'Northpoint · ' +
+          (s.phase === 'air' ? 'In flight' : s.touchdown ? 'Rollout' : 'Takeoff') +
+          ' · ' +
+          Math.floor(s.tick / HZ) +
+          ' / 59 s'
+      : (rt.ghost ? (rt.ghost.marker.visible ? 'Replay · ' : 'Route · ') : '') +
+          f.activity.title +
+          (goal ? bearing + ' · ' + number(distance(s, goal)) + ' m' : ''),
   )
   print(
     'status',
     s.stalled
       ? 'Stall · lower nose, add power'
-      : s.phase === 'ground'
-        ? 'Ground · power up, then pull back'
-        : s.controls.brake
-          ? 'Brake'
-          : s.controls.trim
-            ? 'Trim ' + number(s.controls.trim * 100) + '%'
-            : '',
+      : onboard
+        ? 'Steer to take over'
+        : s.phase === 'ground'
+          ? 'Ground · power up, then pull back'
+          : s.controls.brake
+            ? 'Brake'
+            : s.controls.trim
+              ? 'Trim ' + number(s.controls.trim * 100) + '%'
+              : '',
   )
   const alert = el('alert'),
     stopped = s.phase === 'crashed' || s.paused

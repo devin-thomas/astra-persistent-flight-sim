@@ -181,3 +181,33 @@ export const inspections = [
     })),
   ),
 ]
+
+// Authoritative sequence, starting tick and frame count for both capture and verification.
+const list = [...shots, ...inspections]
+const by = (id) => list.find((x) => x.id === id)
+export const movies = [
+  ['rotation', by('hop'), 1270, 60],
+  ['gear', by('hop'), 1794, 60],
+  ['landing', by('hop'), 4590, 60],
+  ['contact', by('hop-chase'), 4580, 90],
+  ['seat', by('hop-cockpit'), 1260, 90],
+  ['sweep', by('tour-prop'), 182, 60],
+  ['pan', by('channel'), 0, 240],
+  ['glint', by('channel'), 82, 60],
+  [
+    'west',
+    { ...by('east481'), departure: { start: 'air', x: -441, y: 700, z: 0, heading: Math.PI * -0.5 } },
+    0,
+    132,
+  ],
+  [
+    'east',
+    { ...by('east479'), departure: { start: 'air', x: 441, y: 700, z: 0, heading: Math.PI * 0.5 } },
+    0,
+    132,
+  ],
+  ['cloud', by('cloud'), 0, 90],
+  ['dream', by('tour-halo'), 160, 90],
+  ['passage', by('passage'), 0, 240],
+  ...shots.filter((x) => x.id.startsWith('tour-')).map((s) => [s.id, s, 0, 240]),
+]

@@ -1,24 +1,7 @@
 import { run, evidence, out } from './runner.mjs'
-import { PNG } from 'pngjs'
+import { reference } from './reference.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-function reference(image) {
-  const { width, height, data } = PNG.sync.read(image)
-  const pixels = []
-  for (let j = 0; j < 12; j++)
-    for (let i = 0; i < 20; i++) {
-      const r = [0, 0, 0]
-      let count = 0
-      for (let y = Math.floor((height * j) / 12); y < Math.floor((height * (j + 1)) / 12); y += 2) {
-        for (let x = Math.floor((width * i) / 20); x < Math.floor((width * (i + 1)) / 20); x += 2) {
-          for (let k = 0; k < 3; k++) r[k] += data[4 * (y * width + x) + k]
-          count++
-        }
-      }
-      pixels.push(...r.map((v) => Math.round(v / count)))
-    }
-  return pixels
-}
 const percentile = (values, q) =>
   Number(values.toSorted((a, b) => a - b)[Math.ceil(q * values.length) - 1].toFixed(2))
 await run(async (browser, origin) => {
@@ -95,8 +78,10 @@ await run(async (browser, origin) => {
     if (name === 'balanced') {
       const image = await page.screenshot({ path: out + '/profile.png' })
       const pixels = reference(image),
-        path = 'test/visual-reference.json'
-      if (process.argv.includes('--record')) writeFileSync(path, JSON.stringify(pixels) + '\n')
+        path = 'test/visual-reference-summit.json'
+      // --record proposes pixels for review. It must not approve its own output.
+      if (process.argv.includes('--record'))
+        writeFileSync(out + '/profile-proposed.json', JSON.stringify(pixels) + '\n')
       const original = JSON.parse(readFileSync(path, 'utf8'))
       assert.equal(pixels.length, original.length)
       const mae = pixels.reduce((sum, n, i) => sum + Math.abs(n - original[i]), 0) / pixels.length

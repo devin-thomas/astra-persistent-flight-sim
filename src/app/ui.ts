@@ -111,7 +111,7 @@ export class UI {
       this.timeout = window.setTimeout(() => (el('notice').hidden = true), 3000)
     }
     rt.onUpdate = () => {
-      updateHUD(rt)
+      updateHUD(rt, this.pilot.script === 'wet' && rt.automated)
       instruments(rt)
       const c = el('companionState')
       if (c) c.textContent = this.companion.status
@@ -154,7 +154,7 @@ export class UI {
     })) {
       el<HTMLSelectElement>(name).value = value
     }
-    updateHUD(rt)
+    updateHUD(rt, this.pilot.script === 'wet' && rt.automated)
     instruments(rt)
     rt.draw()
   }
@@ -213,6 +213,8 @@ export class UI {
         this.pilot.stop()
         this.fly()
       } else if (mode === 'hop' || mode === 'bank') this.pilot.begin(mode)
+      else if (mode === 'wet' && rt.menu && !rt.connected && !rt.playback && rt.activePanel === 'shows')
+        this.pilot.begin(mode)
       return
     }
     if (
