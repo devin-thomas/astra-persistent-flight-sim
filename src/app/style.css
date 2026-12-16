@@ -360,6 +360,9 @@ footer button {
 #hud nav {
   gap: 0;
 }
+#hud .flight-touch-tools {
+  display: none;
+}
 #hud .glyph {
   background: transparent;
 }

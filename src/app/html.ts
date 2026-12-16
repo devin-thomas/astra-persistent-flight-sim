@@ -104,9 +104,10 @@ export const shell = `
   <footer><span>Flight laboratory</span><span id="deckSpec"></span><button data-action="help">Flight controls &nbsp; ?</button></footer>
  </div>
  <div id="hud" hidden>
-  <header><nav>${glyph('menu', 'Flight menu')}${glyph('pause', 'Pause or resume')}${glyph('camera', 'Next camera')}${glyph('map', 'View map')}</nav>
+  <header><nav class="flight-primary" aria-label="Flight controls">${glyph('menu', 'Flight menu')}${glyph('pause', 'Pause or resume')}${glyph('camera', 'Next camera')}${glyph('map', 'View map')}</nav>
    <div class="heading"><small>HDG</small> <b id="heading"></b></div>
-   <nav>${glyph('lab', 'Lab')}${glyph('help', 'Help')}${glyph('settings', 'Controls & graphics')}</nav>
+   <nav class="flight-tools" aria-label="Flight tools">${glyph('lab', 'Lab')}${glyph('help', 'Help')}${glyph('settings', 'Controls & graphics')}</nav>
+   <nav class="flight-touch-tools" aria-label="Camera and map">${glyph('camera', 'Next camera')}${glyph('map', 'View map')}</nav>
   </header>
   <section id="objective"><span id="goal"></span><small id="status"></small></section>
   <div id="ringCue" aria-hidden="true" hidden>▲</div>
@@ -114,7 +115,7 @@ export const shell = `
   <div id="cockpitDial" hidden></div>
   <div id="instrument"><div><small>Knots</small><strong id="speed"></strong></div><div><small>AGL ft</small><strong id="height"></strong></div><div><small>V/S fpm</small><strong id="climb"></strong></div><div><small>Pwr %</small><strong id="power"></strong></div></div>
   <canvas id="radar" width="340" height="340" aria-label="Local map"></canvas>
-  <div class="touch" id="touch"><div id="stick" aria-label="Touch steering"><span></span></div><button id="brake">Brake</button><label>Power<input aria-label="Power" id="throttle" type="range" min="0" max="100"></label></div>
+  <div class="touch" id="touch"><div id="stick" aria-label="Touch steering"><span></span></div><div class="touch-power"><button id="brake">Brake</button><label>Power<input aria-label="Power" id="throttle" type="range" min="0" max="100"></label></div></div>
   <div id="assist"></div>
   <div id="alert" hidden><h2 id="alertTitle"></h2><div id="alertButtons"></div></div>
  </div>
