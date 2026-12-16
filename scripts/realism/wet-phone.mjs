@@ -92,6 +92,15 @@ await run(async (browser, origin) => {
           })
         })
         await tap('shows', '#deck')
+        // The dialog can exist before the compositor has painted its
+        // backdrop. Capture the visible CTA, not the transition from
+        // the settings sheet. Do not advance the sim or relax timeouts.
+        await page.locator('#panel [data-action="agent:wet"]:visible').waitFor()
+        await page.evaluate(async () => {
+          await document.fonts.ready
+          await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))
+        })
+        console.log(n, 'showcase visible')
         await shot('menu')
         await tap('agent:wet')
         await page.waitForFunction(() => window.wetState?.state.tick >= 32)

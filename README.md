@@ -6,6 +6,8 @@ A browser simcade built with TypeScript and Three.js. Fly a prop, jet, glider or
 
 ## First flight
 
+**Watch a wet takeoff and landing:** from the hangar, open **Showcases → Living Earth → Watch wet takeoff and landing**. The Kestrel flies Northpoint for 59 simulation seconds. Move a flight control to take over. [See the runway comparison, camera settings and test results](evidence/realism/northpoint/README.md).
+
 1. Start with **Cobalt Sound → Navigation → In the air**. Press **Fly now**. Hold the course to cross the green ring.
 2. Pull down to climb, push up to descend. Bank with left/right, use W/S for power and A/D for rudder. C cycles cameras. Esc opens the menu. P pauses. R restarts. The map and controls also have on-screen buttons.
 3. From the runway: full power, hold a gentle pull and release once airborne. For a complete demonstration choose **Showcases → Agent Pilot → Run Northpoint hop**. Move a flight control to take over.

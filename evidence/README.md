@@ -1,5 +1,7 @@
 # Astra Flight Lab · verification
 
+[Wet Northpoint: launch the ride, compare the runway and check both renderers](realism/northpoint/README.md)
+
 **30 cloud tickets passed. The device checklist is ready.** No physical results have been recorded, and this branch has not been promoted to production.
 
 [Watch four flights in 16 seconds](images/tour.mp4) · [Try the flight](../README.md#first-flight) · [All 31 tickets](#ticket-index) · [Owner check sheet](../docs/HARDWARE.md)
