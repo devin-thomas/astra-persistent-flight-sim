@@ -3,6 +3,7 @@ import { texture, uv, uniform, vec2, mix, float } from 'three/tsl'
 import { clamp, random, smooth } from '../engine/random.ts'
 import type { WorldDefinition } from '../engine/world.ts'
 import { pavement, gear } from './optics.ts'
+import type { carriage } from './undercarriage.ts'
 import type { Archetype } from '../engine/aircraft.ts'
 
 // One surface, one depth. Paint and rubber are in the base-colour atlas,
@@ -62,7 +63,9 @@ function surface(config: WorldDefinition, low: boolean) {
       data[k++] = clamp(level, 0, 255)
       data[k++] = clamp(level + (marked ? 1 : 2), 0, 255)
       data[k++] = clamp(level + (marked ? -12 : 3), 0, 255)
-      data[k++] = 255
+      // Coverage lives in alpha. The opaque material reads RGB and uses
+      // this filtered mask for both wet roughness and planar reflectance.
+      data[k++] = marked ? 255 : 0
     }
   }
   return finish(data, w, h, true)
@@ -87,13 +90,16 @@ export function tarmac(config: WorldDefinition, low: boolean) {
   const fleck = texture(grit, square.div(6)).r
   const spec = texture(grit, square.div(46)).g
   const wet = uniform(0)
-  const coat = texture(ink, uv()).rgb
+  const atlas = texture(ink, uv())
   const sheen = wet.mul(spec.mul(0.49).add(0.73)).clamp(0, 0.95)
-  mat.colorNode = coat
+  // Painted markings hold diffuse detail in the wet, with less mirror
+  // return than the surrounding rubber-polished aggregate.
+  const film = atlas.a.mul(-0.72).add(1)
+  mat.colorNode = atlas.rgb
     .mul(fleck.mul(0.55).add(0.725))
     .mul(spec.mul(0.22).add(0.89))
     .mul(sheen.mul(-0.318).add(1))
-  mat.roughnessNode = mix(float(0.902), spec.mul(0.24).add(0.152), sheen)
+  mat.roughnessNode = mix(float(0.902), spec.mul(0.24).add(0.152), sheen.mul(film))
   const g = new T.PlaneGeometry(width, length)
   g.rotateX(-Math.PI * 0.5)
   const path = new T.Mesh(g, mat)
@@ -101,46 +107,50 @@ export function tarmac(config: WorldDefinition, low: boolean) {
   path.position.y = pavement
   path.receiveShadow = true
   path.userData.ownedTextures = [ink, grit]
-  return { path, wet }
+  return { path, wet, film }
 }
 
 // Extra obscuration within centimetres of a loaded tyre. Direct shadows
 // remain visible separately; a lifted wheel never drags this contact spot.
-export function tyreContact(id: Archetype) {
+export function tyreContact(id: Archetype, axles: ReturnType<typeof carriage>['axles']) {
   const r = gear[id].radius
   const group = new T.Group()
-  const mat = new T.MeshBasicNodeMaterial({
-    color: '#19191b',
-    transparent: true,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-    polygonOffsetUnits: -1,
-  })
-  const occlusion = uniform(1)
-  const d = uv().sub(0.5).length().mul(2)
-  // Near-umbra shoulder and hard floor directly under the tread. Avoid a
-  // huge opaque disk at altitude; this is only contact occlusion.
-  mat.opacityNode = d.oneMinus().max(0).pow(1.46).mul(1.63).clamp(0, 0.955).mul(occlusion)
   const g = new T.PlaneGeometry(3.24 * r, 4.28 * r)
   g.rotateX(-Math.PI * 0.5)
-  const tyreCentres = [-1, 1].map((s) => [gear[id].track * s * 0.5, gear[id].main])
-  if (id === 'halo') for (const s of [-1, 1]) tyreCentres.push([gear[id].track * s * 0.42, gear[id].nose])
-  else tyreCentres.push([0, gear[id].nose])
-  for (const [x, z] of tyreCentres) {
-    const m = new T.Mesh(g, mat)
-    m.position.set(x, 0, z)
-    group.add(m)
-  }
+  // A single body height cannot describe which wheel has lifted on
+  // rotation. Project each animated axle after strut travel and lean.
+  const patches = axles.map(({ tyre }) => {
+    const mat = new T.MeshBasicNodeMaterial({
+      color: '#19191b',
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    })
+    const occlusion = uniform(1)
+    const d = uv().sub(0.5).length().mul(2)
+    mat.opacityNode = d.oneMinus().max(0).pow(1.46).mul(1.63).clamp(0, 0.955).mul(occlusion)
+    const mesh = new T.Mesh(g, mat)
+    group.add(mesh)
+    return { mesh, tyre, occlusion, clearance: Infinity }
+  })
   group.name = 'contact occlusion'
   return {
     group,
-    update(x: number, z: number, y: number, heading: number, height: number) {
+    patches,
+    update(y: number, heading: number, height: number) {
       group.visible = height < 0.67
       if (!group.visible) return
-      group.position.set(x, y + pavement + 0.001, z)
-      group.rotation.y = -heading
-      occlusion.value = 1 - smooth(0.001, 0.67, height)
+      for (const patch of patches) {
+        const { mesh, tyre, occlusion } = patch
+        tyre.getWorldPosition(mesh.position)
+        patch.clearance = Math.max(0, mesh.position.y - r - (y + pavement))
+        mesh.position.y = y + pavement + 0.001
+        mesh.rotation.y = -heading + tyre.rotation.y
+        occlusion.value = 1 - smooth(0.001, 0.44, patch.clearance)
+        mesh.visible = occlusion.value > 0
+      }
     },
   }
 }

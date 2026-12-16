@@ -133,6 +133,7 @@ function coachwork(p: T.Group, skin: ReturnType<typeof paintSkin>, a: Aircraft, 
     .mul(0.731)
     .add(0.203)
   const canopy = new T.Mesh(shell(glassRings, small, true), glass)
+  canopy.name = 'flight canopy'
   canopy.renderOrder = 12
   p.add(canopy)
   // A dark sill blocks the lower arc; leave the seat and frame behind real glass.

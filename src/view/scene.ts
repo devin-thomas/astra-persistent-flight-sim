@@ -1,3 +1,5 @@
+import { wheelSpray } from './spray.ts'
+import { rainStudy, type RainStudy } from './rain-study.ts'
 import { chase, gate } from './guide.ts'
 import { cockpit as buildSeat } from './cockpit.ts'
 import { neighbourhood } from './buildings.ts'
@@ -39,6 +41,14 @@ export class View {
   ring = gate()
   guidance = true
   stabilized = false
+  rain?: ReturnType<typeof rainStudy>
+  rainMode: RainStudy = 'off'
+  spray?: ReturnType<typeof wheelSpray>
+  sprayEnabled = false
+  clearRainStudies() {
+    this.rainMode = 'off'
+    this.sprayEnabled = false
+  }
   seat: ReturnType<typeof buildSeat> | undefined
   g: Graphics
   density: Density
@@ -53,9 +63,9 @@ export class View {
     this.scene.fogNode = this.environment.rig.haze
     this.scene.environmentNode = this.environment.rig.probe
     this.field = airfield(w, density.resolution < 100)
-    this.contact = tyreContact(flight.aircraft.id)
-    this.scene.add(this.contact.group)
     this.plane = aircraftModel(flight.aircraft, density.resolution < 100)
+    this.contact = tyreContact(flight.aircraft.id, this.plane.wheels.axles)
+    this.scene.add(this.contact.group)
     this.plane.body.traverse((o) => {
       if (!(o instanceof T.Mesh)) return
       const m = o.material
@@ -102,6 +112,10 @@ export class View {
     }
   }
   release() {
+    this.rain?.dispose()
+    this.spray?.dispose()
+    this.spray = undefined
+    this.rain = undefined
     release(this.scene)
   }
   rebuildTerrain() {
@@ -136,10 +150,10 @@ export class View {
     this.world.position.set(-w.origin.x, 0, -w.origin.z)
     const time = menu ? (reducedMotion ? 0 : elapsed) : s.tick / HZ
     const bank = menu ? -0.395 + Math.sin(time * 0.38) * 0.061 : s.bank
-    this.contact.update(p.x, p.z, s.y - s.agl, s.heading, s.agl)
     plane.body.position.copy(p)
     plane.body.rotation.set(menu ? 0.035 : s.pitch, -s.heading, -bank, 'YXZ')
     plane.animate(time, s.controls.throttle, s.agl, s, w.config.runway.bearing * rad)
+    this.contact.update(s.y - s.agl, s.heading, s.agl)
     const cockpit = !menu && this.mode === 'cockpit'
     if (cockpit && !this.seat) {
       this.seat = buildSeat(flight.aircraft)
@@ -225,6 +239,20 @@ export class View {
       reducedMotion ? 0 : wind.north,
     )
     this.terrain.clip(camera)
+    const study = menu || cockpit || wet <= 0 ? 'off' : this.rainMode
+    const moving = !reducedMotion && this.density.resolution >= 100
+    if ((this.rain?.mode !== study || this.rain?.moving !== moving) && (this.rain || study !== 'off')) {
+      this.rain?.dispose()
+      this.rain = study === 'off' ? undefined : rainStudy(this, study, moving)
+    }
+    this.rain?.draw(camera, wet, wind)
+    if (this.sprayEnabled && !menu && !cockpit && wet > 0 && moving) {
+      this.spray ??= wheelSpray(this)
+      this.spray.draw(camera, wet, wind)
+    } else if (this.spray) {
+      this.spray.dispose()
+      this.spray = undefined
+    }
     beforeRender?.()
     this.g.renderer.render(this.scene, camera)
   }

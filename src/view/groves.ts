@@ -163,7 +163,11 @@ export function treeMaterials(w: World) {
     map: treeMap(oak),
     side: T.DoubleSide,
     alphaTest: 0.37,
-    alphaToCoverage: true,
+    // A multisample alpha-to-coverage edge can leave partially transparent
+    // sky pixels in the resolved canvas. At a grazing angle the browser's
+    // unpremultiply then turns a wet treeline into a row of bright sparks.
+    // Keep the mip-filtered alpha test, but write opaque covered samples.
+    alphaToCoverage: false,
   })
   mat.name = 'mip-filtered crown'
   const phase = positionLocal.x.mul(0.024).add(positionLocal.z.mul(0.035)).add(time.mul(1.57))

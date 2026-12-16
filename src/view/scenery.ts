@@ -20,9 +20,10 @@ export function airfield(w: World, low = false) {
   group.add(runway)
   runway.position.y = y
   runway.rotation.y = -r.bearing * rad
-  const { path, wet } = tarmac(w.config, low)
+  const { path, wet, film } = tarmac(w.config, low)
   runway.add(path)
   group.userData.wet = wet
+  group.userData.pavementFilm = film
   apron(runway, w, low)
   group.add(neighbourhood(w, low))
   return group
